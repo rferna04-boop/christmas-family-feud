@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Family Feud</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308163a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='32' fill='%23facc15'%3EFF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            stage: {
+              950: '#040a1d',
+              900: '#071333',
+              800: '#0d2259',
+              700: '#143482',
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #040a1d;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Stage radial spotlight + subtle marquee glow */
+    .stage-bg {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 10%, rgba(37, 99, 235, 0.34), transparent 68%),
+        radial-gradient(ellipse 70% 45% at 50% 95%, rgba(234, 179, 8, 0.16), transparent 65%),
+        linear-gradient(180deg, #050d26 0%, #081740 50%, #040a1d 100%);
+    }
+
+    /* Gold metallic borders & panels */
+    .gold-frame {
+      border: 2px solid #facc15;
+      box-shadow:
+        0 0 0 2px rgba(180, 83, 9, 0.55),
+        0 0 26px rgba(250, 204, 21, 0.22),
+        inset 0 1px 0 rgba(254, 240, 138, 0.5);
+    }
+
+    .gold-bank-box {
+      background: linear-gradient(180deg, #0a1b4a 0%, #040c24 100%);
+      border: 3px solid #facc15;
+      box-shadow:
+        0 0 32px rgba(250, 204, 21, 0.42),
+        inset 0 0 18px rgba(250, 204, 21, 0.18);
+    }
+
+    .gold-points-box {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 55%, #b45309 100%);
+      color: #050d26;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 14px rgba(250, 204, 21, 0.35);
+    }
+
+    .team-card-active {
+      border-color: #fde047 !important;
+      box-shadow:
+        0 0 0 2px rgba(250, 204, 21, 0.65),
+        0 0 34px rgba(250, 204, 21, 0.38),
+        inset 0 0 20px rgba(250, 204, 21, 0.14);
+    }
+
+    /* 3D Tile Flip (rotateX) */
+    .tile-scene {
+      perspective: 1200px;
+    }
+
+    .tile-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tile-card.is-flipped {
+      transform: rotateX(180deg);
+    }
+
+    .tile-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.65rem;
+      overflow: hidden;
+    }
+
+    .tile-front {
+      background: linear-gradient(180deg, #1b44a8 0%, #102a6e 52%, #0a1b4a 100%);
+      border: 2px solid #facc15;
+      box-shadow:
+        inset 0 2px 6px rgba(147, 197, 253, 0.32),
+        inset 0 -3px 8px rgba(2, 6, 23, 0.6),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .tile-front:hover {
+      background: linear-gradient(180deg, #2453c4 0%, #143482 52%, #0d2259 100%);
+    }
+
+    .tile-number-badge {
+      background: radial-gradient(circle at 35% 30%, #2563eb, #0c1f52 78%);
+      border: 2.5px solid #fde047;
+      box-shadow:
+        0 0 14px rgba(250, 204, 21, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35);
+    }
+
+    .tile-back {
+      transform: rotateX(180deg);
+      background: linear-gradient(180deg, #102b73 0%, #091a4a 58%, #050f2e 100%);
+      border: 2px solid #fde047;
+      box-shadow:
+        inset 0 1px 0 rgba(254, 240, 138, 0.45),
+        0 0 18px rgba(250, 204, 21, 0.25);
+    }
+
+    .tile-empty {
+      background: linear-gradient(180deg, rgba(10, 23, 61, 0.72) 0%, rgba(5, 12, 34, 0.85) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.22);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Dramatic Red X Overlay */
+    @keyframes strikeSlam {
+      0% { transform: scale(0.35) rotate(-8deg); opacity: 0; }
+      45% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+      65% { transform: scale(0.96) rotate(-1deg); opacity: 1; }
+      80% { transform: scale(1.03) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes strikeShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .strike-x-box {
+      background: linear-gradient(180deg, #1b0509 0%, #090103 100%);
+      border: 8px solid #ef4444;
+      box-shadow:
+        0 0 55px rgba(239, 68, 68, 0.85),
+        inset 0 0 30px rgba(239, 68, 68, 0.35);
+      animation: strikeSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .strike-x-glyph {
+      color: #ef4444;
+      text-shadow:
+        0 0 24px rgba(239, 68, 68, 0.95),
+        0 4px 0 #7f1d1d;
+    }
+
+    .shake-once {
+      animation: strikeShake 0.36s ease-in-out;
+    }
+
+    @keyframes winPulse {
+      0%, 100% { box-shadow: 0 0 24px rgba(250, 204, 21, 0.45); }
+      50% { box-shadow: 0 0 46px rgba(250, 204, 21, 0.88); }
+    }
+
+    .win-pulse {
+      animation: winPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Celebratory confetti particles */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(640deg); opacity: 0.15; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Native Modal Dialog best practices */
+    dialog:modal {
+      overscroll-behavior: contain;
+      background: transparent;
+      border: none;
+      padding: 0;
+      max-width: min(92vw, 960px);
+      width: 100%;
+      color: #f8fafc;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Accessible Focus Indicators */
+    :where(button, input, textarea, select, [tabindex]):focus-visible {
+      outline: 3px solid #fde047;
+      outline-offset: 2px;
+    }
+
+    /* Visually hidden utility */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Marquee bulb strip */
+    .marquee-dots {
+      background-image: radial-gradient(circle, #fde047 2.5px, transparent 3px);
+      background-size: 22px 10px;
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .tile-card { transition-duration: 0.01ms !important; }
+      .strike-x-box, .shake-once, .win-pulse, .confetti-piece { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="stage-bg select-none">
+  <!-- Centralized Polite Live Announcer -->
+  <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Full-Viewport 16:9 Projector Stage Container -->
+  <div id="app" class="h-dvh h-screen w-screen overflow-hidden flex flex-col">
+
+    <!-- ==================== SETUP SCREEN ==================== -->
+    <main id="setupScreen" class="h-full w-full flex flex-col items-center justify-between p-4 lg:p-6 overflow-hidden">
+      <!-- Top Marquee Header -->
+      <header class="w-full max-w-6xl flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2.5 text-gold-300/90 text-xs sm:text-sm font-semibold tracking-widest uppercase">
+          <svg aria-hidden="true" class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.3 6.8L21 11l-6.7 2.2L12 20l-2.3-6.8L3 11l6.7-2.2L12 2z"/>
+          </svg>
+          <span>Projector Edition • 16:9 Stage</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="setupEditJsonBtn"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
+            Edit Questions (JSON)
+          </button>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-white text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer flex items-center gap-1.5">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Center Setup Stage Card -->
+      <div class="w-full max-w-5xl flex-1 min-h-0 flex flex-col justify-center gap-4 lg:gap-5 py-2">
+        <!-- Title Marquee -->
+        <div class="text-center shrink-0">
+          <div class="inline-block px-6 py-2.5 rounded-2xl gold-frame bg-gradient-to-b from-stage-800 via-stage-900 to-stage-950 relative">
+            <div class="marquee-dots h-2.5 w-full opacity-75 mb-1" aria-hidden="true"></div>
+            <h1 class="font-display font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-gold-400 to-amber-500 drop-shadow"
+              style="font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.05;">
+              Christmas Family Feud
+            </h1>
+            <div class="marquee-dots h-2.5 w-full opacity-75 mt-1" aria-hidden="true"></div>
+          </div>
+          <p class="text-blue-200/90 text-sm sm:text-base mt-2 font-medium">
+            Authentic Face-Off, Play or Pass, 3-Strike Steal &amp; Fast Money Final Feud
+          </p>
+        </div>
+
+        <!-- Pack Selector -->
+        <section aria-labelledby="packSelectHeading" class="shrink-0">
+          <div class="flex items-center justify-between mb-2">
+            <h2 id="packSelectHeading" class="font-display uppercase tracking-widest text-gold-300 text-sm sm:text-base font-semibold">
+              1. Choose Question Pack
+            </h2>
+            <span id="customJsonBadge" class="hidden text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-400/60 text-emerald-200">
+              Custom JSON Active
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 lg:gap-4" role="radiogroup" aria-labelledby="packSelectHeading">
+            <button type="button" id="packBtnEve" data-pack="eve" role="radio" aria-checked="true"
+              class="pack-card text-left p-3.5 lg:p-4 rounded-xl bg-stage-900/90 border-2 border-gold-400 transition cursor-pointer relative overflow-hidden">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-wide text-gold-300">
+                  Christmas Eve Pack
+                </span>
+                <span class="pack-check text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-gold-400 text-stage-950">
+                  Selected
+                </span>
+              </div>
+              <p class="text-white font-semibold text-xs sm:text-sm mt-0.5">In-Laws Edition</p>
+              <p id="packEveMeta" class="text-blue-200/80 text-xs mt-1">
+                6 Main/Tie-Breaker Rounds • 5 Final Feud Questions
+              </p>
+            </button>
+
+            <button type="button" id="packBtnDay" data-pack="day" role="radio" aria-checked="false"
+              class="pack-card text-left p-3.5 lg:p-4 rounded-xl bg-stage-900/75 border-2 border-blue-400/30 hover:border-gold-400/70 transition cursor-pointer relative overflow-hidden">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-wide text-white">
+                  Christmas Day Pack
+                </span>
+                <span class="pack-check hidden text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-gold-400 text-stage-950">
+                  Selected
+                </span>
+              </div>
+              <p class="text-white font-semibold text-xs sm:text-sm mt-0.5">Brother's Edition</p>
+              <p id="packDayMeta" class="text-blue-200/80 text-xs mt-1">
+                6 Separate Rounds • 5 Separate Final Feud Questions
+              </p>
+            </button>
+          </div>
+        </section>
+
+        <!-- Team Names & Target Score -->
+        <section aria-labelledby="teamsSetupHeading" class="gold-frame rounded-xl bg-stage-900/85 p-3.5 lg:p-4 shrink-0">
+          <h2 id="teamsSetupHeading" class="font-display uppercase tracking-widest text-gold-300 text-sm sm:text-base font-semibold mb-2.5">
+            2. Teams &amp; Goal Score
+          </h2>
+          <div class="grid grid-cols-12 gap-3 lg:gap-4 items-end">
+            <div class="col-span-5">
+              <label for="team1Input" class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1">
+                Team 1 Name
+              </label>
+              <input id="team1Input" type="text" value="Team Holly" maxlength="24" autocomplete="off"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-stage-950 border-2 border-blue-400/40 focus:border-gold-400 text-white font-display text-lg sm:text-xl tracking-wide">
+            </div>
+            <div class="col-span-5">
+              <label for="team2Input" class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1">
+                Team 2 Name
+              </label>
+              <input id="team2Input" type="text" value="Team Mistletoe" maxlength="24" autocomplete="off"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-stage-950 border-2 border-blue-400/40 focus:border-gold-400 text-white font-display text-lg sm:text-xl tracking-wide">
+            </div>
+            <div class="col-span-2">
+              <label for="targetScoreInput" class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1">
+                Goal Score
+              </label>
+              <input id="targetScoreInput" type="number" value="200" min="50" max="1500" step="10"
+                class="w-full px-3 py-2.5 rounded-lg bg-stage-950 border-2 border-gold-400/60 focus:border-gold-400 text-gold-300 font-display text-lg sm:text-xl text-center font-bold">
+            </div>
+          </div>
+        </section>
+
+        <!-- Start Button -->
+        <div class="flex flex-col items-center gap-2 shrink-0">
+          <button type="button" id="startGameBtn"
+            class="px-10 py-3.5 rounded-xl font-display text-2xl sm:text-3xl font-bold uppercase tracking-widest bg-gradient-to-b from-gold-300 via-gold-400 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 shadow-[0_0_32px_rgba(250,204,21,0.48)] border-2 border-yellow-100 transition transform active:scale-95 cursor-pointer">
+            Start Game
+          </button>
+          <p class="text-blue-200/75 text-xs">
+            Hotkeys during play: <kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/30 text-gold-300 font-mono">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/30 text-gold-300 font-mono">8</kbd> Reveal Tile &nbsp;•&nbsp;
+            <kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/30 text-red-300 font-mono">X</kbd> Wrong Buzzer &nbsp;•&nbsp;
+            <kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/30 text-blue-200 font-mono">Enter</kbd> Submit Guess
+          </p>
+        </div>
+      </div>
+
+      <footer class="w-full max-w-6xl text-center text-blue-300/60 text-xs shrink-0">
+        Single-file Web Audio &amp; Vanilla JS • Ready for GitHub Pages
+      </footer>
+    </main>
+
+    <!-- ==================== MAIN GAMEPLAY SCREEN ==================== -->
+    <div id="gameScreen" class="hidden h-full w-full flex flex-col p-3 lg:p-4 gap-2.5 lg:gap-3 overflow-hidden">
+      <!-- Top Bar -->
+      <header class="grid grid-cols-12 items-center gap-2 shrink-0">
+        <!-- Left Info -->
+        <div class="col-span-4 flex items-center gap-2 min-w-0">
+          <button type="button" id="backToSetupBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/35 text-blue-100 text-xs font-semibold transition cursor-pointer shrink-0">
+            ← Setup
+          </button>
+          <div class="min-w-0">
+            <div id="roundBadge" class="font-display text-base lg:text-lg font-bold uppercase tracking-wider text-gold-300 truncate">
+              ROUND 1 • SINGLE (1×)
+            </div>
+            <div id="packTitleBadge" class="text-[11px] lg:text-xs text-blue-200/80 truncate">
+              Christmas Eve Pack (In-Laws)
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Round Bank -->
+        <div class="col-span-4 flex flex-col items-center justify-center">
+          <div class="gold-bank-box px-7 py-1.5 rounded-xl flex items-center gap-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-blue-200/85 leading-tight text-right">
+              ROUND<br>BANK
+            </span>
+            <span id="roundBankDisplay" class="font-display font-bold text-gold-300 tabular-nums leading-none"
+              style="font-size: clamp(2rem, 3.6vw, 3.1rem);">
+              0
+            </span>
+            <span id="multiplierPill" class="px-2 py-0.5 rounded bg-gold-400 text-stage-950 font-display font-bold text-sm lg:text-base">
+              1×
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="col-span-4 flex items-center justify-end gap-2">
+          <button type="button" id="headerFinalFeudBtn"
+            class="hidden px-3 py-1.5 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase text-xs lg:text-sm tracking-wider shadow cursor-pointer win-pulse">
+            🏆 Final Feud
+          </button>
+          <button type="button" id="gameEditJsonBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/35 text-blue-100 text-xs font-semibold transition cursor-pointer">
+            JSON
+          </button>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label hidden sm:inline">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Middle Stage: Team 1 | Main Board | Team 2 -->
+      <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 lg:gap-4 items-stretch">
+        <!-- Team 1 Scoreboard -->
+        <aside id="team1Card" aria-label="Team 1 Scoreboard"
+          class="col-span-2 rounded-2xl bg-stage-900/90 border-2 border-blue-400/35 p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div id="team1RoleBadge" class="inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5"></div>
+            <h2 id="team1NameDisplay" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Team Holly
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-gold-400/65 py-3 px-2 shadow-inner">
+              <div id="team1ScoreDisplay" class="font-display font-bold text-gold-300 tabular-nums leading-none"
+                style="font-size: clamp(2.4rem, 4.2vw, 3.8rem);">
+                0
+              </div>
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-blue-200/75 mt-1">
+                Goal: <span class="target-score-label">200</span>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-stage-950 rounded-full overflow-hidden mt-2.5 border border-blue-400/25">
+              <div id="team1ProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-gold-300 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Manual Override +/-10 -->
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" id="team1MinusBtn" aria-label="Subtract 10 points from Team 1"
+              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-red-900/70 border border-blue-400/35 text-blue-100 font-display font-bold text-sm cursor-pointer transition">
+              -10
+            </button>
+            <button type="button" id="team1PlusBtn" aria-label="Add 10 points to Team 1"
+              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-emerald-800/80 border border-blue-400/35 text-gold-300 font-display font-bold text-sm cursor-pointer transition">
+              +10
+            </button>
+          </div>
+        </aside>
+
+        <!-- Center Survey Board -->
+        <section aria-label="Survey Board" class="col-span-8 flex flex-col gap-2.5 min-h-0">
+          <!-- Question Prompt + Phase Banner -->
+          <div class="gold-frame rounded-xl bg-gradient-to-b from-stage-800/95 to-stage-950/95 px-4 py-2.5 shrink-0">
+            <div class="flex items-center justify-between gap-3 mb-1">
+              <span id="phasePill" class="px-2.5 py-0.5 rounded-full bg-blue-600/40 border border-blue-300/50 text-blue-100 font-display text-xs lg:text-sm uppercase tracking-wider font-semibold">
+                FACE-OFF
+              </span>
+              <!-- Strike Indicator Slots -->
+              <div id="strikeTracker" class="flex items-center gap-1.5" aria-label="Strikes">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-200/75 mr-1">Strikes</span>
+                <span data-strike-slot="1" class="w-7 h-7 rounded bg-stage-950 border border-red-500/40 flex items-center justify-center font-display font-bold text-lg text-red-500/25">X</span>
+                <span data-strike-slot="2" class="w-7 h-7 rounded bg-stage-950 border border-red-500/40 flex items-center justify-center font-display font-bold text-lg text-red-500/25">X</span>
+                <span data-strike-slot="3" class="w-7 h-7 rounded bg-stage-950 border border-red-500/40 flex items-center justify-center font-display font-bold text-lg text-red-500/25">X</span>
+              </div>
+            </div>
+            <h2 id="questionText" class="font-display font-semibold text-white tracking-wide text-center leading-snug"
+              style="font-size: clamp(1.15rem, 2.05vw, 1.75rem);">
+              Loading question...
+            </h2>
+          </div>
+
+          <!-- Dynamic Phase Action Bar (Face-Off / Play or Pass / Steal / Round Over) -->
+          <div id="phaseActionBar" class="rounded-xl bg-stage-900/95 border border-gold-400/50 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 min-h-[2.85rem]">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Answer Tiles Grid -->
+          <div id="boardGrid" class="flex-1 min-h-0 grid grid-cols-2 grid-rows-4 gap-2.5 lg:gap-3 p-2.5 lg:p-3 rounded-2xl gold-frame bg-stage-950/90">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </section>
+
+        <!-- Team 2 Scoreboard -->
+        <aside id="team2Card" aria-label="Team 2 Scoreboard"
+          class="col-span-2 rounded-2xl bg-stage-900/90 border-2 border-blue-400/35 p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div id="team2RoleBadge" class="inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5"></div>
+            <h2 id="team2NameDisplay" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Team Mistletoe
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-gold-400/65 py-3 px-2 shadow-inner">
+              <div id="team2ScoreDisplay" class="font-display font-bold text-gold-300 tabular-nums leading-none"
+                style="font-size: clamp(2.4rem, 4.2vw, 3.8rem);">
+                0
+              </div>
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-blue-200/75 mt-1">
+                Goal: <span class="target-score-label">200</span>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-stage-950 rounded-full overflow-hidden mt-2.5 border border-blue-400/25">
+              <div id="team2ProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-gold-300 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Manual Override +/-10 -->
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" id="team2MinusBtn" aria-label="Subtract 10 points from Team 2"
+              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-red-900/70 border border-blue-400/35 text-blue-100 font-display font-bold text-sm cursor-pointer transition">
+              -10
+            </button>
+            <button type="button" id="team2PlusBtn" aria-label="Add 10 points to Team 2"
+              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-emerald-800/80 border border-blue-400/35 text-gold-300 font-display font-bold text-sm cursor-pointer transition">
+              +10
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Host Input Dock -->
+      <footer class="shrink-0 flex items-center gap-3 bg-stage-900/95 border border-gold-400/40 rounded-xl px-3.5 py-2">
+        <form id="guessForm" class="flex-1 flex items-center gap-2.5 min-w-0">
+          <label for="guessInput" class="visually-hidden">Type team guess</label>
+          <input id="guessInput" type="text" autocomplete="off"
+            placeholder="Type a guess and press Enter (or click any tile / press 1–8)..."
+            class="flex-1 min-w-0 px-4 py-2 rounded-lg bg-stage-950 border-2 border-blue-400/45 focus:border-gold-400 text-white text-base lg:text-lg font-medium placeholder:text-blue-300/45">
+          <button type="submit" id="submitGuessBtn"
+            class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shrink-0">
+            Submit
+          </button>
+        </form>
+
+        <button type="button" id="manualStrikeBtn"
+          class="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-600 border-2 border-red-400 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shrink-0 flex items-center gap-1.5">
+          <span>Strike</span>
+          <kbd class="px-1.5 py-0.5 text-xs rounded bg-red-950/80 border border-red-300/50 font-mono">X</kbd>
+        </button>
+
+        <div id="feedbackBanner" class="hidden md:flex items-center justify-end min-w-[210px] max-w-[300px] text-right text-xs lg:text-sm font-semibold text-blue-200 truncate">
+          Ready for Face-Off
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================== FINAL FEUD SCREEN ==================== -->
+    <div id="finalFeudScreen" class="hidden h-full w-full flex flex-col p-3 lg:p-5 gap-3 overflow-hidden">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <button type="button" id="ffBackToSetupBtn"
+            class="px-3 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/35 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Setup
+          </button>
+          <div>
+            <h1 class="font-display text-2xl lg:text-3xl font-bold uppercase tracking-wider text-gold-300 leading-none">
+              Final Feud • Fast Money
+            </h1>
+            <p id="ffTeamSubtitle" class="text-xs lg:text-sm text-blue-200/85 mt-0.5">
+              Team Holly playing for 200+ Points!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="ffPhaseBadge" class="px-3 py-1 rounded-full bg-gold-400/20 border border-gold-400 text-gold-300 font-display uppercase tracking-wider text-sm font-bold">
+            PLAYER 1
+          </span>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-3 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sub-view A: Player 1 Input (20s) -->
+      <section id="ffPlayer1View" aria-label="Final Feud Player 1" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+        <div class="gold-frame rounded-xl bg-stage-900/90 px-4 py-2.5 flex items-center justify-between gap-4 shrink-0">
+          <div>
+            <h2 class="font-display text-xl lg:text-2xl font-bold uppercase text-white tracking-wide">
+              Player 1 — 20 Seconds on the Clock!
+            </h2>
+            <p class="text-xs lg:text-sm text-blue-200/80">
+              Make sure Player 2 cannot see or hear the screen. Press Enter to jump to the next question.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div id="ffP1Timer" class="gold-bank-box px-5 py-1.5 rounded-xl font-display font-bold text-3xl lg:text-4xl text-gold-300 tabular-nums min-w-[84px] text-center">
+              20
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="ffP1StartBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-display uppercase tracking-wider font-bold text-sm cursor-pointer">Start</button>
+              <button type="button" id="ffP1PauseBtn" class="px-3.5 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-display uppercase tracking-wider font-bold text-sm cursor-pointer">Pause</button>
+              <button type="button" id="ffP1ResetBtn" class="px-3.5 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-200 font-display uppercase tracking-wider font-bold text-sm cursor-pointer">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ffP1Questions" class="flex-1 min-h-0 flex flex-col justify-between gap-2">
+          <!-- 5 Question Input Rows -->
+        </div>
+
+        <div class="flex justify-end shrink-0">
+          <button type="button" id="ffLockP1Btn"
+            class="px-7 py-2.5 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-xl cursor-pointer shadow-lg">
+            Lock In &amp; Hide Screen →
+          </button>
+        </div>
+      </section>
+
+      <!-- Sub-view B: Hide Curtain Screen -->
+      <section id="ffCurtainView" aria-label="Hide Curtain Between Players" class="hidden flex-1 min-h-0 flex items-center justify-center">
+        <div class="gold-frame rounded-3xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 p-8 lg:p-12 max-w-3xl w-full text-center flex flex-col items-center gap-5">
+          <div class="w-20 h-20 rounded-full bg-gold-400/20 border-2 border-gold-400 flex items-center justify-center text-4xl" aria-hidden="true">
+            🎄
+          </div>
+          <h2 class="font-display font-bold uppercase tracking-wider text-gold-300" style="font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05;">
+            Player 1 Locked In!
+          </h2>
+          <p class="text-white text-lg lg:text-2xl font-medium max-w-xl">
+            Player 1's answers are safely hidden. Bring <span class="text-gold-300 font-bold">Player 2</span> back into the room!
+          </p>
+          <p class="text-blue-200/80 text-sm lg:text-base">
+            Player 2 gets <strong>25 seconds</strong> for the same 5 questions. Duplicate answers trigger the buzzer!
+          </p>
+          <button type="button" id="ffStartP2ViewBtn"
+            class="mt-2 px-9 py-3.5 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-widest text-2xl cursor-pointer shadow-[0_0_32px_rgba(250,204,21,0.45)]">
+            Ready for Player 2 (25s) →
+          </button>
+        </div>
+      </section>
+
+      <!-- Sub-view C: Player 2 Input (25s + Duplicate Check) -->
+      <section id="ffPlayer2View" aria-label="Final Feud Player 2" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+        <div class="gold-frame rounded-xl bg-stage-900/90 px-4 py-2.5 flex items-center justify-between gap-4 shrink-0">
+          <div>
+            <h2 class="font-display text-xl lg:text-2xl font-bold uppercase text-white tracking-wide">
+              Player 2 — 25 Seconds on the Clock!
+            </h2>
+            <p class="text-xs lg:text-sm text-blue-200/80">
+              Press Enter to lock each answer &amp; check for duplicates. Duplicate answers buzz immediately!
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div id="ffP2Timer" class="gold-bank-box px-5 py-1.5 rounded-xl font-display font-bold text-3xl lg:text-4xl text-gold-300 tabular-nums min-w-[84px] text-center">
+              25
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="ffP2StartBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-display uppercase tracking-wider font-bold text-sm cursor-pointer">Start</button>
+              <button type="button" id="ffP2PauseBtn" class="px-3.5 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-display uppercase tracking-wider font-bold text-sm cursor-pointer">Pause</button>
+              <button type="button" id="ffP2ResetBtn" class="px-3.5 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-200 font-display uppercase tracking-wider font-bold text-sm cursor-pointer">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ffP2Questions" class="flex-1 min-h-0 flex flex-col justify-between gap-2">
+          <!-- 5 Question Input Rows with duplicate badges -->
+        </div>
+
+        <div class="flex items-center justify-between gap-4 shrink-0">
+          <div id="ffP2StatusMsg" class="text-sm font-semibold text-amber-300"></div>
+          <button type="button" id="ffGoRevealBtn"
+            class="px-7 py-2.5 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-xl cursor-pointer shadow-lg">
+            Go to Reveal Board →
+          </button>
+        </div>
+      </section>
+
+      <!-- Sub-view D: Dual-Column Click-to-Reveal Board -->
+      <section id="ffRevealView" aria-label="Final Feud Reveal Board" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+        <!-- Win Banner (when >= 200) or Summary Banner -->
+        <div id="ffResultBanner" class="hidden rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0"></div>
+
+        <!-- Dual Column Board -->
+        <div class="flex-1 min-h-0 gold-frame rounded-2xl bg-stage-950/90 p-3 lg:p-4 flex flex-col gap-2">
+          <div class="grid grid-cols-12 gap-3 text-xs lg:text-sm font-display uppercase tracking-widest text-gold-300 pb-1 border-b border-gold-400/30 shrink-0">
+            <div class="col-span-5 flex justify-between px-2">
+              <span>Player 1 Answer</span>
+              <span>Pts</span>
+            </div>
+            <div class="col-span-2 text-center text-blue-200">Question</div>
+            <div class="col-span-5 flex justify-between px-2">
+              <span>Player 2 Answer</span>
+              <span>Pts</span>
+            </div>
+          </div>
+
+          <div id="ffRevealRows" class="flex-1 min-h-0 grid grid-rows-5 gap-2">
+            <!-- 5 dual-column rows -->
+          </div>
+        </div>
+
+        <!-- Running Total & Controls -->
+        <div class="flex items-center justify-between gap-4 bg-stage-900/95 border border-gold-400/50 rounded-xl px-4 py-2.5 shrink-0">
+          <div class="flex items-center gap-3">
+            <button type="button" id="ffRevealAllBtn"
+              class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 border border-blue-300/60 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer">
+              Reveal All
+            </button>
+            <button type="button" id="ffPlayAgainBtn"
+              class="px-5 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-gold-300 font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer">
+              New Game
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="hidden sm:block w-44 lg:w-56">
+              <div class="flex justify-between text-xs font-semibold text-blue-200 mb-1">
+                <span>FAST MONEY PROGRESS</span>
+                <span id="ffProgressPct">0%</span>
+              </div>
+              <div class="w-full h-3 bg-stage-950 rounded-full overflow-hidden border border-gold-400/40">
+                <div id="ffTotalProgressBar" class="h-full bg-gradient-to-r from-amber-500 via-gold-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="gold-bank-box px-6 py-1.5 rounded-xl flex items-baseline gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-blue-200">TOTAL</span>
+              <span id="ffRunningTotal" class="font-display font-bold text-3xl lg:text-4xl text-gold-300 tabular-nums">0</span>
+              <span class="font-display text-lg text-blue-200/80">/ 200</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN RED X STRIKE OVERLAY ==================== -->
+  <div id="strikeOverlay" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center pointer-events-none" aria-hidden="true">
+    <div id="strikeOverlayContent" class="flex items-center justify-center gap-6 lg:gap-10">
+      <!-- 1, 2, or 3 Giant Red X Boxes -->
+    </div>
+  </div>
+
+  <!-- ==================== NATIVE EDIT QUESTIONS JSON DIALOG ==================== -->
+  <dialog id="jsonModal" closedby="any" aria-labelledby="jsonModalTitle">
+    <div class="gold-frame rounded-2xl bg-stage-900 text-white p-5 lg:p-6 flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 id="jsonModalTitle" class="font-display text-2xl font-bold uppercase tracking-wider text-gold-300">
+            Edit Question Packs (JSON)
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-200/80">
+            Customize both Christmas Eve &amp; Christmas Day packs. Saved locally in your browser's <code class="text-gold-300">localStorage</code>.
+          </p>
+        </div>
+        <button type="button" id="closeJsonModalX" aria-label="Close modal"
+          class="w-9 h-9 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <label for="jsonTextarea" class="visually-hidden">Question Packs JSON</label>
+      <textarea id="jsonTextarea" spellcheck="false" autofocus
+        class="w-full h-[52vh] p-3.5 rounded-xl bg-stage-950 border-2 border-blue-400/40 focus:border-gold-400 text-emerald-200 font-mono text-xs sm:text-sm leading-relaxed resize-none"></textarea>
+
+      <div id="jsonErrorMsg" role="alert" class="hidden px-3.5 py-2 rounded-lg bg-red-950/90 border border-red-400 text-red-200 text-xs sm:text-sm font-medium"></div>
+      <div id="jsonSuccessMsg" class="hidden px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="resetJsonBtn"
+          class="px-4 py-2 rounded-lg bg-red-900/75 hover:bg-red-800 border border-red-400/60 text-red-100 font-semibold text-sm cursor-pointer">
+          Reset to Default
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelJsonBtn"
+            class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">
+            Close
+          </button>
+          <button type="button" id="saveJsonBtn"
+            class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
+            Save Custom Questions
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================================
+         1. DEFAULT QUESTION PACKS (100% SEPARATE EVE & DAY, WEIGHTS SUM TO 100)
+         ========================================================================= */
+      const STORAGE_KEY = 'christmas_family_feud_packs_v1';
+
+      const DEFAULT_PACKS = {
+        eve: {
+          id: 'eve',
+          name: 'Christmas Eve Pack (In-Laws)',
+          subtitle: 'In-Laws Edition',
+          rounds: [
+            {
+              title: 'Round 1',
+              type: 'standard',
+              multiplier: 1,
+              question: 'Name something people put on top of or decorate a Christmas tree with.',
+              answers: [
+                { text: 'Christmas Lights', points: 26, synonyms: ['lights', 'string lights', 'fairy lights', 'twinkle lights', 'led lights', 'tree lights', 'bulbs'] },
+                { text: 'Ornaments', points: 22, synonyms: ['ornament', 'baubles', 'balls', 'decorations', 'bulbs', 'glass balls', 'tree ornaments'] },
+                { text: 'Star', points: 15, synonyms: ['tree topper star', 'gold star', 'star topper', 'shining star', 'bethlehem star'] },
+                { text: 'Angel', points: 11, synonyms: ['angel topper', 'tree angel', 'christmas angel'] },
+                { text: 'Tinsel', points: 8, synonyms: ['icicles', 'silver tinsel', 'foil tinsel', 'shimmer'] },
+                { text: 'Garland / Ribbon', points: 7, synonyms: ['garland', 'ribbon', 'ribbons', 'bows', 'bow', 'beads', 'bead garland', 'mesh'] },
+                { text: 'Candy Canes', points: 6, synonyms: ['candy cane', 'peppermint', 'peppermint sticks', 'candy'] },
+                { text: 'Popcorn String', points: 5, synonyms: ['popcorn', 'popcorn garland', 'cranberry garland', 'cranberries'] }
+              ]
+            },
+            {
+              title: 'Round 2',
+              type: 'standard',
+              multiplier: 1,
+              question: 'Name a classic Christmas movie families watch every December.',
+              answers: [
+                { text: 'Home Alone', points: 25, synonyms: ['home alone 2', 'home alone 1', 'kevin mccallister'] },
+                { text: 'Elf', points: 22, synonyms: ['buddy the elf', 'will ferrell elf'] },
+                { text: "It's a Wonderful Life", points: 15, synonyms: ['its a wonderful life', 'wonderful life', 'george bailey'] },
+                { text: 'A Christmas Story', points: 12, synonyms: ['christmas story', 'ralphie', 'bb gun', 'red ryder'] },
+                { text: 'How the Grinch Stole Christmas', points: 10, synonyms: ['the grinch', 'grinch', 'grinch stole christmas'] },
+                { text: "National Lampoon's Christmas Vacation", points: 9, synonyms: ['christmas vacation', 'national lampoons', 'clark griswold', 'griswolds', 'vacation'] },
+                { text: 'The Polar Express', points: 7, synonyms: ['polar express', 'christmas train'] }
+              ]
+            },
+            {
+              title: 'Round 3',
+              type: 'standard',
+              multiplier: 2,
+              question: 'Name something kids leave out for Santa Claus on Christmas Eve.',
+              answers: [
+                { text: 'Cookies', points: 36, synonyms: ['cookie', 'chocolate chip cookies', 'sugar cookies', 'gingerbread cookies', 'biscuits'] },
+                { text: 'Milk', points: 28, synonyms: ['glass of milk', 'cold milk', 'warm milk', 'chocolate milk'] },
+                { text: 'Carrots (for Reindeer)', points: 14, synonyms: ['carrots', 'carrot', 'reindeer food', 'oatmeal', 'apples', 'treats for reindeer'] },
+                { text: 'Letter / Wish List', points: 10, synonyms: ['letter', 'note', 'santa letter', 'wish list', 'list', 'thank you note', 'drawing', 'card'] },
+                { text: 'Hot Chocolate', points: 7, synonyms: ['hot cocoa', 'cocoa', 'chocolate'] },
+                { text: 'Pie / Cake', points: 5, synonyms: ['pie', 'mince pie', 'cake', 'brownies', 'cupcake', 'dessert', 'pastry'] }
+              ]
+            },
+            {
+              title: 'Round 4',
+              type: 'standard',
+              multiplier: 3,
+              question: 'Name a gift people pretend to love even when they secretly want to return it.',
+              answers: [
+                { text: 'Ugly Sweater / Clothes', points: 34, synonyms: ['sweater', 'ugly sweater', 'christmas sweater', 'clothes', 'clothing', 'shirt', 'tie', 'necktie', 'pajamas', 'jacket'] },
+                { text: 'Socks / Underwear', points: 25, synonyms: ['socks', 'sock', 'underwear', 'undies', 'boxers', 'slippers'] },
+                { text: 'Fruitcake / Bad Food', points: 17, synonyms: ['fruitcake', 'fruit cake', 'food', 'stale candy', 'popcorn tin', 'cheese basket'] },
+                { text: 'Scented Candles / Soap', points: 13, synonyms: ['candle', 'candles', 'scented candle', 'soap', 'lotion', 'bath set', 'perfume', 'cologne', 'body wash'] },
+                { text: 'Novelty Mug / Knick-Knack', points: 11, synonyms: ['mug', 'coffee mug', 'cup', 'knick knack', 'figurine', 'decor', 'picture frame', 'calendar', 'trinket'] }
+              ]
+            },
+            {
+              title: 'Bonus Round',
+              type: 'bonus',
+              multiplier: 3,
+              question: 'Name a Christmas song you hear playing on repeat in stores during December.',
+              answers: [
+                { text: 'Jingle Bells', points: 30, synonyms: ['jingle bell', 'jingle bell rock'] },
+                { text: 'All I Want for Christmas Is You', points: 26, synonyms: ['mariah carey', 'all i want for christmas', 'all i want'] },
+                { text: 'Silent Night', points: 17, synonyms: ['silent night holy night'] },
+                { text: 'Rudolph the Red-Nosed Reindeer', points: 15, synonyms: ['rudolph', 'rudolph the reindeer'] },
+                { text: 'Frosty the Snowman', points: 12, synonyms: ['frosty', 'frosty snowman'] }
+              ]
+            },
+            {
+              title: 'Sudden Death',
+              type: 'sudden_death',
+              multiplier: 3,
+              question: 'SUDDEN DEATH (#1 Answer Only!): Name the #1 main dish served at Christmas dinner.',
+              answers: [
+                { text: 'Glazed / Roast Ham', points: 100, synonyms: ['ham', 'baked ham', 'glazed ham', 'honey ham', 'christmas ham', 'roast ham', 'spiral ham', 'pork'] }
+              ]
+            }
+          ],
+          finalFeud: [
+            {
+              question: "Name one of Santa's reindeer.",
+              answers: [
+                { text: 'Rudolph', points: 38, synonyms: ['rudolf', 'red nosed reindeer'] },
+                { text: 'Dasher', points: 18, synonyms: ['dash'] },
+                { text: 'Dancer', points: 12, synonyms: ['dance'] },
+                { text: 'Prancer', points: 9, synonyms: ['prance'] },
+                { text: 'Vixen', points: 7, synonyms: [] },
+                { text: 'Comet', points: 6, synonyms: [] },
+                { text: 'Blitzen', points: 5, synonyms: ['blixen'] },
+                { text: 'Cupid', points: 3, synonyms: [] },
+                { text: 'Donner', points: 2, synonyms: ['donder'] }
+              ]
+            },
+            {
+              question: 'Name a warm drink people enjoy in winter.',
+              answers: [
+                { text: 'Hot Chocolate', points: 42, synonyms: ['hot cocoa', 'cocoa', 'chocolate'] },
+                { text: 'Apple Cider', points: 18, synonyms: ['cider', 'hot cider', 'spiced cider', 'warm cider'] },
+                { text: 'Coffee', points: 14, synonyms: ['latte', 'peppermint mocha', 'mocha', 'espresso', 'cappuccino'] },
+                { text: 'Hot Tea', points: 11, synonyms: ['tea', 'chai', 'chamomile', 'green tea'] },
+                { text: 'Eggnog', points: 9, synonyms: ['egg nog', 'nog'] },
+                { text: 'Mulled Wine', points: 6, synonyms: ['wine', 'hot toddy', 'wassail', 'gluhwein', 'spiced wine'] }
+              ]
+            },
+            {
+              question: 'Name something you need to wrap a Christmas present.',
+              answers: [
+                { text: 'Wrapping Paper', points: 36, synonyms: ['paper', 'gift wrap', 'wrap', 'tissue paper', 'gift bag', 'bag'] },
+                { text: 'Tape', points: 28, synonyms: ['scotch tape', 'clear tape', 'sellotape'] },
+                { text: 'Scissors', points: 16, synonyms: ['scissor', 'shears'] },
+                { text: 'Ribbon / Bow', points: 12, synonyms: ['ribbon', 'bow', 'bows', 'string', 'twine'] },
+                { text: 'Gift Tag / Pen', points: 5, synonyms: ['tag', 'tags', 'gift tag', 'label', 'sticker', 'name tag', 'pen', 'marker'] },
+                { text: 'Box', points: 3, synonyms: ['gift box', 'cardboard box', 'shirt box'] }
+              ]
+            },
+            {
+              question: 'Name a color associated with Christmas.',
+              answers: [
+                { text: 'Red', points: 44, synonyms: ['crimson', 'scarlet', 'burgundy'] },
+                { text: 'Green', points: 31, synonyms: ['emerald', 'pine green', 'forest green'] },
+                { text: 'Gold', points: 11, synonyms: ['golden', 'yellow'] },
+                { text: 'White', points: 8, synonyms: ['snow white', 'ivory', 'cream'] },
+                { text: 'Silver', points: 6, synonyms: ['gray', 'grey', 'blue'] }
+              ]
+            },
+            {
+              question: 'Name something people hang by the fireplace for Christmas.',
+              answers: [
+                { text: 'Stockings', points: 52, synonyms: ['stocking', 'socks', 'christmas stockings'] },
+                { text: 'Garland', points: 18, synonyms: ['pine garland', 'greenery', 'evergreen', 'boughs', 'tinsel'] },
+                { text: 'Wreath', points: 12, synonyms: ['christmas wreath', 'wreaths'] },
+                { text: 'Lights', points: 10, synonyms: ['string lights', 'christmas lights', 'fairy lights', 'twinkle lights'] },
+                { text: 'Mistletoe', points: 5, synonyms: ['holly'] },
+                { text: 'Ornaments / Cards', points: 3, synonyms: ['ornaments', 'cards', 'christmas cards', 'bells', 'bows'] }
+              ]
+            }
+          ]
+        },
+
+        day: {
+          id: 'day',
+          name: "Christmas Day Pack (Brother's)",
+          subtitle: "Brother's Edition",
+          rounds: [
+            {
+              title: 'Round 1',
+              type: 'standard',
+              multiplier: 1,
+              question: "Name something you're likely to see in a snowy front yard in December.",
+              answers: [
+                { text: 'Snowman', points: 27, synonyms: ['frosty', 'snowmen', 'snow person', 'snow family'] },
+                { text: 'Inflatable Santa / Lawn Decor', points: 19, synonyms: ['inflatable', 'inflatables', 'blow up', 'blow up santa', 'santa', 'plastic santa', 'yard decorations'] },
+                { text: 'Christmas Lights', points: 16, synonyms: ['lights', 'outdoor lights', 'icicle lights', 'roof lights', 'led lights', 'house lights'] },
+                { text: 'Wreath on the Door', points: 11, synonyms: ['wreath', 'door wreath', 'wreaths'] },
+                { text: 'Reindeer / Sleigh Display', points: 9, synonyms: ['reindeer', 'light up reindeer', 'sleigh', 'deer'] },
+                { text: 'Icicles', points: 7, synonyms: ['icicle', 'ice', 'snowflakes', 'snowdrift'] },
+                { text: 'Snow Shovel / Snowblower', points: 6, synonyms: ['shovel', 'snow shovel', 'snowblower', 'snow blower', 'salt', 'sled'] },
+                { text: 'Nativity Scene', points: 5, synonyms: ['nativity', 'manger', 'baby jesus', 'wise men'] }
+              ]
+            },
+            {
+              title: 'Round 2',
+              type: 'standard',
+              multiplier: 1,
+              question: 'Name a classic stocking stuffer you find on Christmas morning.',
+              answers: [
+                { text: 'Candy / Chocolate', points: 28, synonyms: ['candy', 'chocolate', 'candy cane', 'candy canes', 'chocolates', 'sweets', 'chocolate coins', 'reeses', 'hershey', 'm&ms', 'mint'] },
+                { text: 'Socks', points: 20, synonyms: ['sock', 'fuzzy socks', 'christmas socks', 'warm socks'] },
+                { text: 'Gift Card / Cash', points: 15, synonyms: ['gift card', 'gift cards', 'money', 'cash', 'lottery ticket', 'scratch off', 'scratcher'] },
+                { text: 'Chapstick / Lip Balm', points: 12, synonyms: ['chapstick', 'lip balm', 'lotion', 'hand cream', 'lip gloss'] },
+                { text: 'Small Toys / Card Games', points: 10, synonyms: ['toys', 'toy', 'cards', 'playing cards', 'uno', 'legos', 'lego', 'mini games', 'puzzles', 'fidget', 'stickers'] },
+                { text: 'Orange / Tangerine', points: 8, synonyms: ['orange', 'oranges', 'tangerine', 'clementine', 'fruit', 'nuts', 'walnuts'] },
+                { text: 'Toothbrush / Toiletries', points: 7, synonyms: ['toothbrush', 'toothpaste', 'soap', 'shampoo', 'deodorant', 'perfume', 'mini toiletries', 'razor'] }
+              ]
+            },
+            {
+              title: 'Round 3',
+              type: 'standard',
+              multiplier: 2,
+              question: 'Name something that goes wrong when hosting a big family holiday dinner.',
+              answers: [
+                { text: 'Burning / Overcooking Food', points: 31, synonyms: ['burned food', 'burnt food', 'burn', 'burning', 'burning the turkey', 'dry turkey', 'overcooking', 'ruined food', 'undercooked', 'raw'] },
+                { text: 'Running Out of Food / Drinks', points: 21, synonyms: ['run out of food', 'not enough food', 'no ice', 'running out of drinks', 'forgot an ingredient', 'forgot food'] },
+                { text: 'Family Argument / Politics', points: 18, synonyms: ['argument', 'fighting', 'fight', 'drama', 'politics', 'bickering', 'yelling', 'awkward conversation'] },
+                { text: 'Guests Arriving Late', points: 13, synonyms: ['late', 'running late', 'late guests', 'traffic', 'snowstorm', 'no show', 'uninvited guests', 'early guests'] },
+                { text: 'Spills / Broken Dishes', points: 10, synonyms: ['spill', 'spills', 'spilled wine', 'spilled gravy', 'broken plate', 'broken glass', 'mess', 'stain', 'dropped food'] },
+                { text: 'Oven / Power Breaks Down', points: 7, synonyms: ['oven breaks', 'power outage', 'power goes out', 'stove breaks', 'smoke alarm', 'fire alarm', 'plumbing', 'toilet clogs'] }
+              ]
+            },
+            {
+              title: 'Round 4',
+              type: 'standard',
+              multiplier: 3,
+              question: 'Name something Santa Claus is famous for wearing or carrying.',
+              answers: [
+                { text: 'Red Suit / Coat', points: 32, synonyms: ['red suit', 'suit', 'coat', 'red coat', 'jacket', 'velvet suit', 'red outfit', 'fur coat'] },
+                { text: 'Toy Sack / Bag of Gifts', points: 26, synonyms: ['bag', 'sack', 'toy bag', 'toy sack', 'presents', 'gifts', 'bag of toys', 'bag of presents', 'naughty list', 'list'] },
+                { text: 'Santa Hat', points: 18, synonyms: ['hat', 'red hat', 'cap', 'pom pom hat'] },
+                { text: 'Black Boots', points: 13, synonyms: ['boots', 'boot', 'shoes'] },
+                { text: 'Big Black Belt', points: 11, synonyms: ['belt', 'buckle', 'belt buckle', 'glasses', 'spectacles', 'gloves', 'mittens'] }
+              ]
+            },
+            {
+              title: 'Bonus Round',
+              type: 'bonus',
+              multiplier: 3,
+              question: 'Name an activity families do together on Christmas afternoon.',
+              answers: [
+                { text: 'Watch Movies / Sports', points: 31, synonyms: ['watch movies', 'movies', 'movie', 'watch tv', 'tv', 'football', 'basketball', 'nba', 'nfl', 'sports'] },
+                { text: 'Play Board or Card Games', points: 25, synonyms: ['games', 'board games', 'card games', 'cards', 'puzzles', 'puzzle', 'trivia', 'charades', 'family feud', 'video games'] },
+                { text: 'Take a Nap', points: 19, synonyms: ['nap', 'sleep', 'sleeping', 'rest', 'food coma', 'lounging'] },
+                { text: 'Eat Leftovers / Dessert', points: 14, synonyms: ['eat', 'eating', 'leftovers', 'dessert', 'pie', 'cookies', 'snack', 'drink', 'dinner'] },
+                { text: 'Go Sledding / Play in Snow', points: 11, synonyms: ['sledding', 'sled', 'snow', 'play outside', 'walk', 'ice skating', 'build a snowman', 'snowball fight', 'look at lights'] }
+              ]
+            },
+            {
+              title: 'Sudden Death',
+              type: 'sudden_death',
+              multiplier: 3,
+              question: 'SUDDEN DEATH (#1 Answer Only!): Name the #1 thing people forget to buy until Christmas Eve.',
+              answers: [
+                { text: 'Batteries', points: 100, synonyms: ['battery', 'aa batteries', 'aaa batteries', 'double a', 'triple a', 'duracell', 'energizer'] }
+              ]
+            }
+          ],
+          finalFeud: [
+            {
+              question: 'Name a dessert people eat on Christmas Day.',
+              answers: [
+                { text: 'Pie', points: 34, synonyms: ['apple pie', 'pumpkin pie', 'pecan pie', 'cherry pie', 'mince pie'] },
+                { text: 'Cookies', points: 26, synonyms: ['cookie', 'christmas cookies', 'sugar cookies', 'shortbread'] },
+                { text: 'Cake', points: 15, synonyms: ['yule log', 'fruitcake', 'chocolate cake', 'pound cake', 'cupcakes', 'bundt cake'] },
+                { text: 'Gingerbread', points: 10, synonyms: ['gingerbread house', 'gingerbread men', 'gingerbread cookies'] },
+                { text: 'Brownies / Fudge', points: 8, synonyms: ['brownies', 'brownie', 'fudge', 'chocolate', 'peppermint bark'] },
+                { text: 'Cheesecake / Pudding', points: 7, synonyms: ['cheesecake', 'pudding', 'christmas pudding', 'figgy pudding', 'ice cream', 'tiramisu', 'trifle'] }
+              ]
+            },
+            {
+              question: 'Name something you build or make out of snow.',
+              answers: [
+                { text: 'Snowman', points: 54, synonyms: ['frosty', 'snowmen', 'snow woman', 'snow person'] },
+                { text: 'Snowball', points: 20, synonyms: ['snowballs', 'snowball fight'] },
+                { text: 'Snow Fort / Igloo', points: 14, synonyms: ['fort', 'snow fort', 'igloo', 'castle', 'snow castle', 'wall', 'cave', 'tunnel'] },
+                { text: 'Snow Angel', points: 12, synonyms: ['angel', 'snow angels'] }
+              ]
+            },
+            {
+              question: "Name a word that starts with 'Snow'.",
+              answers: [
+                { text: 'Snowman', points: 35, synonyms: ['snowmen'] },
+                { text: 'Snowflake', points: 24, synonyms: ['snowflakes'] },
+                { text: 'Snowball', points: 18, synonyms: ['snowballs'] },
+                { text: 'Snowfall', points: 9, synonyms: ['snow day', 'snowdrift'] },
+                { text: 'Snowboard', points: 8, synonyms: ['snowboarding', 'snowmobile', 'snowshoes', 'snowplow', 'snowblower'] },
+                { text: 'Snowstorm', points: 6, synonyms: ['snow globe', 'snowglobe', 'snowy', 'snowsuit', 'snowbank'] }
+              ]
+            },
+            {
+              question: 'Name something people wear to stay warm outside in December.',
+              answers: [
+                { text: 'Coat / Jacket', points: 36, synonyms: ['coat', 'jacket', 'winter coat', 'parka', 'puffer', 'overcoat', 'sweater'] },
+                { text: 'Gloves / Mittens', points: 24, synonyms: ['gloves', 'glove', 'mittens', 'mitten'] },
+                { text: 'Hat / Beanie', points: 18, synonyms: ['hat', 'beanie', 'winter hat', 'knit hat', 'toque', 'earmuffs', 'ear muffs'] },
+                { text: 'Scarf', points: 14, synonyms: ['scarves', 'neck warmer'] },
+                { text: 'Boots', points: 8, synonyms: ['snow boots', 'winter boots', 'socks', 'wool socks', 'snow pants'] }
+              ]
+            },
+            {
+              question: 'Name a place people travel to visit during the Christmas holidays.',
+              answers: [
+                { text: "Family / Parents' House", points: 42, synonyms: ['family', 'parents', 'grandmas', 'grandparents', 'home', 'hometown', 'in laws', 'relatives', 'moms house'] },
+                { text: 'Beach / Florida / Warm Climate', points: 22, synonyms: ['beach', 'florida', 'hawaii', 'mexico', 'caribbean', 'california', 'cruise', 'disney', 'disney world', 'tropics', 'warm'] },
+                { text: 'Ski Resort / Mountains', points: 16, synonyms: ['mountains', 'ski resort', 'skiing', 'cabin', 'colorado', 'vermont', 'alps', 'aspen', 'lake tahoe'] },
+                { text: 'New York City', points: 12, synonyms: ['new york', 'nyc', 'manhattan', 'rockefeller center', 'chicago'] },
+                { text: 'Europe / Abroad', points: 8, synonyms: ['europe', 'london', 'paris', 'germany', 'italy', 'north pole', 'las vegas'] }
+              ]
+            }
+          ]
+        }
+      };
+
+      /* =========================================================================
+         2. WEB AUDIO API SYNTHESIZER (ZERO EXTERNAL FILES)
+         ========================================================================= */
+      const AudioFX = (() => {
+        let ctx = null;
+        let enabled = true;
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function unlock() {
+          ensureContext();
+        }
+
+        function setEnabled(val) {
+          enabled = Boolean(val);
+        }
+
+        function isEnabled() {
+          return enabled;
+        }
+
+        function ding() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const freqs = [1046.5, 1318.5, 1567.98, 2093.0];
+          freqs.forEach((f, i) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = i === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            const peak = i === 0 ? 0.22 : 0.14 / (i + 0.5);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(peak, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 0.72);
+          });
+        }
+
+        function buzzer() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const filter = ac.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, now);
+          filter.Q.setValueAtTime(3.2, now);
+
+          const master = ac.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.linearRampToValueAtTime(0.32, now + 0.018);
+          master.gain.setValueAtTime(0.30, now + 0.44);
+          master.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+
+          filter.connect(master);
+          master.connect(ac.destination);
+
+          [88, 94.5, 178].forEach((freq, idx) => {
+            const osc = ac.createOscillator();
+            osc.type = idx === 2 ? 'square' : 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+            osc.connect(filter);
+            osc.start(now);
+            osc.stop(now + 0.65);
+          });
+        }
+
+        function duplicate() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          [0, 0.18].forEach((offset) => {
+            const filter = ac.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(680, now + offset);
+            filter.Q.setValueAtTime(2.0, now + offset);
+
+            const gain = ac.createGain();
+            gain.gain.setValueAtTime(0.0001, now + offset);
+            gain.gain.linearRampToValueAtTime(0.26, now + offset + 0.01);
+            gain.gain.setValueAtTime(0.24, now + offset + 0.10);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.14);
+
+            filter.connect(gain);
+            gain.connect(ac.destination);
+
+            [225, 240].forEach((freq) => {
+              const osc = ac.createOscillator();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(freq, now + offset);
+              osc.connect(filter);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.15);
+            });
+          });
+        }
+
+        function flip() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+
+          // Mechanical clack
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+
+          // Filtered whoosh
+          const bufLen = Math.floor(ac.sampleRate * 0.07);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const hp = ac.createBiquadFilter();
+          hp.type = 'bandpass';
+          hp.frequency.setValueAtTime(1400, now);
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.11, now);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+          src.connect(hp);
+          hp.connect(ng);
+          ng.connect(ac.destination);
+          src.start(now);
+        }
+
+        function tick() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(920, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.035);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        }
+
+        function win() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const notes = [
+            { f: 523.25, t: 0.00, d: 0.16 },
+            { f: 659.25, t: 0.11, d: 0.16 },
+            { f: 783.99, t: 0.22, d: 0.16 },
+            { f: 1046.50, t: 0.34, d: 0.65 },
+            { f: 1318.51, t: 0.34, d: 0.65 },
+            { f: 1567.98, t: 0.34, d: 0.65 }
+          ];
+          notes.forEach((n) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            gain.gain.setValueAtTime(0.0001, now + n.t);
+            gain.gain.linearRampToValueAtTime(0.16, now + n.t + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.04);
+          });
+        }
+
+        return { unlock, setEnabled, isEnabled, ding, buzzer, duplicate, flip, tick, win };
+      })();
+
+      /* =========================================================================
+         3. FUZZY GUESS NORMALIZATION & MATCHING
+         ========================================================================= */
+      const IRREGULAR_SINGULARS = {
+        elves: 'elf',
+        snowmen: 'snowman',
+        scarves: 'scarf',
+        knives: 'knife',
+        leaves: 'leaf',
+        children: 'child',
+        men: 'man',
+        women: 'woman',
+        people: 'person',
+        geese: 'goose',
+        mice: 'mouse',
+        feet: 'foot',
+        teeth: 'tooth'
+      };
+
+      const KEEP_S_WORDS = new Set([
+        'christmas', 'claus', 'jesus', 'glass', 'dress', 'grass', 'mess', 'less', 'yes', 'gas', 'bus', 'plus'
+      ]);
+
+      const KEEP_IE_PLURALS = new Set([
+        'cookies', 'brownies', 'movies', 'pies', 'ties', 'beanies', 'undies', 'toiletries'
+      ]);
+
+      function normalizeText(raw) {
+        if (!raw) return '';
+        let s = String(raw).toLowerCase().trim();
+        // Normalize smart apostrophes and strip possessive 's
+        s = s.replace(/[’'`]/g, "'");
+        s = s.replace(/'s\b/g, '');
+        s = s.replace(/'/g, '');
+        // Replace punctuation/slashes/hyphens with spaces
+        s = s.replace(/[^a-z0-9\s]/g, ' ');
+        s = s.replace(/\s+/g, ' ').trim();
+        // Drop leading articles a / an / the
+        s = s.replace(/^(a|an|the)\s+/i, '').trim();
+        return s;
+      }
+
+      function singularizeWord(w) {
+        if (!w || w.length <= 2) return w;
+        if (IRREGULAR_SINGULARS[w]) return IRREGULAR_SINGULARS[w];
+        if (KEEP_S_WORDS.has(w)) return w;
+        if (KEEP_IE_PLURALS.has(w)) return w.slice(0, -1);
+        if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+        if (w.length > 4 && /(ches|shes|xes|zes|sses)$/.test(w)) return w.slice(0, -2);
+        if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is')) {
+          return w.slice(0, -1);
+        }
+        return w;
+      }
+
+      function singularizePhrase(norm) {
+        if (!norm) return '';
+        return norm.split(' ').map(singularizeWord).join(' ');
+      }
+
+      function buildAnswerVariants(answer) {
+        const rawList = [answer.text, ...(Array.isArray(answer.synonyms) ? answer.synonyms : [])];
+        // Also split slash-separated answer display text like "Gloves / Mittens" into individual candidates
+        if (typeof answer.text === 'string' && answer.text.includes('/')) {
+          answer.text.split('/').forEach((part) => rawList.push(part));
+        }
+        const variants = [];
+        const seen = new Set();
+        for (const item of rawList) {
+          const norm = normalizeText(item);
+          if (!norm) continue;
+          const sing = singularizePhrase(norm);
+          if (!seen.has(norm)) {
+            seen.add(norm);
+            variants.push({ norm, sing });
+          }
+        }
+        return variants;
+      }
+
+      function wordBoundaryContains(haystack, needle) {
+        if (!haystack || !needle || needle.length < 4) return false;
+        const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(haystack);
+      }
+
+      function matchGuessAgainstAnswers(rawGuess, answers, revealedMask = null) {
+        const gNorm = normalizeText(rawGuess);
+        if (!gNorm) return { status: 'empty' };
+        const gSing = singularizePhrase(gNorm);
+
+        const matchScore = (answer) => {
+          const variants = buildAnswerVariants(answer);
+          for (const v of variants) {
+            if (gNorm === v.norm || gSing === v.sing) return 3; // Exact / singular-plural match
+          }
+          for (const v of variants) {
+            if (wordBoundaryContains(v.sing, gSing) || wordBoundaryContains(gSing, v.sing)) {
+              return 2; // Whole-word phrase containment
+            }
+          }
+          return 0;
+        };
+
+        let bestUnrevealed = { score: 0, index: -1 };
+        let bestRevealed = { score: 0, index: -1 };
+
+        answers.forEach((ans, idx) => {
+          const sc = matchScore(ans);
+          if (sc <= 0) return;
+          const isRev = Array.isArray(revealedMask) ? Boolean(revealedMask[idx]) : false;
+          if (isRev) {
+            if (sc > bestRevealed.score) bestRevealed = { score: sc, index: idx };
+          } else {
+            if (sc > bestUnrevealed.score) bestUnrevealed = { score: sc, index: idx };
+          }
+        });
+
+        // If exact match exists on an already-revealed answer and only weak match on unrevealed, prefer exact
+        if (bestRevealed.score === 3 && bestUnrevealed.score < 3) {
+          return { status: 'already_revealed', index: bestRevealed.index, answer: answers[bestRevealed.index] };
+        }
+        if (bestUnrevealed.index >= 0) {
+          return { status: 'match', index: bestUnrevealed.index, answer: answers[bestUnrevealed.index] };
+        }
+        if (bestRevealed.index >= 0) {
+          return { status: 'already_revealed', index: bestRevealed.index, answer: answers[bestRevealed.index] };
+        }
+        return { status: 'miss' };
+      }
+
+      /* =========================================================================
+         4. STATE MANAGEMENT & LOCALSTORAGE
+         ========================================================================= */
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadPacksFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { packs: deepClone(DEFAULT_PACKS), isCustom: false };
+          const parsed = JSON.parse(raw);
+          if (validatePacksSchema(parsed).ok) {
+            return { packs: parsed, isCustom: true };
+          }
+        } catch (err) {
+          // Ignore corrupted or unavailable storage
+        }
+        return { packs: deepClone(DEFAULT_PACKS), isCustom: false };
+      }
+
+      function validatePacksSchema(obj) {
+        if (!obj || typeof obj !== 'object') return { ok: false, error: 'Root JSON must be an object with "eve" and "day" packs.' };
+        for (const key of ['eve', 'day']) {
+          const p = obj[key];
+          if (!p || typeof p !== 'object') return { ok: false, error: `Missing pack "${key}".` };
+          if (!Array.isArray(p.rounds) || p.rounds.length < 1) return { ok: false, error: `Pack "${key}" must have at least 1 round.` };
+          for (let i = 0; i < p.rounds.length; i++) {
+            const r = p.rounds[i];
+            if (!r.question || !Array.isArray(r.answers) || r.answers.length < 1) {
+              return { ok: false, error: `Pack "${key}" round ${i + 1} needs a question and at least 1 answer.` };
+            }
+          }
+          if (!Array.isArray(p.finalFeud) || p.finalFeud.length !== 5) {
+            return { ok: false, error: `Pack "${key}" must have exactly 5 Final Feud questions.` };
+          }
+        }
+        return { ok: true };
+      }
+
+      const loaded = loadPacksFromStorage();
+
+      const state = {
+        packs: loaded.packs,
+        isCustomPacks: loaded.isCustom,
+        selectedPackId: 'eve',
+        screen: 'SETUP', // 'SETUP' | 'GAME' | 'FINAL_FEUD'
+        teamNames: ['Team Holly', 'Team Mistletoe'],
+        scores: [0, 0],
+        targetScore: 200,
+
+        // Main Round State
+        roundIndex: 0,
+        phase: 'FACE_OFF', // 'FACE_OFF' | 'PLAY_OR_PASS' | 'PLAY' | 'STEAL' | 'ROUND_OVER'
+        revealed: [],
+        roundBank: 0, // already multiplied points accumulated
+        strikes: 0,
+        controllingTeam: 0, // 0 or 1
+        stealingTeam: 1,
+        faceOffActiveTeam: 0,
+        faceOffResults: [null, null], // best rank index (0 is #1) or 'miss'
+        faceOffWinner: 0,
+        roundWinner: null,
+        roundAwardedPoints: 0,
+
+        // Final Feud State
+        ff: {
+          subPhase: 'FF_P1', // 'FF_P1' | 'FF_CURTAIN' | 'FF_P2' | 'FF_REVEAL'
+          playingTeam: 0,
+          p1Answers: ['', '', '', '', ''],
+          p2Answers: ['', '', '', '', ''],
+          p1Scored: [], // [{ text, matchedIndex, points }]
+          p2Scored: [],
+          p1RevealedText: [false, false, false, false, false],
+          p1RevealedPts: [false, false, false, false, false],
+          p2RevealedText: [false, false, false, false, false],
+          p2RevealedPts: [false, false, false, false, false],
+          p2Duplicates: [false, false, false, false, false],
+          timerSec: 20,
+          timerRunning: false,
+          timerHandle: null,
+          winCelebrated: false
+        }
+      };
+
+      /* =========================================================================
+         5. DOM REFERENCES
+         ========================================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        liveAnnouncer: $('liveAnnouncer'),
+        setupScreen: $('setupScreen'),
+        gameScreen: $('gameScreen'),
+        finalFeudScreen: $('finalFeudScreen'),
+
+        // Setup
+        packBtnEve: $('packBtnEve'),
+        packBtnDay: $('packBtnDay'),
+        packEveMeta: $('packEveMeta'),
+        packDayMeta: $('packDayMeta'),
+        customJsonBadge: $('customJsonBadge'),
+        team1Input: $('team1Input'),
+        team2Input: $('team2Input'),
+        targetScoreInput: $('targetScoreInput'),
+        startGameBtn: $('startGameBtn'),
+        setupEditJsonBtn: $('setupEditJsonBtn'),
+
+        // Game
+        backToSetupBtn: $('backToSetupBtn'),
+        gameEditJsonBtn: $('gameEditJsonBtn'),
+        headerFinalFeudBtn: $('headerFinalFeudBtn'),
+        roundBadge: $('roundBadge'),
+        packTitleBadge: $('packTitleBadge'),
+        roundBankDisplay: $('roundBankDisplay'),
+        multiplierPill: $('multiplierPill'),
+        team1Card: $('team1Card'),
+        team2Card: $('team2Card'),
+        team1NameDisplay: $('team1NameDisplay'),
+        team2NameDisplay: $('team2NameDisplay'),
+        team1ScoreDisplay: $('team1ScoreDisplay'),
+        team2ScoreDisplay: $('team2ScoreDisplay'),
+        team1RoleBadge: $('team1RoleBadge'),
+        team2RoleBadge: $('team2RoleBadge'),
+        team1ProgressBar: $('team1ProgressBar'),
+        team2ProgressBar: $('team2ProgressBar'),
+        team1MinusBtn: $('team1MinusBtn'),
+        team1PlusBtn: $('team1PlusBtn'),
+        team2MinusBtn: $('team2MinusBtn'),
+        team2PlusBtn: $('team2PlusBtn'),
+        phasePill: $('phasePill'),
+        strikeTracker: $('strikeTracker'),
+        questionText: $('questionText'),
+        phaseActionBar: $('phaseActionBar'),
+        boardGrid: $('boardGrid'),
+        guessForm: $('guessForm'),
+        guessInput: $('guessInput'),
+        submitGuessBtn: $('submitGuessBtn'),
+        manualStrikeBtn: $('manualStrikeBtn'),
+        feedbackBanner: $('feedbackBanner'),
+
+        // Strike Overlay
+        strikeOverlay: $('strikeOverlay'),
+        strikeOverlayContent: $('strikeOverlayContent'),
+
+        // Final Feud
+        ffBackToSetupBtn: $('ffBackToSetupBtn'),
+        ffTeamSubtitle: $('ffTeamSubtitle'),
+        ffPhaseBadge: $('ffPhaseBadge'),
+        ffPlayer1View: $('ffPlayer1View'),
+        ffCurtainView: $('ffCurtainView'),
+        ffPlayer2View: $('ffPlayer2View'),
+        ffRevealView: $('ffRevealView'),
+        ffP1Timer: $('ffP1Timer'),
+        ffP1StartBtn: $('ffP1StartBtn'),
+        ffP1PauseBtn: $('ffP1PauseBtn'),
+        ffP1ResetBtn: $('ffP1ResetBtn'),
+        ffP1Questions: $('ffP1Questions'),
+        ffLockP1Btn: $('ffLockP1Btn'),
+        ffStartP2ViewBtn: $('ffStartP2ViewBtn'),
+        ffP2Timer: $('ffP2Timer'),
+        ffP2StartBtn: $('ffP2StartBtn'),
+        ffP2PauseBtn: $('ffP2PauseBtn'),
+        ffP2ResetBtn: $('ffP2ResetBtn'),
+        ffP2Questions: $('ffP2Questions'),
+        ffP2StatusMsg: $('ffP2StatusMsg'),
+        ffGoRevealBtn: $('ffGoRevealBtn'),
+        ffResultBanner: $('ffResultBanner'),
+        ffRevealRows: $('ffRevealRows'),
+        ffRevealAllBtn: $('ffRevealAllBtn'),
+        ffPlayAgainBtn: $('ffPlayAgainBtn'),
+        ffRunningTotal: $('ffRunningTotal'),
+        ffTotalProgressBar: $('ffTotalProgressBar'),
+        ffProgressPct: $('ffProgressPct'),
+
+        // JSON Modal
+        jsonModal: $('jsonModal'),
+        jsonTextarea: $('jsonTextarea'),
+        jsonErrorMsg: $('jsonErrorMsg'),
+        jsonSuccessMsg: $('jsonSuccessMsg'),
+        closeJsonModalX: $('closeJsonModalX'),
+        cancelJsonBtn: $('cancelJsonBtn'),
+        resetJsonBtn: $('resetJsonBtn'),
+        saveJsonBtn: $('saveJsonBtn')
+      };
+
+      /* =========================================================================
+         6. HELPERS & ACCESSIBILITY ANNOUNCER
+         ========================================================================= */
+      function currentPack() {
+        return state.packs[state.selectedPackId] || state.packs.eve;
+      }
+
+      function currentRound() {
+        const pack = currentPack();
+        return pack.rounds[state.roundIndex] || pack.rounds[0];
+      }
+
+      function announce(msg) {
+        els.liveAnnouncer.textContent = '';
+        requestAnimationFrame(() => {
+          els.liveAnnouncer.textContent = msg;
+        });
+      }
+
+      function setFeedback(text, tone = 'info') {
+        const colors = {
+          info: 'text-blue-200',
+          success: 'text-emerald-300',
+          warn: 'text-amber-300',
+          error: 'text-red-300'
+        };
+        els.feedbackBanner.className = `hidden md:flex items-center justify-end min-w-[210px] max-w-[320px] text-right text-xs lg:text-sm font-semibold truncate ${colors[tone] || colors.info}`;
+        els.feedbackBanner.textContent = text;
+        announce(text);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function updateSoundButtons() {
+        const on = AudioFX.isEnabled();
+        document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(on));
+          const icon = btn.querySelector('.sound-icon');
+          const label = btn.querySelector('.sound-label');
+          if (icon) icon.textContent = on ? '🔊' : '🔇';
+          if (label) label.textContent = on ? 'Sound: ON' : 'Sound: OFF';
+        });
+      }
+
+      function showScreen(name) {
+        state.screen = name;
+        els.setupScreen.classList.toggle('hidden', name !== 'SETUP');
+        els.gameScreen.classList.toggle('hidden', name !== 'GAME');
+        els.finalFeudScreen.classList.toggle('hidden', name !== 'FINAL_FEUD');
+        if (name === 'SETUP') {
+          document.title = 'Setup | Christmas Family Feud';
+          stopFFTimer();
+          renderSetup();
+        } else if (name === 'GAME') {
+          document.title = `${currentRound().title} | Christmas Family Feud`;
+          stopFFTimer();
+          renderGame();
+        } else if (name === 'FINAL_FEUD') {
+          document.title = 'Final Feud | Christmas Family Feud';
+          renderFinalFeud();
+        }
+      }
+
+      /* =========================================================================
+         7. DRAMATIC RED X OVERLAY & CONFETTI
+         ========================================================================= */
+      let strikeOverlayTimeout = null;
+
+      function showStrikeOverlay(count = 1, onComplete = null) {
+        if (strikeOverlayTimeout) {
+          clearTimeout(strikeOverlayTimeout);
+          strikeOverlayTimeout = null;
+        }
+        const safeCount = Math.max(1, Math.min(3, count));
+        els.strikeOverlayContent.innerHTML = '';
+        for (let i = 0; i < safeCount; i++) {
+          const box = document.createElement('div');
+          box.className = 'strike-x-box rounded-3xl flex items-center justify-center';
+          box.style.width = safeCount === 3 ? 'clamp(130px, 19vw, 230px)' : 'clamp(170px, 24vw, 270px)';
+          box.style.height = box.style.width;
+          box.style.animationDelay = `${i * 70}ms`;
+          box.innerHTML = `<span class="strike-x-glyph font-display font-bold leading-none" style="font-size: clamp(6rem, 13vw, 11rem);">X</span>`;
+          els.strikeOverlayContent.appendChild(box);
+        }
+        els.strikeOverlay.classList.remove('hidden');
+
+        strikeOverlayTimeout = setTimeout(() => {
+          els.strikeOverlay.classList.add('hidden');
+          strikeOverlayTimeout = null;
+          if (typeof onComplete === 'function') onComplete();
+        }, 1150);
+      }
+
+      function launchConfetti() {
+        const colors = ['#facc15', '#fde047', '#ef4444', '#22c55e', '#ffffff', '#60a5fa'];
+        for (let i = 0; i < 65; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          const size = 7 + Math.random() * 8;
+          piece.style.width = `${size}px`;
+          piece.style.height = `${size * (Math.random() > 0.5 ? 1.4 : 0.8)}px`;
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.borderRadius = Math.random() > 0.5 ? '2px' : '999px';
+          piece.style.animationDuration = `${2.2 + Math.random() * 2.1}s`;
+          piece.style.animationDelay = `${Math.random() * 0.45}s`;
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 4800);
+        }
+      }
+
+      /* =========================================================================
+         8. SETUP SCREEN LOGIC
+         ========================================================================= */
+      function renderSetup() {
+        const isEve = state.selectedPackId === 'eve';
+        [
+          { btn: els.packBtnEve, active: isEve },
+          { btn: els.packBtnDay, active: !isEve }
+        ].forEach(({ btn, active }) => {
+          btn.setAttribute('aria-checked', String(active));
+          btn.classList.toggle('border-gold-400', active);
+          btn.classList.toggle('bg-stage-900/95', active);
+          btn.classList.toggle('shadow-[0_0_24px_rgba(250,204,21,0.28)]', active);
+          btn.classList.toggle('border-blue-400/30', !active);
+          btn.classList.toggle('bg-stage-900/70', !active);
+          const title = btn.querySelector('.font-display');
+          const badge = btn.querySelector('.pack-check');
+          if (title) {
+            title.classList.toggle('text-gold-300', active);
+            title.classList.toggle('text-white', !active);
+          }
+          if (badge) badge.classList.toggle('hidden', !active);
+        });
+
+        els.packEveMeta.textContent = `${state.packs.eve.rounds.length} Main/Tie-Breaker Rounds • ${state.packs.eve.finalFeud.length} Final Feud Questions`;
+        els.packDayMeta.textContent = `${state.packs.day.rounds.length} Separate Rounds • ${state.packs.day.finalFeud.length} Separate Final Feud Questions`;
+        els.customJsonBadge.classList.toggle('hidden', !state.isCustomPacks);
+      }
+
+      function startNewGame() {
+        AudioFX.unlock();
+        AudioFX.win();
+
+        state.teamNames[0] = (els.team1Input.value || '').trim() || 'Team 1';
+        state.teamNames[1] = (els.team2Input.value || '').trim() || 'Team 2';
+        const parsedTarget = parseInt(els.targetScoreInput.value, 10);
+        state.targetScore = Number.isFinite(parsedTarget) && parsedTarget >= 50 ? parsedTarget : 200;
+        els.targetScoreInput.value = String(state.targetScore);
+
+        state.scores = [0, 0];
+        state.roundIndex = 0;
+        initRound(0);
+        showScreen('GAME');
+        setTimeout(() => els.guessInput.focus(), 60);
+      }
+
+      /* =========================================================================
+         9. MAIN ROUND ENGINE (FACE_OFF -> PLAY_OR_PASS -> PLAY -> STEAL -> ROUND_OVER)
+         ========================================================================= */
+      function initRound(index) {
+        const pack = currentPack();
+        state.roundIndex = Math.max(0, Math.min(pack.rounds.length - 1, index));
+        const round = currentRound();
+        state.phase = 'FACE_OFF';
+        state.revealed = round.answers.map(() => false);
+        state.roundBank = 0;
+        state.strikes = 0;
+        state.controllingTeam = 0;
+        state.stealingTeam = 1;
+        state.faceOffActiveTeam = 0;
+        state.faceOffResults = [null, null];
+        state.faceOffWinner = 0;
+        state.roundWinner = null;
+        state.roundAwardedPoints = 0;
+        setFeedback(`${round.title}: Face-Off! Type a guess or click a tile.`, 'info');
+      }
+
+      function hasReachedGoal() {
+        return state.scores[0] >= state.targetScore || state.scores[1] >= state.targetScore;
+      }
+
+      function isTiedAtGoal() {
+        return hasReachedGoal() && state.scores[0] === state.scores[1];
+      }
+
+      function awardFaceOffWinner(teamIdx) {
+        const round = currentRound();
+        state.faceOffWinner = teamIdx;
+        if (round.type === 'sudden_death') {
+          // Sudden Death: 1 answer wins immediately!
+          const ans = round.answers[0];
+          if (!state.revealed[0]) {
+            state.revealed[0] = true;
+            state.roundBank = ans.points * round.multiplier;
+            AudioFX.flip();
+            setTimeout(() => AudioFX.ding(), 120);
+          }
+          finishRound(teamIdx, state.roundBank);
+          return;
+        }
+        state.phase = 'PLAY_OR_PASS';
+        setFeedback(`${state.teamNames[teamIdx]} won the Face-Off! Choose Play or Pass.`, 'success');
+        renderGame();
+      }
+
+      function choosePlayOrPass(choice) {
+        if (state.phase !== 'PLAY_OR_PASS') return;
+        const winner = state.faceOffWinner;
+        const other = winner === 0 ? 1 : 0;
+        state.controllingTeam = choice === 'PLAY' ? winner : other;
+        state.stealingTeam = state.controllingTeam === 0 ? 1 : 0;
+        state.strikes = 0;
+        state.phase = 'PLAY';
+        setFeedback(
+          `${state.teamNames[state.controllingTeam]} ${choice === 'PLAY' ? 'chose to PLAY' : 'takes control after PASS'}!`,
+          'info'
+        );
+        renderGame();
+        els.guessInput.focus();
+      }
+
+      function finishRound(winnerTeamIdx, awardedPts) {
+        state.phase = 'ROUND_OVER';
+        state.roundWinner = winnerTeamIdx;
+        state.roundAwardedPoints = awardedPts;
+        state.scores[winnerTeamIdx] += awardedPts;
+        AudioFX.win();
+        setFeedback(`${state.teamNames[winnerTeamIdx]} wins the round (+${awardedPts})!`, 'success');
+        renderGame();
+      }
+
+      function triggerWrongAnswer(customMessage = null) {
+        if (state.phase === 'ROUND_OVER' || state.phase === 'PLAY_OR_PASS') return;
+
+        AudioFX.buzzer();
+
+        if (state.phase === 'FACE_OFF') {
+          const t = state.faceOffActiveTeam;
+          const other = t === 0 ? 1 : 0;
+          state.faceOffResults[t] = 'miss';
+          showStrikeOverlay(1);
+
+          // If other team already got an answer on the board, they win Face-Off!
+          if (typeof state.faceOffResults[other] === 'number') {
+            setFeedback(`${state.teamNames[t]} missed! ${state.teamNames[other]} wins Face-Off!`, 'warn');
+            setTimeout(() => {
+              if (state.phase === 'FACE_OFF') awardFaceOffWinner(other);
+            }, 650);
+          } else {
+            // Switch to other team for Face-Off
+            state.faceOffActiveTeam = other;
+            setFeedback(customMessage || `${state.teamNames[t]} missed! ${state.teamNames[other]}'s turn in Face-Off.`, 'error');
+            renderGame();
+          }
+          return;
+        }
+
+        if (state.phase === 'PLAY') {
+          state.strikes = Math.min(3, state.strikes + 1);
+          const strikesNow = state.strikes;
+
+          if (strikesNow >= 3) {
+            state.phase = 'STEAL';
+            state.stealingTeam = state.controllingTeam === 0 ? 1 : 0;
+            setFeedback(`3 STRIKES! ${state.teamNames[state.stealingTeam]} gets ONE guess to STEAL ${state.roundBank} pts!`, 'warn');
+            renderGame();
+            showStrikeOverlay(3);
+          } else {
+            setFeedback(customMessage || `Strike ${strikesNow} of 3!`, 'error');
+            renderGame();
+            showStrikeOverlay(strikesNow);
+          }
+          return;
+        }
+
+        if (state.phase === 'STEAL') {
+          showStrikeOverlay(1, () => {
+            // Keep bank with original controlling team
+            if (state.phase === 'STEAL') {
+              finishRound(state.controllingTeam, state.roundBank);
+            }
+          });
+          setFeedback(`${state.teamNames[state.stealingTeam]} missed the steal! ${state.teamNames[state.controllingTeam]} keeps ${state.roundBank} pts!`, 'error');
+          renderGame();
+        }
+      }
+
+      function revealTileByIndex(idx, fromDirectClick = false) {
+        const round = currentRound();
+        if (idx < 0 || idx >= round.answers.length) return;
+        if (state.revealed[idx]) {
+          if (!fromDirectClick) {
+            AudioFX.duplicate();
+            setFeedback(`#${idx + 1} "${round.answers[idx].text}" is already revealed!`, 'warn');
+          }
+          return;
+        }
+
+        const answer = round.answers[idx];
+        state.revealed[idx] = true;
+        AudioFX.flip();
+        setTimeout(() => AudioFX.ding(), 130);
+
+        // ROUND_OVER: host revealing remaining answers (no bank change)
+        if (state.phase === 'ROUND_OVER') {
+          setFeedback(`Revealed #${idx + 1}: ${answer.text} (${answer.points})`, 'info');
+          renderGame();
+          return;
+        }
+
+        const ptsEarned = answer.points * round.multiplier;
+
+        if (state.phase === 'FACE_OFF') {
+          state.roundBank += ptsEarned;
+          const t = state.faceOffActiveTeam;
+          const other = t === 0 ? 1 : 0;
+          state.faceOffResults[t] = idx;
+
+          // Sudden Death: #1 answer ends round immediately
+          if (round.type === 'sudden_death') {
+            renderGame();
+            setTimeout(() => finishRound(t, state.roundBank), 550);
+            return;
+          }
+
+          // #1 Answer wins Face-Off immediately!
+          if (idx === 0) {
+            setFeedback(`#1 ANSWER! ${answer.text} (+${ptsEarned}) — ${state.teamNames[t]} wins Face-Off!`, 'success');
+            renderGame();
+            setTimeout(() => {
+              if (state.phase === 'FACE_OFF') awardFaceOffWinner(t);
+            }, 550);
+            return;
+          }
+
+          // If other team already went in Face-Off
+          if (state.faceOffResults[other] !== null) {
+            const otherRes = state.faceOffResults[other];
+            const winner = (otherRes === 'miss' || idx < otherRes) ? t : other;
+            setFeedback(`${answer.text} (+${ptsEarned}) — ${state.teamNames[winner]} had the top answer!`, 'success');
+            renderGame();
+            setTimeout(() => {
+              if (state.phase === 'FACE_OFF') awardFaceOffWinner(winner);
+            }, 550);
+            return;
+          }
+
+          // Otherwise, give the other team a chance to beat this rank
+          state.faceOffActiveTeam = other;
+          setFeedback(`#${idx + 1} ${answer.text} (+${ptsEarned})! ${state.teamNames[other]}'s turn to top it.`, 'success');
+          renderGame();
+          return;
+        }
+
+        if (state.phase === 'PLAY_OR_PASS') {
+          // If host clicks a tile during Play/Pass, add to bank safely
+          state.roundBank += ptsEarned;
+          renderGame();
+          return;
+        }
+
+        if (state.phase === 'PLAY') {
+          state.roundBank += ptsEarned;
+          const allRevealed = state.revealed.every(Boolean);
+          setFeedback(`Survey says #${idx + 1}: ${answer.text} (+${ptsEarned})!`, 'success');
+          renderGame();
+          if (allRevealed) {
+            setTimeout(() => {
+              if (state.phase === 'PLAY') finishRound(state.controllingTeam, state.roundBank);
+            }, 600);
+          }
+          return;
+        }
+
+        if (state.phase === 'STEAL') {
+          // Authentic Family Feud: successful steal takes the accumulated bank
+          const stolenAmt = state.roundBank > 0 ? state.roundBank : ptsEarned;
+          setFeedback(`STOLEN! #${idx + 1} ${answer.text} — ${state.teamNames[state.stealingTeam]} steals ${stolenAmt} pts!`, 'success');
+          renderGame();
+          setTimeout(() => {
+            if (state.phase === 'STEAL') finishRound(state.stealingTeam, stolenAmt);
+          }, 600);
+        }
+      }
+
+      function revealRemainingAnswers() {
+        const round = currentRound();
+        const unrevealedIndices = [];
+        round.answers.forEach((_, idx) => {
+          if (!state.revealed[idx]) unrevealedIndices.push(idx);
+        });
+        if (unrevealedIndices.length === 0) return;
+
+        unrevealedIndices.forEach((idx, order) => {
+          setTimeout(() => {
+            state.revealed[idx] = true;
+            AudioFX.flip();
+            renderBoardTilesOnly();
+            if (order === unrevealedIndices.length - 1) {
+              renderPhaseActionBar();
+            }
+          }, order * 220);
+        });
+        setFeedback('Revealing remaining survey answers...', 'info');
+      }
+
+      function handleGuessSubmit(rawGuess) {
+        const trimmed = (rawGuess || '').trim();
+        if (!trimmed) return;
+        if (state.phase === 'PLAY_OR_PASS') {
+          setFeedback('Choose Play or Pass before entering guesses.', 'warn');
+          return;
+        }
+        if (state.phase === 'ROUND_OVER') {
+          setFeedback('Round is over. Click Reveal Rest, Next Round, or Final Feud.', 'warn');
+          return;
+        }
+
+        const round = currentRound();
+        const res = matchGuessAgainstAnswers(trimmed, round.answers, state.revealed);
+
+        if (res.status === 'match') {
+          els.guessInput.value = '';
+          revealTileByIndex(res.index, false);
+        } else if (res.status === 'already_revealed') {
+          AudioFX.duplicate();
+          els.guessInput.select();
+          setFeedback(`Already on the board: #${res.index + 1} ${res.answer.text}!`, 'warn');
+        } else {
+          els.guessInput.value = '';
+          triggerWrongAnswer(`"${trimmed}" is not on the board!`);
+        }
+      }
+
+      function goToNextRound() {
+        const pack = currentPack();
+        // If tied at or above goal score and there is a sudden death round, jump straight to it!
+        const sdIdx = pack.rounds.findIndex((r) => r.type === 'sudden_death');
+        if (isTiedAtGoal() && sdIdx >= 0 && state.roundIndex !== sdIdx) {
+          initRound(sdIdx);
+          renderGame();
+          els.guessInput.focus();
+          return;
+        }
+        const nextIdx = (state.roundIndex + 1) % pack.rounds.length;
+        initRound(nextIdx);
+        renderGame();
+        els.guessInput.focus();
+      }
+
+      function adjustScore(teamIdx, delta) {
+        state.scores[teamIdx] = Math.max(0, state.scores[teamIdx] + delta);
+        AudioFX.tick();
+        renderGame();
+      }
+
+      /* =========================================================================
+         10. RENDER MAIN GAMEPLAY SCREEN
+         ========================================================================= */
+      function renderGame() {
+        const pack = currentPack();
+        const round = currentRound();
+        const multLabel = round.multiplier === 1 ? 'SINGLE (1×)' : round.multiplier === 2 ? 'DOUBLE (2×)' : `TRIPLE (${round.multiplier}×)`;
+
+        els.roundBadge.textContent = `${round.title.toUpperCase()} • ${multLabel}`;
+        els.packTitleBadge.textContent = pack.name;
+        els.roundBankDisplay.textContent = String(state.roundBank);
+        els.multiplierPill.textContent = `${round.multiplier}×`;
+        els.questionText.textContent = round.question;
+
+        // Target labels & scores
+        document.querySelectorAll('.target-score-label').forEach((el) => {
+          el.textContent = String(state.targetScore);
+        });
+        els.team1NameDisplay.textContent = state.teamNames[0];
+        els.team2NameDisplay.textContent = state.teamNames[1];
+        els.team1ScoreDisplay.textContent = String(state.scores[0]);
+        els.team2ScoreDisplay.textContent = String(state.scores[1]);
+        els.team1ProgressBar.style.width = `${Math.min(100, Math.round((state.scores[0] / state.targetScore) * 100))}%`;
+        els.team2ProgressBar.style.width = `${Math.min(100, Math.round((state.scores[1] / state.targetScore) * 100))}%`;
+
+        // Active team glow & role badges
+        const teamRoles = ['', ''];
+        const teamActive = [false, false];
+
+        if (state.phase === 'FACE_OFF') {
+          teamActive[state.faceOffActiveTeam] = true;
+          teamRoles[state.faceOffActiveTeam] = 'FACE-OFF TURN';
+        } else if (state.phase === 'PLAY_OR_PASS') {
+          teamActive[state.faceOffWinner] = true;
+          teamRoles[state.faceOffWinner] = 'WON FACE-OFF';
+        } else if (state.phase === 'PLAY') {
+          teamActive[state.controllingTeam] = true;
+          teamRoles[state.controllingTeam] = 'IN CONTROL';
+        } else if (state.phase === 'STEAL') {
+          teamActive[state.stealingTeam] = true;
+          teamRoles[state.stealingTeam] = 'STEAL CHANCE!';
+          teamRoles[state.controllingTeam] = '3 STRIKES';
+        } else if (state.phase === 'ROUND_OVER' && state.roundWinner !== null) {
+          teamActive[state.roundWinner] = true;
+          teamRoles[state.roundWinner] = 'ROUND WINNER';
+        }
+
+        [0, 1].forEach((i) => {
+          const card = i === 0 ? els.team1Card : els.team2Card;
+          const badge = i === 0 ? els.team1RoleBadge : els.team2RoleBadge;
+          card.classList.toggle('team-card-active', teamActive[i]);
+          badge.textContent = teamRoles[i];
+          if (!teamRoles[i]) {
+            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5';
+          } else if (state.phase === 'STEAL' && i === state.stealingTeam) {
+            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5 bg-red-600 text-white';
+          } else if (teamActive[i]) {
+            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5 bg-gold-400 text-stage-950';
+          } else {
+            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5 bg-stage-800 text-blue-200';
+          }
+        });
+
+        // Header Final Feud shortcut when goal reached (and not tied)
+        els.headerFinalFeudBtn.classList.toggle('hidden', !hasReachedGoal() || isTiedAtGoal());
+
+        // Phase Pill
+        const pillMap = {
+          FACE_OFF: { text: 'FACE-OFF', cls: 'bg-blue-600/45 border-blue-300/60 text-blue-100' },
+          PLAY_OR_PASS: { text: 'PLAY OR PASS', cls: 'bg-amber-500/30 border-gold-400 text-gold-300' },
+          PLAY: { text: `PLAYING • ${state.teamNames[state.controllingTeam].toUpperCase()}`, cls: 'bg-emerald-600/40 border-emerald-300/60 text-emerald-100' },
+          STEAL: { text: `STEAL ATTEMPT • ${state.teamNames[state.stealingTeam].toUpperCase()}`, cls: 'bg-red-600/65 border-red-300 text-white' },
+          ROUND_OVER: { text: 'ROUND COMPLETE', cls: 'bg-gold-400/30 border-gold-300 text-gold-200' }
+        };
+        const pm = pillMap[state.phase];
+        els.phasePill.textContent = pm.text;
+        els.phasePill.className = `px-2.5 py-0.5 rounded-full border font-display text-xs lg:text-sm uppercase tracking-wider font-semibold ${pm.cls}`;
+
+        // Strike slots
+        els.strikeTracker.querySelectorAll('[data-strike-slot]').forEach((slot) => {
+          const n = parseInt(slot.dataset.strikeSlot, 10);
+          const lit = n <= state.strikes;
+          slot.className = lit
+            ? 'w-7 h-7 rounded bg-red-950 border-2 border-red-400 flex items-center justify-center font-display font-bold text-lg text-red-400 shadow-[0_0_12px_rgba(239,68,68,0.75)]'
+            : 'w-7 h-7 rounded bg-stage-950 border border-red-500/35 flex items-center justify-center font-display font-bold text-lg text-red-500/20';
+        });
+
+        // Input enabled state
+        const inputDisabled = state.phase === 'PLAY_OR_PASS' || state.phase === 'ROUND_OVER';
+        els.guessInput.disabled = inputDisabled;
+        els.submitGuessBtn.disabled = inputDisabled;
+        els.submitGuessBtn.classList.toggle('opacity-45', inputDisabled);
+        els.manualStrikeBtn.disabled = inputDisabled;
+        els.manualStrikeBtn.classList.toggle('opacity-45', inputDisabled);
+
+        renderPhaseActionBar();
+        renderBoardTilesOnly();
+      }
+
+      function renderPhaseActionBar() {
+        const bar = els.phaseActionBar;
+        const round = currentRound();
+        const hasUnrevealed = state.revealed.some((r) => !r);
+
+        if (state.phase === 'FACE_OFF') {
+          const t0 = escapeHtml(state.teamNames[0]);
+          const t1 = escapeHtml(state.teamNames[1]);
+          bar.innerHTML = `
+            <div class="flex items-center gap-2 text-xs lg:text-sm text-blue-100">
+              <span class="font-semibold text-gold-300 uppercase tracking-wider font-display">Buzzing:</span>
+              <button type="button" data-fo-turn="0" class="px-2.5 py-1 rounded-lg font-semibold cursor-pointer border ${state.faceOffActiveTeam === 0 ? 'bg-gold-400 text-stage-950 border-yellow-200' : 'bg-stage-800 text-blue-100 border-blue-400/35 hover:bg-stage-700'}">${t0}</button>
+              <button type="button" data-fo-turn="1" class="px-2.5 py-1 rounded-lg font-semibold cursor-pointer border ${state.faceOffActiveTeam === 1 ? 'bg-gold-400 text-stage-950 border-yellow-200' : 'bg-stage-800 text-blue-100 border-blue-400/35 hover:bg-stage-700'}">${t1}</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-blue-200/75 hidden lg:inline">Or award Face-Off directly:</span>
+              <button type="button" data-fo-win="0" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/45 text-gold-300 font-semibold cursor-pointer">${t0} Wins</button>
+              <button type="button" data-fo-win="1" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/45 text-gold-300 font-semibold cursor-pointer">${t1} Wins</button>
+            </div>
+          `;
+          bar.querySelectorAll('[data-fo-turn]').forEach((b) => {
+            b.addEventListener('click', () => {
+              state.faceOffActiveTeam = parseInt(b.dataset.foTurn, 10);
+              renderGame();
+              els.guessInput.focus();
+            });
+          });
+          bar.querySelectorAll('[data-fo-win]').forEach((b) => {
+            b.addEventListener('click', () => awardFaceOffWinner(parseInt(b.dataset.foWin, 10)));
+          });
+          return;
+        }
+
+        if (state.phase === 'PLAY_OR_PASS') {
+          const winnerName = escapeHtml(state.teamNames[state.faceOffWinner]);
+          const otherName = escapeHtml(state.teamNames[state.faceOffWinner === 0 ? 1 : 0]);
+          bar.innerHTML = `
+            <div class="font-display text-base lg:text-lg uppercase tracking-wide text-gold-300 font-bold">
+              ${winnerName} won the Face-Off! Play or Pass?
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="btnPlayBoard" class="px-5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 border-2 border-emerald-300 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
+                Play (${winnerName})
+              </button>
+              <button type="button" id="btnPassBoard" class="px-5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 border-2 border-yellow-300 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
+                Pass to ${otherName}
+              </button>
+            </div>
+          `;
+          $('btnPlayBoard').addEventListener('click', () => choosePlayOrPass('PLAY'));
+          $('btnPassBoard').addEventListener('click', () => choosePlayOrPass('PASS'));
+          return;
+        }
+
+        if (state.phase === 'PLAY') {
+          const ctrlName = escapeHtml(state.teamNames[state.controllingTeam]);
+          const leftCount = state.revealed.filter((r) => !r).length;
+          bar.innerHTML = `
+            <div class="text-xs lg:text-sm text-blue-100">
+              <span class="font-display text-gold-300 uppercase tracking-wider font-bold text-sm lg:text-base">${ctrlName}</span>
+              is playing the board • <strong class="text-white">${leftCount}</strong> answer${leftCount === 1 ? '' : 's'} left • <strong class="text-red-300">${3 - state.strikes}</strong> strike${3 - state.strikes === 1 ? '' : 's'} remaining
+            </div>
+            <div class="text-xs text-blue-200/75 hidden sm:block">
+              Click any tile or press <kbd class="px-1 rounded bg-stage-800 border border-blue-400/30 text-gold-300">1–${round.answers.length}</kbd>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.phase === 'STEAL') {
+          const stealName = escapeHtml(state.teamNames[state.stealingTeam]);
+          const origName = escapeHtml(state.teamNames[state.controllingTeam]);
+          bar.innerHTML = `
+            <div class="font-display text-base lg:text-lg uppercase tracking-wide text-red-200 font-bold">
+              ⚡ ${stealName} — ONE GUESS TO STEAL ${state.roundBank} PTS!
+            </div>
+            <div class="text-xs text-blue-200/85">
+              Right = Steal Bank • Wrong = ${origName} Keeps Bank
+            </div>
+          `;
+          return;
+        }
+
+        // ROUND_OVER
+        const winName = state.roundWinner !== null ? escapeHtml(state.teamNames[state.roundWinner]) : '';
+        const goalMet = hasReachedGoal();
+        const tied = isTiedAtGoal();
+        const pack = currentPack();
+        const hasNextRound = state.roundIndex < pack.rounds.length - 1;
+
+        bar.innerHTML = `
+          <div class="font-display text-base lg:text-lg uppercase tracking-wide text-emerald-300 font-bold">
+            🎉 ${winName} wins +${state.roundAwardedPoints} pts!
+            ${tied ? '<span class="text-amber-300 ml-2">(TIED — Sudden Death!)</span>' : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            ${hasUnrevealed ? `<button type="button" id="btnRevealRest" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 border border-blue-300/60 text-white font-display font-bold uppercase tracking-wider text-sm cursor-pointer">Reveal Rest</button>` : ''}
+            ${goalMet && !tied ? `<button type="button" id="btnGoFinalFeud" class="px-4 py-1.5 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer win-pulse">🏆 Go to Final Feud</button>` : ''}
+            <button type="button" id="btnNextRound" class="px-4 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/60 text-gold-300 font-display font-bold uppercase tracking-wider text-sm cursor-pointer">
+              ${tied ? '⚡ Sudden Death →' : (hasNextRound ? 'Next Round →' : 'Play Round 1 Again →')}
+            </button>
+          </div>
+        `;
+        if ($('btnRevealRest')) $('btnRevealRest').addEventListener('click', revealRemainingAnswers);
+        if ($('btnGoFinalFeud')) $('btnGoFinalFeud').addEventListener('click', startFinalFeud);
+        if ($('btnNextRound')) $('btnNextRound').addEventListener('click', goToNextRound);
+      }
+
+      function renderBoardTilesOnly() {
+        const round = currentRound();
+        const totalAns = round.answers.length;
+        const grid = els.boardGrid;
+
+        // Sudden Death 1-answer dramatic centered board
+        if (totalAns === 1) {
+          grid.className = 'flex-1 min-h-0 flex items-center justify-center p-6 rounded-2xl gold-frame bg-stage-950/90';
+          const existing = grid.querySelector('[data-tile-index="0"]');
+          if (!existing || grid.dataset.roundSignature !== `${state.selectedPackId}-${state.roundIndex}-1`) {
+            grid.dataset.roundSignature = `${state.selectedPackId}-${state.roundIndex}-1`;
+            grid.innerHTML = buildTileHTML(0, round.answers[0], true);
+            attachTileClickHandlers(grid);
+          }
+          const card = grid.querySelector('[data-tile-card="0"]');
+          if (card) card.classList.toggle('is-flipped', Boolean(state.revealed[0]));
+          return;
+        }
+
+        // Classic 8-slot 2-column × 4-row board (Col 1: 1-4, Col 2: 5-8)
+        grid.className = 'flex-1 min-h-0 grid grid-cols-2 grid-rows-4 gap-2.5 lg:gap-3 p-2.5 lg:p-3 rounded-2xl gold-frame bg-stage-950/90';
+        const sig = `${state.selectedPackId}-${state.roundIndex}-${totalAns}`;
+        if (grid.dataset.roundSignature !== sig) {
+          grid.dataset.roundSignature = sig;
+          // Fill row-major so visual columns are 1-4 on left and 5-8 on right:
+          // Row 0: [0, 4], Row 1: [1, 5], Row 2: [2, 6], Row 3: [3, 7]
+          const slotOrder = [0, 4, 1, 5, 2, 6, 3, 7];
+          grid.innerHTML = slotOrder.map((idx) => {
+            if (idx < totalAns) {
+              return buildTileHTML(idx, round.answers[idx], false);
+            }
+            return `<div class="tile-empty rounded-xl flex items-center justify-center" aria-hidden="true"><div class="w-12 h-1 rounded-full bg-gold-400/15"></div></div>`;
+          }).join('');
+          attachTileClickHandlers(grid);
+        }
+
+        for (let i = 0; i < totalAns; i++) {
+          const card = grid.querySelector(`[data-tile-card="${i}"]`);
+          const btn = grid.querySelector(`[data-tile-index="${i}"]`);
+          const isRev = Boolean(state.revealed[i]);
+          if (card) card.classList.toggle('is-flipped', isRev);
+          if (btn) {
+            btn.setAttribute('aria-pressed', String(isRev));
+            btn.setAttribute('aria-label', isRev
+              ? `Answer ${i + 1}: ${round.answers[i].text}, ${round.answers[i].points} points`
+              : `Reveal answer ${i + 1}`);
+          }
+        }
+      }
+
+      function buildTileHTML(idx, answer, isSingle) {
+        const sizeClass = isSingle ? 'w-full max-w-2xl h-32 lg:h-40' : 'w-full h-full';
+        const textSize = isSingle ? 'clamp(1.6rem, 3vw, 2.5rem)' : 'clamp(1.05rem, 1.85vw, 1.65rem)';
+        const ptsSize = isSingle ? 'clamp(2rem, 3.6vw, 3rem)' : 'clamp(1.35rem, 2.3vw, 2.1rem)';
+        return `
+          <button type="button" data-tile-index="${idx}" aria-pressed="false" aria-label="Reveal answer ${idx + 1}"
+            class="tile-scene ${sizeClass} block text-left cursor-pointer bg-transparent border-0 p-0">
+            <div data-tile-card="${idx}" class="tile-card">
+              <!-- Front Face (Numbered) -->
+              <div class="tile-face tile-front flex items-center justify-center">
+                <div class="tile-number-badge w-12 h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center font-display font-bold text-2xl lg:text-3xl text-gold-300">
+                  ${idx + 1}
+                </div>
+              </div>
+              <!-- Back Face (Revealed Answer + Gold Points Box) -->
+              <div class="tile-face tile-back flex items-stretch justify-between">
+                <div class="flex-1 flex items-center gap-2.5 px-3.5 lg:px-4 min-w-0">
+                  <span class="font-display text-gold-400/75 font-bold text-sm lg:text-base shrink-0">${idx + 1}.</span>
+                  <span class="font-display font-bold uppercase tracking-wide text-white truncate" style="font-size: ${textSize};">
+                    ${escapeHtml(answer.text)}
+                  </span>
+                </div>
+                <div class="gold-points-box w-16 lg:w-20 flex items-center justify-center font-display font-bold tabular-nums shrink-0 border-l-2 border-yellow-200" style="font-size: ${ptsSize};">
+                  ${answer.points}
+                </div>
+              </div>
+            </div>
+          </button>
+        `;
+      }
+
+      function attachTileClickHandlers(grid) {
+        grid.querySelectorAll('[data-tile-index]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            AudioFX.unlock();
+            const idx = parseInt(btn.dataset.tileIndex, 10);
+            revealTileByIndex(idx, true);
+          });
+        });
+      }
+
+      /* =========================================================================
+         11. FINAL FEUD (FAST MONEY) ENGINE
+         ========================================================================= */
+      function startFinalFeud() {
+        AudioFX.unlock();
+        const winningTeam = state.scores[0] >= state.scores[1] ? 0 : 1;
+        state.ff = {
+          subPhase: 'FF_P1',
+          playingTeam: winningTeam,
+          p1Answers: ['', '', '', '', ''],
+          p2Answers: ['', '', '', '', ''],
+          p1Scored: [],
+          p2Scored: [],
+          p1RevealedText: [false, false, false, false, false],
+          p1RevealedPts: [false, false, false, false, false],
+          p2RevealedText: [false, false, false, false, false],
+          p2RevealedPts: [false, false, false, false, false],
+          p2Duplicates: [false, false, false, false, false],
+          timerSec: 20,
+          timerRunning: false,
+          timerHandle: null,
+          winCelebrated: false
+        };
+        showScreen('FINAL_FEUD');
+        AudioFX.win();
+      }
+
+      function stopFFTimer() {
+        if (state.ff.timerHandle) {
+          clearInterval(state.ff.timerHandle);
+          state.ff.timerHandle = null;
+        }
+        state.ff.timerRunning = false;
+      }
+
+      function setFFTimerDisplay() {
+        const el = state.ff.subPhase === 'FF_P1' ? els.ffP1Timer : els.ffP2Timer;
+        if (!el) return;
+        el.textContent = String(state.ff.timerSec);
+        el.classList.toggle('text-red-400', state.ff.timerSec <= 5);
+        el.classList.toggle('text-gold-300', state.ff.timerSec > 5);
+      }
+
+      function startFFTimer() {
+        AudioFX.unlock();
+        if (state.ff.timerRunning || state.ff.timerSec <= 0) return;
+        state.ff.timerRunning = true;
+        AudioFX.tick();
+        state.ff.timerHandle = setInterval(() => {
+          state.ff.timerSec = Math.max(0, state.ff.timerSec - 1);
+          setFFTimerDisplay();
+          if (state.ff.timerSec === 0) {
+            stopFFTimer();
+            AudioFX.buzzer();
+            announce('Time is up!');
+          } else if (state.ff.timerSec <= 5) {
+            AudioFX.tick();
+          }
+        }, 1000);
+      }
+
+      function pauseFFTimer() {
+        stopFFTimer();
+      }
+
+      function resetFFTimer(defaultSec) {
+        stopFFTimer();
+        state.ff.timerSec = defaultSec;
+        setFFTimerDisplay();
+      }
+
+      function scoreSingleFFAnswer(qIndex, rawText) {
+        const ffQ = currentPack().finalFeud[qIndex];
+        const trimmed = (rawText || '').trim();
+        if (!trimmed) return { text: '—', raw: '', matchedIndex: -1, points: 0 };
+        const res = matchGuessAgainstAnswers(trimmed, ffQ.answers);
+        if (res.status === 'match') {
+          return { text: trimmed, raw: trimmed, matchedIndex: res.index, points: res.answer.points };
+        }
+        return { text: trimmed, raw: trimmed, matchedIndex: -1, points: 0 };
+      }
+
+      function isDuplicateOfP1(qIndex, p2Raw) {
+        const p2Trim = (p2Raw || '').trim();
+        if (!p2Trim) return false;
+        const p1Scored = state.ff.p1Scored[qIndex];
+        if (!p1Scored || !p1Scored.raw) return false;
+
+        const p1Norm = normalizeText(p1Scored.raw);
+        const p2Norm = normalizeText(p2Trim);
+        if (p1Norm && p2Norm && (p1Norm === p2Norm || singularizePhrase(p1Norm) === singularizePhrase(p2Norm))) {
+          return true;
+        }
+        const p2Scored = scoreSingleFFAnswer(qIndex, p2Trim);
+        if (p1Scored.matchedIndex >= 0 && p2Scored.matchedIndex === p1Scored.matchedIndex) {
+          return true;
+        }
+        return false;
+      }
+
+      function renderFinalFeud() {
+        const pack = currentPack();
+        const sub = state.ff.subPhase;
+        els.ffTeamSubtitle.textContent = `${state.teamNames[state.ff.playingTeam]} playing for 200+ Points! • ${pack.name}`;
+
+        const badgeLabels = {
+          FF_P1: 'PLAYER 1 (20s)',
+          FF_CURTAIN: 'HIDE CURTAIN',
+          FF_P2: 'PLAYER 2 (25s)',
+          FF_REVEAL: 'REVEAL BOARD'
+        };
+        els.ffPhaseBadge.textContent = badgeLabels[sub] || 'FINAL FEUD';
+
+        els.ffPlayer1View.classList.toggle('hidden', sub !== 'FF_P1');
+        els.ffCurtainView.classList.toggle('hidden', sub !== 'FF_CURTAIN');
+        els.ffPlayer2View.classList.toggle('hidden', sub !== 'FF_P2');
+        els.ffRevealView.classList.toggle('hidden', sub !== 'FF_REVEAL');
+
+        if (sub === 'FF_P1') {
+          setFFTimerDisplay();
+          renderFFP1Inputs();
+        } else if (sub === 'FF_P2') {
+          setFFTimerDisplay();
+          renderFFP2Inputs();
+        } else if (sub === 'FF_REVEAL') {
+          renderFFRevealBoard();
+        }
+      }
+
+      function renderFFP1Inputs() {
+        const questions = currentPack().finalFeud;
+        els.ffP1Questions.innerHTML = questions.map((q, idx) => `
+          <div class="rounded-xl bg-stage-900/90 border border-blue-400/35 px-4 py-2.5 flex items-center gap-4">
+            <span class="w-8 h-8 rounded-full bg-gold-400 text-stage-950 font-display font-bold text-lg flex items-center justify-center shrink-0">${idx + 1}</span>
+            <label for="ffP1Input_${idx}" class="flex-1 font-display text-base lg:text-xl text-white tracking-wide leading-snug">
+              ${escapeHtml(q.question)}
+            </label>
+            <input id="ffP1Input_${idx}" data-ff-p1="${idx}" type="text" autocomplete="off"
+              value="${escapeHtml(state.ff.p1Answers[idx] || '')}"
+              placeholder="Player 1 answer..."
+              class="w-64 lg:w-80 px-3.5 py-2 rounded-lg bg-stage-950 border-2 border-blue-400/45 focus:border-gold-400 text-white text-base lg:text-lg font-medium shrink-0">
+          </div>
+        `).join('');
+
+        els.ffP1Questions.querySelectorAll('[data-ff-p1]').forEach((inp) => {
+          const idx = parseInt(inp.dataset.ffP1, 10);
+          inp.addEventListener('input', () => {
+            state.ff.p1Answers[idx] = inp.value;
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (e.isComposing || e.keyCode === 229) return;
+              const next = $(`ffP1Input_${idx + 1}`);
+              if (next) next.focus();
+              else els.ffLockP1Btn.focus();
+            }
+          });
+        });
+
+        setTimeout(() => {
+          const first = $('ffP1Input_0');
+          if (first) first.focus();
+        }, 50);
+      }
+
+      function lockPlayer1AndShowCurtain() {
+        stopFFTimer();
+        state.ff.p1Scored = [0, 1, 2, 3, 4].map((i) => scoreSingleFFAnswer(i, state.ff.p1Answers[i]));
+        state.ff.subPhase = 'FF_CURTAIN';
+        AudioFX.flip();
+        renderFinalFeud();
+      }
+
+      function openPlayer2View() {
+        state.ff.subPhase = 'FF_P2';
+        state.ff.timerSec = 25;
+        state.ff.p2Duplicates = [false, false, false, false, false];
+        els.ffP2StatusMsg.textContent = '';
+        renderFinalFeud();
+      }
+
+      function checkP2RowDuplicate(idx, shouldBuzz = true) {
+        const inp = $(`ffP2Input_${idx}`);
+        const badge = $(`ffP2DupBadge_${idx}`);
+        if (!inp || !badge) return false;
+        const dup = isDuplicateOfP1(idx, inp.value);
+        state.ff.p2Duplicates[idx] = dup;
+        badge.classList.toggle('hidden', !dup);
+        inp.classList.toggle('border-red-500', dup);
+        inp.classList.toggle('bg-red-950/60', dup);
+        inp.classList.toggle('border-blue-400/45', !dup);
+
+        if (dup && shouldBuzz) {
+          AudioFX.duplicate();
+          inp.classList.remove('shake-once');
+          void inp.offsetWidth;
+          inp.classList.add('shake-once');
+          els.ffP2StatusMsg.textContent = `Question ${idx + 1}: Duplicate of Player 1's answer! Try again!`;
+          announce(`Duplicate answer on question ${idx + 1}. Try again!`);
+        } else if (!dup) {
+          const anyDup = state.ff.p2Duplicates.some(Boolean);
+          if (!anyDup) els.ffP2StatusMsg.textContent = '';
+        }
+        return dup;
+      }
+
+      function renderFFP2Inputs() {
+        const questions = currentPack().finalFeud;
+        els.ffP2Questions.innerHTML = questions.map((q, idx) => `
+          <div class="rounded-xl bg-stage-900/90 border border-blue-400/35 px-4 py-2.5 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gold-400 text-stage-950 font-display font-bold text-lg flex items-center justify-center shrink-0">${idx + 1}</span>
+            <label for="ffP2Input_${idx}" class="flex-1 font-display text-base lg:text-xl text-white tracking-wide leading-snug">
+              ${escapeHtml(q.question)}
+            </label>
+            <span id="ffP2DupBadge_${idx}" class="hidden px-2.5 py-1 rounded-md bg-red-600 text-white font-display uppercase text-xs font-bold tracking-wider shrink-0">
+              DUPLICATE! TRY AGAIN
+            </span>
+            <input id="ffP2Input_${idx}" data-ff-p2="${idx}" type="text" autocomplete="off"
+              value="${escapeHtml(state.ff.p2Answers[idx] || '')}"
+              placeholder="Player 2 answer..."
+              class="w-64 lg:w-80 px-3.5 py-2 rounded-lg bg-stage-950 border-2 border-blue-400/45 focus:border-gold-400 text-white text-base lg:text-lg font-medium shrink-0">
+          </div>
+        `).join('');
+
+        els.ffP2Questions.querySelectorAll('[data-ff-p2]').forEach((inp) => {
+          const idx = parseInt(inp.dataset.ffP2, 10);
+          inp.addEventListener('input', () => {
+            state.ff.p2Answers[idx] = inp.value;
+            if (state.ff.p2Duplicates[idx]) {
+              checkP2RowDuplicate(idx, false);
+            }
+          });
+          inp.addEventListener('blur', () => {
+            if (inp.value.trim()) checkP2RowDuplicate(idx, true);
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (e.isComposing || e.keyCode === 229) return;
+              const isDup = checkP2RowDuplicate(idx, true);
+              if (isDup) {
+                inp.select();
+                return;
+              }
+              const next = $(`ffP2Input_${idx + 1}`);
+              if (next) next.focus();
+              else els.ffGoRevealBtn.focus();
+            }
+          });
+        });
+
+        setTimeout(() => {
+          const first = $('ffP2Input_0');
+          if (first) first.focus();
+        }, 50);
+      }
+
+      function proceedToFFReveal() {
+        // Validate any remaining duplicates before proceeding
+        let firstDupIdx = -1;
+        for (let i = 0; i < 5; i++) {
+          if (checkP2RowDuplicate(i, false)) {
+            if (firstDupIdx < 0) firstDupIdx = i;
+          }
+        }
+        if (firstDupIdx >= 0) {
+          AudioFX.duplicate();
+          const inp = $(`ffP2Input_${firstDupIdx}`);
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+          els.ffP2StatusMsg.textContent = `Please replace the duplicate answer on Question ${firstDupIdx + 1} before revealing!`;
+          return;
+        }
+
+        stopFFTimer();
+        state.ff.p2Scored = [0, 1, 2, 3, 4].map((i) => scoreSingleFFAnswer(i, state.ff.p2Answers[i]));
+        state.ff.subPhase = 'FF_REVEAL';
+        AudioFX.flip();
+        renderFinalFeud();
+      }
+
+      function computeRevealedFFTotal() {
+        let sum = 0;
+        for (let i = 0; i < 5; i++) {
+          if (state.ff.p1RevealedPts[i] && state.ff.p1Scored[i]) sum += state.ff.p1Scored[i].points;
+          if (state.ff.p2RevealedPts[i] && state.ff.p2Scored[i]) sum += state.ff.p2Scored[i].points;
+        }
+        return sum;
+      }
+
+      function revealFFSlot(playerNum, idx, kind) {
+        AudioFX.unlock();
+        const textArr = playerNum === 1 ? state.ff.p1RevealedText : state.ff.p2RevealedText;
+        const ptsArr = playerNum === 1 ? state.ff.p1RevealedPts : state.ff.p2RevealedPts;
+        const scoredArr = playerNum === 1 ? state.ff.p1Scored : state.ff.p2Scored;
+
+        if (kind === 'text') {
+          if (!textArr[idx]) {
+            textArr[idx] = true;
+            AudioFX.flip();
+          } else if (!ptsArr[idx]) {
+            // Clicking already-revealed answer also reveals its points for effortless hosting
+            ptsArr[idx] = true;
+            if (scoredArr[idx].points > 0) AudioFX.ding();
+            else AudioFX.buzzer();
+          }
+        } else if (kind === 'pts') {
+          if (!textArr[idx]) textArr[idx] = true;
+          if (!ptsArr[idx]) {
+            ptsArr[idx] = true;
+            if (scoredArr[idx].points > 0) AudioFX.ding();
+            else AudioFX.buzzer();
+          }
+        }
+        renderFFRevealBoard();
+      }
+
+      function revealAllFFSlots() {
+        AudioFX.unlock();
+        for (let i = 0; i < 5; i++) {
+          state.ff.p1RevealedText[i] = true;
+          state.ff.p1RevealedPts[i] = true;
+          state.ff.p2RevealedText[i] = true;
+          state.ff.p2RevealedPts[i] = true;
+        }
+        const total = computeRevealedFFTotal();
+        if (total >= 200) {
+          AudioFX.win();
+        } else {
+          AudioFX.ding();
+        }
+        renderFFRevealBoard();
+      }
+
+      function renderFFRevealBoard() {
+        const questions = currentPack().finalFeud;
+        els.ffRevealRows.innerHTML = questions.map((q, idx) => {
+          const p1 = state.ff.p1Scored[idx] || { text: '—', points: 0 };
+          const p2 = state.ff.p2Scored[idx] || { text: '—', points: 0 };
+          const p1T = state.ff.p1RevealedText[idx];
+          const p1P = state.ff.p1RevealedPts[idx];
+          const p2T = state.ff.p2RevealedText[idx];
+          const p2P = state.ff.p2RevealedPts[idx];
+
+          return `
+            <div class="grid grid-cols-12 gap-3 items-stretch">
+              <!-- Player 1 Cell -->
+              <div class="col-span-5 flex items-stretch gap-1.5">
+                <button type="button" data-ff-rev="1:${idx}:text"
+                  class="flex-1 rounded-lg px-3.5 flex items-center justify-between font-display text-lg lg:text-xl uppercase tracking-wide cursor-pointer transition border-2 ${p1T ? 'bg-stage-800 border-gold-400 text-white' : 'bg-stage-900 hover:bg-stage-800 border-blue-400/40 text-blue-300/65'}">
+                  <span class="truncate">${p1T ? escapeHtml(p1.text) : `Click to reveal P1 #${idx + 1}`}</span>
+                </button>
+                <button type="button" data-ff-rev="1:${idx}:pts"
+                  class="w-16 lg:w-20 rounded-lg flex items-center justify-center font-display font-bold text-xl lg:text-2xl tabular-nums cursor-pointer transition border-2 ${p1P ? (p1.points > 0 ? 'gold-points-box border-yellow-200' : 'bg-red-950 border-red-400 text-red-300') : 'bg-stage-900 hover:bg-stage-800 border-gold-400/45 text-gold-400/50'}">
+                  ${p1P ? p1.points : '--'}
+                </button>
+              </div>
+
+              <!-- Question Number + Short Label -->
+              <div class="col-span-2 rounded-lg bg-stage-900/75 border border-blue-400/25 px-2 flex flex-col items-center justify-center text-center">
+                <span class="font-display text-xs uppercase tracking-widest text-gold-300 font-bold">Q${idx + 1}</span>
+                <span class="text-[11px] text-blue-200/80 line-clamp-2 leading-tight">${escapeHtml(q.question)}</span>
+              </div>
+
+              <!-- Player 2 Cell -->
+              <div class="col-span-5 flex items-stretch gap-1.5">
+                <button type="button" data-ff-rev="2:${idx}:text"
+                  class="flex-1 rounded-lg px-3.5 flex items-center justify-between font-display text-lg lg:text-xl uppercase tracking-wide cursor-pointer transition border-2 ${p2T ? 'bg-stage-800 border-gold-400 text-white' : 'bg-stage-900 hover:bg-stage-800 border-blue-400/40 text-blue-300/65'}">
+                  <span class="truncate">${p2T ? escapeHtml(p2.text) : `Click to reveal P2 #${idx + 1}`}</span>
+                </button>
+                <button type="button" data-ff-rev="2:${idx}:pts"
+                  class="w-16 lg:w-20 rounded-lg flex items-center justify-center font-display font-bold text-xl lg:text-2xl tabular-nums cursor-pointer transition border-2 ${p2P ? (p2.points > 0 ? 'gold-points-box border-yellow-200' : 'bg-red-950 border-red-400 text-red-300') : 'bg-stage-900 hover:bg-stage-800 border-gold-400/45 text-gold-400/50'}">
+                  ${p2P ? p2.points : '--'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        els.ffRevealRows.querySelectorAll('[data-ff-rev]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [p, i, kind] = btn.dataset.ffRev.split(':');
+            revealFFSlot(parseInt(p, 10), parseInt(i, 10), kind);
+          });
+        });
+
+        const total = computeRevealedFFTotal();
+        const pct = Math.min(100, Math.round((total / 200) * 100));
+        els.ffRunningTotal.textContent = String(total);
+        els.ffTotalProgressBar.style.width = `${pct}%`;
+        els.ffProgressPct.textContent = `${pct}%`;
+
+        const allDone = state.ff.p1RevealedPts.every(Boolean) && state.ff.p2RevealedPts.every(Boolean);
+
+        if (total >= 200) {
+          els.ffResultBanner.classList.remove('hidden');
+          els.ffResultBanner.className = 'rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0 bg-gradient-to-r from-amber-500 via-gold-300 to-amber-500 text-stage-950 shadow-[0_0_32px_rgba(250,204,21,0.65)] win-pulse';
+          els.ffResultBanner.textContent = `🎉 GRAND CHAMPIONS! ${state.teamNames[state.ff.playingTeam].toUpperCase()} WINS FINAL FEUD WITH ${total} POINTS! 🎉`;
+          if (!state.ff.winCelebrated) {
+            state.ff.winCelebrated = true;
+            AudioFX.win();
+            launchConfetti();
+            announce(`Grand Champions! ${state.teamNames[state.ff.playingTeam]} wins Final Feud with ${total} points!`);
+          }
+        } else if (allDone) {
+          els.ffResultBanner.classList.remove('hidden');
+          els.ffResultBanner.className = 'rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0 bg-stage-800 border-2 border-gold-400/60 text-gold-300';
+          els.ffResultBanner.textContent = `🎄 GREAT GAME! FINAL SCORE: ${total} / 200 — MERRY CHRISTMAS! 🎄`;
+        } else {
+          els.ffResultBanner.classList.add('hidden');
+        }
+      }
+
+      /* =========================================================================
+         12. EDIT QUESTIONS JSON MODAL (NATIVE <dialog> + SAFARI FALLBACK)
+         ========================================================================= */
+      function openJsonModal() {
+        els.jsonTextarea.value = JSON.stringify(state.packs, null, 2);
+        els.jsonErrorMsg.classList.add('hidden');
+        els.jsonSuccessMsg.classList.add('hidden');
+        els.jsonModal.showModal();
+      }
+
+      function saveCustomJson() {
+        els.jsonErrorMsg.classList.add('hidden');
+        els.jsonSuccessMsg.classList.add('hidden');
+        try {
+          const parsed = JSON.parse(els.jsonTextarea.value);
+          const check = validatePacksSchema(parsed);
+          if (!check.ok) {
+            els.jsonErrorMsg.textContent = check.error;
+            els.jsonErrorMsg.classList.remove('hidden');
+            return;
+          }
+          state.packs = parsed;
+          state.isCustomPacks = true;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          } catch (e) {
+            // Storage quota / private mode fallback
+          }
+          els.jsonSuccessMsg.textContent = 'Custom question packs saved!';
+          els.jsonSuccessMsg.classList.remove('hidden');
+          renderSetup();
+          if (state.screen === 'GAME') {
+            initRound(Math.min(state.roundIndex, currentPack().rounds.length - 1));
+            renderGame();
+          }
+        } catch (err) {
+          els.jsonErrorMsg.textContent = `Invalid JSON: ${err.message}`;
+          els.jsonErrorMsg.classList.remove('hidden');
+        }
+      }
+
+      function resetDefaultJson() {
+        state.packs = deepClone(DEFAULT_PACKS);
+        state.isCustomPacks = false;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        els.jsonTextarea.value = JSON.stringify(state.packs, null, 2);
+        els.jsonErrorMsg.classList.add('hidden');
+        els.jsonSuccessMsg.textContent = 'Restored built-in default packs!';
+        els.jsonSuccessMsg.classList.remove('hidden');
+        renderSetup();
+        if (state.screen === 'GAME') {
+          initRound(0);
+          renderGame();
+        }
+      }
+
+      // Safari fallback for closedby="any" light-dismiss
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        els.jsonModal.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e, els.jsonModal);
+        });
+        els.jsonModal.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e, els.jsonModal)) els.jsonModal.close();
+        });
+      }
+
+      /* =========================================================================
+         13. EVENT BINDINGS & GLOBAL HOTKEYS
+         ========================================================================= */
+      // Sound toggles (all screens)
+      document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          AudioFX.unlock();
+          AudioFX.setEnabled(!AudioFX.isEnabled());
+          updateSoundButtons();
+          if (AudioFX.isEnabled()) AudioFX.tick();
+        });
+      });
+
+      // Setup Pack Selection
+      els.packBtnEve.addEventListener('click', () => {
+        state.selectedPackId = 'eve';
+        renderSetup();
+      });
+      els.packBtnDay.addEventListener('click', () => {
+        state.selectedPackId = 'day';
+        renderSetup();
+      });
+
+      els.startGameBtn.addEventListener('click', startNewGame);
+      els.setupEditJsonBtn.addEventListener('click', openJsonModal);
+      els.gameEditJsonBtn.addEventListener('click', openJsonModal);
+
+      // Modal buttons
+      els.closeJsonModalX.addEventListener('click', () => els.jsonModal.close());
+      els.cancelJsonBtn.addEventListener('click', () => els.jsonModal.close());
+      els.saveJsonBtn.addEventListener('click', saveCustomJson);
+      els.resetJsonBtn.addEventListener('click', resetDefaultJson);
+
+      // Game Navigation & Overrides
+      els.backToSetupBtn.addEventListener('click', () => showScreen('SETUP'));
+      els.ffBackToSetupBtn.addEventListener('click', () => showScreen('SETUP'));
+      els.headerFinalFeudBtn.addEventListener('click', startFinalFeud);
+
+      els.team1MinusBtn.addEventListener('click', () => adjustScore(0, -10));
+      els.team1PlusBtn.addEventListener('click', () => adjustScore(0, 10));
+      els.team2MinusBtn.addEventListener('click', () => adjustScore(1, -10));
+      els.team2PlusBtn.addEventListener('click', () => adjustScore(1, 10));
+
+      // Guess Submission (native form submit + IME-safe Enter)
+      els.guessForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        AudioFX.unlock();
+        handleGuessSubmit(els.guessInput.value);
+      });
+
+      els.guessInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          if (e.isComposing || e.keyCode === 229) {
+            e.preventDefault();
+          }
+        }
+      });
+
+      els.manualStrikeBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        triggerWrongAnswer();
+      });
+
+      // Final Feud buttons
+      els.ffP1StartBtn.addEventListener('click', startFFTimer);
+      els.ffP1PauseBtn.addEventListener('click', pauseFFTimer);
+      els.ffP1ResetBtn.addEventListener('click', () => resetFFTimer(20));
+      els.ffLockP1Btn.addEventListener('click', lockPlayer1AndShowCurtain);
+      els.ffStartP2ViewBtn.addEventListener('click', openPlayer2View);
+
+      els.ffP2StartBtn.addEventListener('click', startFFTimer);
+      els.ffP2PauseBtn.addEventListener('click', pauseFFTimer);
+      els.ffP2ResetBtn.addEventListener('click', () => resetFFTimer(25));
+      els.ffGoRevealBtn.addEventListener('click', proceedToFFReveal);
+
+      els.ffRevealAllBtn.addEventListener('click', revealAllFFSlots);
+      els.ffPlayAgainBtn.addEventListener('click', () => showScreen('SETUP'));
+
+      // Global Hotkeys (1-8 reveal tile, X wrong buzzer) when not in input/modal
+      document.addEventListener('keydown', (e) => {
+        if (state.screen !== 'GAME') return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (els.jsonModal.open) return;
+
+        const target = e.target;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+          return;
+        }
+
+        if (e.key >= '1' && e.key <= '8') {
+          e.preventDefault();
+          AudioFX.unlock();
+          const idx = parseInt(e.key, 10) - 1;
+          if (idx < currentRound().answers.length) {
+            revealTileByIndex(idx, true);
+          }
+          return;
+        }
+
+        if (e.key === 'x' || e.key === 'X') {
+          e.preventDefault();
+          AudioFX.unlock();
+          triggerWrongAnswer();
+        }
+      });
+
+      // Initial render
+      updateSoundButtons();
+      showScreen('SETUP');
+    })();
+  </script>
+</body>
+</html>
