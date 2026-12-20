@@ -265,6 +265,34 @@
       color: #f8fafc;
     }
 
+    dialog#jpClueModal:modal {
+      max-width: min(95vw, 1080px);
+    }
+
+    .jp-tile {
+      background: linear-gradient(180deg, #163a96 0%, #0d2566 55%, #081847 100%);
+      border: 2px solid rgba(250, 204, 21, 0.72);
+      box-shadow: inset 0 2px 6px rgba(147, 197, 253, 0.25), 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .jp-tile:hover:not(:disabled) {
+      background: linear-gradient(180deg, #1f4fc4 0%, #14368c 55%, #0c2261 100%);
+      border-color: #fde047;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.42), inset 0 2px 8px rgba(191, 219, 254, 0.35);
+    }
+
+    .jp-tile-used {
+      background: linear-gradient(180deg, rgba(8, 20, 56, 0.55) 0%, rgba(4, 10, 29, 0.78) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.14);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .jp-category-cell {
+      background: linear-gradient(180deg, #102a70 0%, #07163e 100%);
+      border: 2px solid #facc15;
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.45), 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
     dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
@@ -398,67 +426,90 @@
           </div>
         </div>
 
-        <!-- Two Mode Launcher Cards -->
-        <div class="grid grid-cols-2 gap-4 lg:gap-5 flex-1 min-h-0 max-h-[270px]">
+        <!-- Three Mode Launcher Cards (16:9 3-Column Horizontal Grid) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 flex-1 min-h-0 max-h-[280px]">
           <!-- Mode 1: Christmas Family Feud -->
           <button type="button" id="launchFeudBtn"
-            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-5 lg:p-6 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer">
+            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-4 lg:p-5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-xs font-bold uppercase tracking-wider">
-                  Full Game Show • 2 Holiday Packs
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+                  Full Game Show · 2 Holiday Packs
                 </span>
-                <span class="text-2xl" aria-hidden="true">🎄</span>
+                <span class="text-xl" aria-hidden="true">🎄</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-gold-300 group-hover:text-yellow-200"
-                style="font-size: clamp(1.6rem, 2.7vw, 2.3rem); line-height: 1.1;">
+                style="font-size: clamp(1.35rem, 2.05vw, 1.9rem); line-height: 1.1;">
                 Christmas Family Feud
               </h2>
-              <p class="text-blue-100/85 text-xs sm:text-sm lg:text-base mt-2 leading-relaxed">
-                Authentic Face-Off, Play or Pass, 1×/2×/3× multipliers, 3-strike Steal, Sudden Death, Final Feud to 200, and customizable Christmas Eve &amp; Day packs.
+              <p class="text-blue-100/85 text-xs sm:text-sm mt-2 leading-relaxed">
+                Authentic Face-Off, Play or Pass, 1×/2×/3× multipliers, 3-strike Steal, Sudden Death, Final Feud to 200, and customizable holiday packs.
               </p>
             </div>
             <div class="pt-3 flex items-center justify-between">
-              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-base lg:text-lg shadow">
+              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
                 Open Family Feud →
               </span>
-              <span class="text-xs text-blue-200/70 hidden lg:inline">Keyboard &amp; Mouse Ready</span>
             </div>
           </button>
 
-          <!-- Mode 2: Epic Buzzer Scoreboard (Box Trivia Mode) -->
-          <button type="button" id="launchBuzzerBtn"
-            class="group rounded-2xl border-2 border-blue-400/75 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-5 lg:p-6 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_28px_rgba(59,130,246,0.22)]">
+          <!-- Mode 2: Christmas Jeopardy! -->
+          <button type="button" id="launchJeopardyBtn"
+            class="group rounded-2xl border-2 border-blue-400/80 hover:border-gold-400 bg-gradient-to-b from-blue-900/75 via-stage-900/95 to-stage-950/95 hover:from-blue-800/80 p-4 lg:p-5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_28px_rgba(37,99,235,0.28)]">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-red-500/25 border border-blue-400/75 text-white text-xs font-bold uppercase tracking-wider">
-                  Box Trivia Mode • Physical Cards
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/25 border border-gold-400/75 text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+                  Buzzer Trivia · 2 Holiday Packs
                 </span>
-                <span class="inline-flex items-center gap-1" aria-hidden="true">
-                  <span class="w-3.5 h-3.5 rounded-full bg-red-500 border border-red-200"></span>
-                  <span class="w-3.5 h-3.5 rounded-full bg-blue-500 border border-blue-200"></span>
-                </span>
+                <span class="text-xl" aria-hidden="true">⭐</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300"
-                style="font-size: clamp(1.6rem, 2.7vw, 2.3rem); line-height: 1.1;">
-                Epic Buzzer Scoreboard
+                style="font-size: clamp(1.35rem, 2.05vw, 1.9rem); line-height: 1.1;">
+                Christmas Jeopardy!
               </h2>
-              <p class="text-blue-100/85 text-xs sm:text-sm lg:text-base mt-2 leading-relaxed">
-                Oversized Red vs. Blue scoreboard built for physical <em>Epic Game Show</em> trivia cards &amp; buzzers — +1/+5/+10/−1 scoring, 15s Shot Clock &amp; Buzzed-First spotlight.
+              <p class="text-blue-100/85 text-xs sm:text-sm mt-2 leading-relaxed">
+                5×5 holiday clue board, Daily Doubles, Double Jeopardy (2×), Final Jeopardy wagers, and Red vs. Blue buzzer spotlight.
               </p>
             </div>
             <div class="pt-3 flex items-center justify-between">
-              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-red-600 via-purple-700 to-blue-600 border border-white/30 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg shadow">
+              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-900 border-2 border-gold-400 text-gold-300 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+                Open Jeopardy! →
+              </span>
+            </div>
+          </button>
+
+          <!-- Mode 3: Epic Buzzer Scoreboard (Box Trivia Mode) -->
+          <button type="button" id="launchBuzzerBtn"
+            class="group rounded-2xl border-2 border-red-400/70 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-4 lg:p-5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_28px_rgba(239,68,68,0.2)]">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-400/75 text-white text-[11px] font-bold uppercase tracking-wider">
+                  Box Trivia Mode · Physical Cards
+                </span>
+                <span class="inline-flex items-center gap-1" aria-hidden="true">
+                  <span class="w-3 h-3 rounded-full bg-red-500 border border-red-200"></span>
+                  <span class="w-3 h-3 rounded-full bg-blue-500 border border-blue-200"></span>
+                </span>
+              </div>
+              <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300"
+                style="font-size: clamp(1.35rem, 2.05vw, 1.9rem); line-height: 1.1;">
+                Epic Buzzer Scoreboard
+              </h2>
+              <p class="text-blue-100/85 text-xs sm:text-sm mt-2 leading-relaxed">
+                Oversized Red vs. Blue scoreboard built for physical <em>Epic Game Show</em> trivia cards &amp; buzzers — +1/+5/+10/−1 scoring &amp; 15s Shot Clock.
+              </p>
+            </div>
+            <div class="pt-3 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-b from-red-500 to-red-700 border border-red-200/70 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
                 Open Buzzer Scoreboard →
               </span>
-              <span class="text-xs text-blue-200/70 hidden lg:inline">15s Shot Clock Included</span>
             </div>
           </button>
         </div>
       </div>
 
       <footer class="w-full max-w-6xl text-center text-blue-300/65 text-xs shrink-0">
-        Custom team names &amp; sound settings automatically carry across Family Feud and Epic Buzzer Scoreboard
+        Custom team names &amp; sound settings automatically carry across Family Feud, Jeopardy!, and Epic Buzzer Scoreboard
       </footer>
     </section>
 
@@ -466,20 +517,18 @@
     <section id="setupScreen" aria-label="Christmas Family Feud Setup" class="hidden h-full w-full flex flex-col items-center justify-between p-4 lg:p-6 overflow-hidden">
       <!-- Top Header -->
       <header class="w-full max-w-6xl flex items-center justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <button type="button" id="setupBackHubBtn"
-            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
+            class="px-3 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
             ← Back to Hub
           </button>
-          <span class="hidden sm:inline text-gold-300/90 text-xs sm:text-sm font-semibold tracking-widest uppercase">
-            Family Feud Setup
-          </span>
+          <nav aria-label="Game Mode Switcher" class="hidden md:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
+            <button type="button" data-nav-mode="SETUP" class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+          </nav>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="setupToBuzzerBtn"
-            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/50 text-blue-100 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
-            Buzzer Scoreboard
-          </button>
           <button type="button" id="setupEditJsonBtn"
             class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
             Edit Questions (JSON)
@@ -664,7 +713,12 @@
         </div>
 
         <!-- Right Controls -->
-        <div class="col-span-4 flex items-center justify-end gap-2">
+        <div class="col-span-4 flex items-center justify-end gap-1.5">
+          <nav aria-label="Game Mode Switcher" class="hidden xl:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-[11px] font-semibold mr-1">
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+          </nav>
           <button type="button" id="headerFinalFeudBtn"
             class="hidden px-3 py-1.5 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase text-xs lg:text-sm tracking-wider shadow cursor-pointer win-pulse">
             🏆 Final Feud
@@ -1021,20 +1075,21 @@
     <section id="buzzerScreen" aria-label="Epic Buzzer Scoreboard" class="hidden h-full w-full flex flex-col p-3 lg:p-5 gap-3 overflow-hidden transition-all">
       <!-- Top Header -->
       <header class="flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <button type="button" id="buzzerBackHubBtn"
-            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs sm:text-sm font-semibold cursor-pointer">
+            class="px-3 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs sm:text-sm font-semibold cursor-pointer">
             ← Back to Hub
           </button>
-          <button type="button" id="buzzerToFeudBtn"
-            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs sm:text-sm font-semibold cursor-pointer">
-            Family Feud
-          </button>
+          <nav aria-label="Game Mode Switcher" class="hidden md:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
+            <button type="button" data-nav-mode="SETUP" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Scoreboard</button>
+          </nav>
           <div class="pl-1">
-            <h1 class="font-display text-xl lg:text-3xl font-bold uppercase tracking-wider text-gold-300 leading-none">
+            <h1 class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wider text-gold-300 leading-none">
               Epic Buzzer Scoreboard
             </h1>
-            <p class="text-[11px] lg:text-xs text-blue-200/80 mt-0.5">
+            <p class="text-[11px] text-blue-200/80 mt-0.5">
               Box Trivia Mode • Physical Question Cards &amp; Red / Blue Buzzers
             </p>
           </div>
@@ -1236,6 +1291,361 @@
       </footer>
     </section>
 
+    <!-- ==================== 5. CHRISTMAS JEOPARDY! SCREEN ==================== -->
+    <section id="jeopardyScreen" aria-label="Christmas Jeopardy" class="hidden h-full w-full flex flex-col p-3 lg:p-4 gap-2.5 overflow-hidden">
+      <!-- Top Header -->
+      <header class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="jpBackHubBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Back to Hub
+          </button>
+          <nav aria-label="Game Mode Switcher" class="hidden lg:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
+            <button type="button" data-nav-mode="SETUP" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+          </nav>
+          <h1 class="font-display text-lg lg:text-2xl font-bold uppercase tracking-wider text-gold-300 leading-none pl-1">
+            Christmas Jeopardy!
+          </h1>
+        </div>
+
+        <!-- Center Pack + Double Jeopardy + Final Jeopardy Controls -->
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-lg bg-stage-950/90 border border-gold-400/45 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="Jeopardy Pack">
+            <button type="button" id="jpPackEveBtn" data-jp-pack="eve" role="radio" aria-checked="true"
+              class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition">
+              Eve (In-Laws)
+            </button>
+            <button type="button" id="jpPackDayBtn" data-jp-pack="day" role="radio" aria-checked="false"
+              class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              Day (Brother's)
+            </button>
+          </div>
+
+          <button type="button" id="jpDoubleBtn" aria-pressed="false"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition">
+            Double Jeopardy (2×)
+          </button>
+
+          <button type="button" id="jpFinalBtn"
+            class="px-3 py-1.5 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer shadow">
+            🏆 Final Jeopardy
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="jpEditJsonBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs font-semibold cursor-pointer">
+            Edit Jeopardy JSON
+          </button>
+          <button type="button" id="jpResetBoardBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-red-900/75 border border-red-400/45 text-red-200 text-xs font-semibold cursor-pointer">
+            Reset
+          </button>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label hidden xl:inline">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Jeopardy Board View -->
+      <div id="jpBoardView" class="flex-1 min-h-0 grid grid-cols-12 gap-3 items-stretch">
+        <!-- Red Team Scorecard -->
+        <aside id="jpTeam1Card" aria-label="Red Team Jeopardy Score"
+          class="col-span-2 rounded-2xl team-red-card p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/35 border border-red-400/75 text-red-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+              </svg>
+              <span>RED BUZZER</span>
+            </div>
+            <h2 id="jpTeam1Name" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Red Team
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-red-500/70 py-4 px-2 shadow-inner">
+              <div id="jpTeam1Score" class="font-display font-bold text-red-300 tabular-nums leading-none"
+                style="font-size: clamp(2rem, 3.6vw, 3.3rem);">
+                $0
+              </div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-red-200/70 mt-1.5">
+                SCORE
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5">
+            <button type="button" id="jpTeam1MinusBtn" aria-label="Subtract $100 from Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-950/85 hover:bg-red-900 border border-red-400/45 text-red-100 font-display font-bold text-sm cursor-pointer transition">
+              −$100
+            </button>
+            <button type="button" id="jpTeam1PlusBtn" aria-label="Add $100 to Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-700/85 hover:bg-red-600 border border-red-300/60 text-white font-display font-bold text-sm cursor-pointer transition">
+              +$100
+            </button>
+          </div>
+        </aside>
+
+        <!-- Center 5x5 Clue Board -->
+        <div class="col-span-8 flex flex-col gap-2 min-h-0">
+          <div id="jpBoardGrid" class="flex-1 min-h-0 grid grid-cols-5 grid-rows-6 gap-2 p-2.5 rounded-2xl gold-frame bg-stage-950/95">
+            <!-- Populated dynamically: 5 Categories + 25 Clue Tiles -->
+          </div>
+          <div class="flex items-center justify-between text-xs text-blue-200/80 px-1 shrink-0">
+            <span id="jpBoardStatusText">25 clues remaining • 2 Daily Doubles hidden</span>
+            <span>Click any dollar tile to open • <span class="text-gold-300 font-semibold">R</span> / <span class="text-blue-300 font-semibold">B</span> buzz in clue modal</span>
+          </div>
+        </div>
+
+        <!-- Blue Team Scorecard -->
+        <aside id="jpTeam2Card" aria-label="Blue Team Jeopardy Score"
+          class="col-span-2 rounded-2xl team-blue-card p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+              </svg>
+              <span>BLUE BUZZER</span>
+            </div>
+            <h2 id="jpTeam2Name" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Blue Team
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-blue-500/75 py-4 px-2 shadow-inner">
+              <div id="jpTeam2Score" class="font-display font-bold text-blue-300 tabular-nums leading-none"
+                style="font-size: clamp(2rem, 3.6vw, 3.3rem);">
+                $0
+              </div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-blue-200/70 mt-1.5">
+                SCORE
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5">
+            <button type="button" id="jpTeam2MinusBtn" aria-label="Subtract $100 from Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-950/85 hover:bg-blue-900 border border-blue-400/45 text-blue-100 font-display font-bold text-sm cursor-pointer transition">
+              −$100
+            </button>
+            <button type="button" id="jpTeam2PlusBtn" aria-label="Add $100 to Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-700/85 hover:bg-blue-600 border border-blue-300/60 text-white font-display font-bold text-sm cursor-pointer transition">
+              +$100
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Final Jeopardy Full-Stage View (4 Steps) -->
+      <div id="jpFinalView" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+        <!-- Step Progress Strip -->
+        <div class="gold-frame rounded-xl bg-stage-900/95 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-gold-400 text-stage-950 font-display font-bold uppercase tracking-wider text-xs">
+              FINAL JEOPARDY!
+            </span>
+            <span id="jpFinalStepLabel" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-semibold">
+              Step 1 of 4 • Category Reveal
+            </span>
+          </div>
+          <button type="button" id="jpExitFinalBtn"
+            class="px-3 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Back to Board
+          </button>
+        </div>
+
+        <!-- Step 1: Category Reveal -->
+        <div id="jpFinalStep1" class="hidden flex-1 min-h-0 flex flex-col items-center justify-center gap-5 gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 p-6 text-center">
+          <div class="text-sm uppercase tracking-[0.25em] text-blue-200 font-semibold">Final Jeopardy Category</div>
+          <h2 id="jpFinalCategoryBig" class="font-display font-bold uppercase tracking-wider text-gold-300 drop-shadow max-w-4xl"
+            style="font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.08;">
+            CATEGORY
+          </h2>
+          <div class="flex items-center gap-6 text-base lg:text-xl font-display">
+            <span class="px-4 py-1.5 rounded-xl team-red-card text-red-200">
+              <span id="jpF1RedName">Red Team</span>: <strong id="jpF1RedScore" class="text-white">$0</strong>
+            </span>
+            <span class="px-4 py-1.5 rounded-xl team-blue-card text-blue-200">
+              <span id="jpF1BlueName">Blue Team</span>: <strong id="jpF1BlueScore" class="text-white">$0</strong>
+            </span>
+          </div>
+          <button type="button" id="jpFinalToWagersBtn"
+            class="mt-2 px-8 py-3 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-widest text-xl lg:text-2xl cursor-pointer shadow-lg">
+            Set Secret Wagers →
+          </button>
+        </div>
+
+        <!-- Step 2: Secret Wagers -->
+        <div id="jpFinalStep2" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-4 gold-frame rounded-2xl bg-stage-900/95 p-5 lg:p-6">
+          <div class="text-center">
+            <div class="text-xs uppercase tracking-widest text-blue-200">Category: <span id="jpF2Category" class="text-gold-300 font-bold"></span></div>
+            <h2 class="font-display text-2xl lg:text-3xl font-bold uppercase tracking-wide text-white mt-1">
+              Enter Secret Wagers (Masked for Privacy)
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-5 max-w-4xl w-full mx-auto my-auto">
+            <!-- Red Wager -->
+            <div class="team-red-card rounded-2xl p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span id="jpF2RedName" class="font-display text-2xl font-bold uppercase text-white">Red Team</span>
+                <span class="text-sm font-display text-red-200">Score: <strong id="jpF2RedScore" class="text-white">$0</strong></span>
+              </div>
+              <label for="jpRedWagerInput" class="text-xs font-semibold uppercase tracking-wider text-red-200">
+                Secret Wager (Max: <span id="jpF2RedMax">$0</span>)
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="jpRedWagerInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter wager ($)"
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-stage-950 border-2 border-red-400/65 focus:border-red-300 text-white font-display text-2xl tracking-wider">
+                <button type="button" id="jpToggleRedWagerVis" class="px-3 py-2.5 rounded-xl bg-stage-800 hover:bg-stage-700 border border-red-400/40 text-xs font-semibold text-red-100 cursor-pointer">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <!-- Blue Wager -->
+            <div class="team-blue-card rounded-2xl p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span id="jpF2BlueName" class="font-display text-2xl font-bold uppercase text-white">Blue Team</span>
+                <span class="text-sm font-display text-blue-200">Score: <strong id="jpF2BlueScore" class="text-white">$0</strong></span>
+              </div>
+              <label for="jpBlueWagerInput" class="text-xs font-semibold uppercase tracking-wider text-blue-200">
+                Secret Wager (Max: <span id="jpF2BlueMax">$0</span>)
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="jpBlueWagerInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter wager ($)"
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-stage-950 border-2 border-blue-400/65 focus:border-blue-300 text-white font-display text-2xl tracking-wider">
+                <button type="button" id="jpToggleBlueWagerVis" class="px-3 py-2.5 rounded-xl bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-semibold text-blue-100 cursor-pointer">
+                  Show
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-2">
+            <div id="jpFinalWagerErr" role="alert" class="hidden text-sm font-semibold text-red-300"></div>
+            <button type="button" id="jpLockFinalWagersBtn"
+              class="px-8 py-3 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-widest text-xl cursor-pointer shadow-lg">
+              Lock Wagers &amp; Reveal Final Clue →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Final Clue + 30s Timer -->
+        <div id="jpFinalStep3" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-4 gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 p-6 text-center">
+          <div class="flex items-center justify-between gap-4">
+            <span id="jpF3Category" class="px-3.5 py-1 rounded-full bg-gold-400/20 border border-gold-400 text-gold-300 font-display uppercase tracking-wider text-sm lg:text-base font-bold">
+              CATEGORY
+            </span>
+            <div class="flex items-center gap-2.5">
+              <div id="jpFinalTimerDisplay" class="gold-bank-box px-5 py-1.5 rounded-xl font-display font-bold text-3xl lg:text-4xl text-gold-300 tabular-nums min-w-[82px]">
+                30
+              </div>
+              <button type="button" id="jpFinalTimerStartBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-display uppercase font-bold text-sm cursor-pointer">Start</button>
+              <button type="button" id="jpFinalTimerPauseBtn" class="px-3.5 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-display uppercase font-bold text-sm cursor-pointer">Pause</button>
+              <button type="button" id="jpFinalTimerResetBtn" class="px-3.5 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-200 font-display uppercase font-bold text-sm cursor-pointer">Reset</button>
+            </div>
+          </div>
+
+          <div class="my-auto px-4 max-w-4xl mx-auto">
+            <p id="jpFinalClueText" class="font-display font-semibold text-white tracking-wide leading-snug"
+              style="font-size: clamp(1.6rem, 3.2vw, 2.8rem);">
+              Final clue goes here...
+            </p>
+          </div>
+
+          <div class="flex justify-center">
+            <button type="button" id="jpFinalToJudgeBtn"
+              class="px-8 py-3 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-widest text-xl cursor-pointer shadow-lg">
+              Reveal Answer &amp; Judge Wagers →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: Answer Reveal + Correct/Wrong Toggles + Winner Banner -->
+        <div id="jpFinalStep4" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-3">
+          <div id="jpFinalWinnerBanner" class="hidden rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0"></div>
+
+          <div class="gold-frame rounded-2xl bg-stage-900/95 px-6 py-4 text-center shrink-0">
+            <div class="text-xs uppercase tracking-widest text-blue-200 mb-1">Correct Response</div>
+            <div id="jpFinalAnswerText" class="font-display font-bold text-gold-300 tracking-wide"
+              style="font-size: clamp(1.5rem, 2.8vw, 2.4rem);">
+              What is ...?
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 grid grid-cols-2 gap-4">
+            <!-- Red Judge Card -->
+            <div class="team-red-card rounded-2xl p-4 lg:p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <h3 id="jpF4RedName" class="font-display text-2xl font-bold uppercase text-white">Red Team</h3>
+                <span class="px-3 py-0.5 rounded-full bg-red-600/40 border border-red-400 text-red-100 font-display text-sm font-bold">
+                  Wager: <span id="jpF4RedWager">$0</span>
+                </span>
+              </div>
+              <div class="my-auto text-center">
+                <div class="text-xs text-red-200/80 uppercase tracking-wider">Final Score</div>
+                <div id="jpF4RedFinalScore" class="font-display font-bold text-red-200 tabular-nums" style="font-size: clamp(2.8rem, 5vw, 4.4rem);">$0</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="jpF4RedCorrectBtn"
+                  class="py-2.5 rounded-xl bg-emerald-700/85 hover:bg-emerald-600 border-2 border-emerald-300/60 text-white font-display font-bold uppercase tracking-wider text-lg cursor-pointer">
+                  ✓ Correct (+<span id="jpF4RedPlus">$0</span>)
+                </button>
+                <button type="button" id="jpF4RedWrongBtn"
+                  class="py-2.5 rounded-xl bg-red-800/85 hover:bg-red-700 border-2 border-red-300/60 text-white font-display font-bold uppercase tracking-wider text-lg cursor-pointer">
+                  ✕ Wrong (−<span id="jpF4RedMinus">$0</span>)
+                </button>
+              </div>
+            </div>
+
+            <!-- Blue Judge Card -->
+            <div class="team-blue-card rounded-2xl p-4 lg:p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <h3 id="jpF4BlueName" class="font-display text-2xl font-bold uppercase text-white">Blue Team</h3>
+                <span class="px-3 py-0.5 rounded-full bg-blue-600/40 border border-blue-400 text-blue-100 font-display text-sm font-bold">
+                  Wager: <span id="jpF4BlueWager">$0</span>
+                </span>
+              </div>
+              <div class="my-auto text-center">
+                <div class="text-xs text-blue-200/80 uppercase tracking-wider">Final Score</div>
+                <div id="jpF4BlueFinalScore" class="font-display font-bold text-blue-200 tabular-nums" style="font-size: clamp(2.8rem, 5vw, 4.4rem);">$0</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="jpF4BlueCorrectBtn"
+                  class="py-2.5 rounded-xl bg-emerald-700/85 hover:bg-emerald-600 border-2 border-emerald-300/60 text-white font-display font-bold uppercase tracking-wider text-lg cursor-pointer">
+                  ✓ Correct (+<span id="jpF4BluePlus">$0</span>)
+                </button>
+                <button type="button" id="jpF4BlueWrongBtn"
+                  class="py-2.5 rounded-xl bg-red-800/85 hover:bg-red-700 border-2 border-red-300/60 text-white font-display font-bold uppercase tracking-wider text-lg cursor-pointer">
+                  ✕ Wrong (−<span id="jpF4BlueMinus">$0</span>)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 shrink-0">
+            <button type="button" id="jpFinalNewGameBtn" class="px-6 py-2 rounded-xl bg-stage-800 hover:bg-stage-700 border border-gold-400/55 text-gold-300 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
+              Play New Board
+            </button>
+            <button type="button" id="jpFinalBackHubBtn" class="px-6 py-2 rounded-xl bg-stage-800 hover:bg-stage-700 border border-blue-400/45 text-blue-100 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
+              Back to Hub
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== FULL-SCREEN RED X STRIKE OVERLAY ==================== -->
@@ -1244,6 +1654,188 @@
       <!-- 1, 2, or 3 Giant Red X Boxes -->
     </div>
   </div>
+
+  <!-- ==================== NATIVE JEOPARDY! CLUE & DAILY DOUBLE MODAL ==================== -->
+  <dialog id="jpClueModal" aria-labelledby="jpClueCategory">
+    <div id="jpClueCard" class="gold-frame rounded-3xl bg-gradient-to-b from-stage-800 via-stage-900 to-stage-950 text-white p-5 lg:p-7 flex flex-col gap-4 transition-all">
+      <!-- Sub-View 1: DAILY DOUBLE WAGER -->
+      <div id="jpDailyDoubleView" class="hidden flex flex-col items-center text-center gap-4 py-3">
+        <div class="px-5 py-1.5 rounded-full bg-gold-400 text-stage-950 font-display font-bold uppercase tracking-[0.2em] text-sm win-pulse">
+          ⚡ DAILY DOUBLE! ⚡
+        </div>
+        <h1 id="jpDdCategory" class="font-display font-bold uppercase tracking-wider text-gold-300" style="font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05;">
+          CATEGORY
+        </h1>
+        <p class="text-blue-200 text-sm lg:text-base">
+          Select the team that uncovered this Daily Double and lock in their wager!
+        </p>
+
+        <!-- Select Team -->
+        <div class="flex items-center gap-3">
+          <button type="button" id="jpDdTeamRedBtn"
+            class="px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-lg border-2 cursor-pointer transition">
+            Red Team
+          </button>
+          <button type="button" id="jpDdTeamBlueBtn"
+            class="px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-lg border-2 cursor-pointer transition">
+            Blue Team
+          </button>
+        </div>
+
+        <!-- Wager Input -->
+        <div class="w-full max-w-md rounded-2xl bg-stage-950/90 border border-gold-400/50 p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between text-xs lg:text-sm font-semibold">
+            <label for="jpDdWagerInput" class="text-blue-200 uppercase tracking-wider">Wager Amount ($)</label>
+            <span id="jpDdMaxLabel" class="text-gold-300">Max Wager: $500</span>
+          </div>
+          <input id="jpDdWagerInput" type="number" min="5" step="5" value="200"
+            class="w-full px-4 py-2.5 rounded-xl bg-stage-900 border-2 border-gold-400/70 focus:border-gold-300 text-gold-300 font-display font-bold text-3xl text-center">
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="jpDdPresetMin" class="py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-bold text-blue-100 cursor-pointer">$100</button>
+            <button type="button" id="jpDdPresetHalf" class="py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-bold text-blue-100 cursor-pointer">Half Max</button>
+            <button type="button" id="jpDdPresetMax" class="py-1.5 rounded-lg bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400 text-xs font-bold text-gold-300 cursor-pointer">True Daily Double</button>
+          </div>
+          <div id="jpDdError" role="alert" class="hidden text-xs font-semibold text-red-300"></div>
+        </div>
+
+        <button type="button" id="jpDdLockBtn"
+          class="px-8 py-3 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-widest text-xl cursor-pointer shadow-lg">
+          Lock Wager &amp; Show Clue →
+        </button>
+      </div>
+
+      <!-- Sub-View 2: ACTIVE CLUE MODAL -->
+      <div id="jpActiveClueView" class="hidden flex flex-col gap-4">
+        <!-- Top Row: Category + Value + 15s Shot Clock -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-400/30 pb-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 id="jpClueCategory" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wider text-gold-300">
+              CATEGORY
+            </h1>
+            <span id="jpClueValueBadge" class="px-3 py-0.5 rounded-full bg-gold-400 text-stage-950 font-display font-bold text-base lg:text-lg">
+              $300
+            </span>
+          </div>
+
+          <!-- Optional 15s Shot Clock -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-200 hidden sm:inline">Shot Clock</span>
+            <div id="jpClueTimerDisplay" class="gold-bank-box px-3.5 py-0.5 rounded-lg font-display font-bold text-2xl text-gold-300 tabular-nums min-w-[56px] text-center">
+              15
+            </div>
+            <button type="button" id="jpClueTimerStartBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-display uppercase font-bold text-xs cursor-pointer">Start</button>
+            <button type="button" id="jpClueTimerPauseBtn" class="px-2.5 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-display uppercase font-bold text-xs cursor-pointer">Pause</button>
+            <button type="button" id="jpClueTimerResetBtn" class="px-2.5 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-200 font-display uppercase font-bold text-xs cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <!-- Clue Spotlight Text -->
+        <div class="rounded-2xl bg-stage-950/75 border border-blue-400/35 px-6 py-7 lg:py-9 text-center min-h-[165px] flex flex-col items-center justify-center gap-4">
+          <p id="jpClueText" class="font-display font-semibold text-white tracking-wide leading-snug max-w-4xl"
+            style="font-size: clamp(1.5rem, 2.8vw, 2.45rem);">
+            Clue text...
+          </p>
+          <div id="jpClueAnswerBox" class="hidden w-full max-w-2xl rounded-xl bg-gold-400/15 border-2 border-gold-400 px-5 py-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-gold-300/85">Answer</div>
+            <div id="jpClueAnswerText" class="font-display font-bold text-gold-300 text-2xl lg:text-3xl tracking-wide mt-0.5">
+              What is ...?
+            </div>
+          </div>
+          <div id="jpClueBuzzStatus" class="text-sm font-bold uppercase tracking-wider text-blue-200/80 min-h-[1.25rem]"></div>
+        </div>
+
+        <!-- Big Red / Blue Buzzer Spotlight Row -->
+        <div id="jpClueBuzzRow" class="grid grid-cols-2 gap-3">
+          <button type="button" id="jpRedBuzzBtn"
+            class="py-2.5 px-4 rounded-xl bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 border-2 border-red-200/80 text-white font-display font-bold uppercase tracking-wider text-lg lg:text-xl cursor-pointer flex items-center justify-center gap-2 shadow">
+            <span>RED BUZZED</span>
+            <kbd class="px-1.5 py-0.5 text-xs rounded bg-red-950/75 border border-red-200/50 font-mono">R</kbd>
+          </button>
+          <button type="button" id="jpBlueBuzzBtn"
+            class="py-2.5 px-4 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-400 hover:to-blue-600 border-2 border-blue-200/80 text-white font-display font-bold uppercase tracking-wider text-lg lg:text-xl cursor-pointer flex items-center justify-center gap-2 shadow">
+            <span>BLUE BUZZED</span>
+            <kbd class="px-1.5 py-0.5 text-xs rounded bg-blue-950/75 border border-blue-200/50 font-mono">B</kbd>
+          </button>
+        </div>
+
+        <!-- Reveal Answer + Scoring Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" id="jpRevealAnswerBtn"
+            class="px-4 py-2 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
+            Reveal Answer
+          </button>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="jpRedCorrectBtn"
+              class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-red-300/75 text-white font-display font-bold uppercase tracking-wide text-xs lg:text-sm cursor-pointer">
+              Red Correct (+$100)
+            </button>
+            <button type="button" id="jpRedWrongBtn"
+              class="px-3 py-2 rounded-xl bg-red-900 hover:bg-red-800 border border-red-400/75 text-red-100 font-display font-bold uppercase tracking-wide text-xs lg:text-sm cursor-pointer">
+              Red Wrong (−$100)
+            </button>
+            <button type="button" id="jpBlueCorrectBtn"
+              class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-blue-300/75 text-white font-display font-bold uppercase tracking-wide text-xs lg:text-sm cursor-pointer">
+              Blue Correct (+$100)
+            </button>
+            <button type="button" id="jpBlueWrongBtn"
+              class="px-3 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 border border-blue-400/75 text-blue-100 font-display font-bold uppercase tracking-wide text-xs lg:text-sm cursor-pointer">
+              Blue Wrong (−$100)
+            </button>
+          </div>
+
+          <button type="button" id="jpCloseNoWinnerBtn"
+            class="px-3.5 py-2 rounded-xl bg-stage-800 hover:bg-stage-700 border border-blue-400/45 text-blue-100 font-display font-bold uppercase tracking-wider text-xs lg:text-sm cursor-pointer">
+            Close (No Winner)
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE EDIT JEOPARDY JSON DIALOG ==================== -->
+  <dialog id="jpJsonModal" closedby="any" aria-labelledby="jpJsonModalTitle">
+    <div class="gold-frame rounded-2xl bg-stage-900 text-white p-5 lg:p-6 flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 id="jpJsonModalTitle" class="font-display text-2xl font-bold uppercase tracking-wider text-gold-300">
+            Edit Jeopardy! Packs (JSON)
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-200/80">
+            Customize categories, clues, answers, and Final Jeopardy for both packs. Saved locally in <code class="text-gold-300">localStorage</code>.
+          </p>
+        </div>
+        <button type="button" id="closeJpJsonModalX" aria-label="Close Jeopardy JSON modal"
+          class="w-9 h-9 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <label for="jpJsonTextarea" class="visually-hidden">Jeopardy Packs JSON</label>
+      <textarea id="jpJsonTextarea" spellcheck="false" autofocus
+        class="w-full h-[52vh] p-3.5 rounded-xl bg-stage-950 border-2 border-blue-400/40 focus:border-gold-400 text-emerald-200 font-mono text-xs sm:text-sm leading-relaxed resize-none"></textarea>
+
+      <div id="jpJsonErrorMsg" role="alert" class="hidden px-3.5 py-2 rounded-lg bg-red-950/90 border border-red-400 text-red-200 text-xs sm:text-sm font-medium"></div>
+      <div id="jpJsonSuccessMsg" class="hidden px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="resetJpJsonBtn"
+          class="px-4 py-2 rounded-lg bg-red-900/75 hover:bg-red-800 border border-red-400/60 text-red-100 font-semibold text-sm cursor-pointer">
+          Reset to Default
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelJpJsonBtn"
+            class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">
+            Close
+          </button>
+          <button type="button" id="saveJpJsonBtn"
+            class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
+            Save Custom Jeopardy
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ==================== NATIVE EDIT QUESTIONS JSON DIALOG ==================== -->
   <dialog id="jsonModal" closedby="any" aria-labelledby="jsonModalTitle">
@@ -1807,7 +2399,29 @@
           });
         }
 
-        return { unlock, setEnabled, isEnabled, ding, buzzIn, buzzer, duplicate, flip, tick, win };
+        function dailyDouble() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const sweep = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+          sweep.forEach((f, idx) => {
+            const t = now + idx * 0.055;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.18, t + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(t);
+            osc.stop(t + 0.38);
+          });
+        }
+
+        return { unlock, setEnabled, isEnabled, ding, buzzIn, dailyDouble, buzzer, duplicate, flip, tick, win };
       })();
 
       /* =========================================================================
@@ -1976,6 +2590,193 @@
 
       const loaded = loadPacksFromStorage();
 
+      /* =========================================================================
+         4B. DEFAULT CHRISTMAS JEOPARDY! PACKS (2 COMPLETELY SEPARATE 5x5 BOARDS)
+         ========================================================================= */
+      const JP_STORAGE_KEY = 'christmas_jeopardy_packs_v1';
+
+      const DEFAULT_JEOPARDY_PACKS = {
+        eve: {
+          id: 'eve',
+          name: 'Christmas Eve Pack (In-Laws)',
+          categories: [
+            {
+              title: 'Holiday Movies',
+              clues: [
+                { value: 100, clue: 'Left behind while his family flies to Paris, 8-year-old Kevin McCallister defends his house from the Wet Bandits in this 1990 classic.', answer: 'What is Home Alone?' },
+                { value: 200, clue: 'Raised at the North Pole, Buddy travels to New York City to find his biological father in this Will Ferrell comedy.', answer: 'What is Elf?' },
+                { value: 300, clue: 'In this 1946 Frank Capra film, an angel named Clarence shows George Bailey what Bedford Falls would look like if he had never been born.', answer: "What is It's a Wonderful Life?" },
+                { value: 400, clue: 'Young Ralphie Parker only wants one thing for Christmas in this 1983 movie: a Red Ryder Carbine Action 200-shot Range Model air rifle.', answer: 'What is A Christmas Story?' },
+                { value: 500, clue: 'Tom Hanks voices six different roles—including the Conductor, Hobo, and Santa Claus—in this 2004 animated train adventure.', answer: 'What is The Polar Express?' }
+              ]
+            },
+            {
+              title: 'Christmas Songs',
+              clues: [
+                { value: 100, clue: "According to this festive tune, you better watch out, you better not cry, and you better not pout because he's coming to town.", answer: 'What is "Santa Claus Is Comin\' to Town"?' },
+                { value: 200, clue: 'In "The Twelve Days of Christmas," this bird sits in a pear tree on the very first day.', answer: 'What is a Partridge?' },
+                { value: 300, clue: "Mariah Carey released this chart-topping holiday smash hit in 1994, declaring she doesn't care about the presents underneath the tree.", answer: 'What is "All I Want for Christmas Is You"?' },
+                { value: 400, clue: 'Written in 1857 by James Lord Pierpont, this song about dashing through the snow was originally intended for Thanksgiving.', answer: 'What is "Jingle Bells"?' },
+                { value: 500, clue: "Bing Crosby's 1942 recording of this Irving Berlin ballad remains the best-selling physical single of all time.", answer: 'What is "White Christmas"?' }
+              ]
+            },
+            {
+              title: 'Holiday Treats',
+              clues: [
+                { value: 100, clue: "Shaped like a shepherd's crook, this red-and-white striped peppermint treat is a staple on Christmas trees.", answer: 'What is a Candy Cane?' },
+                { value: 200, clue: 'This spiced cookie dough is baked into flat walls and held together with royal icing to build edible holiday cottages.', answer: 'What is Gingerbread?' },
+                { value: 300, clue: 'Traditionally made with milk, cream, sugar, whipped egg whites, and nutmeg, this creamy winter drink sparks strong opinions at parties.', answer: 'What is Eggnog?' },
+                { value: 400, clue: 'Often joked about as a regifted doorstep weight, this dense cake is packed with candied citrus peel, cherries, and nuts.', answer: 'What is Fruitcake?' },
+                { value: 500, clue: 'Known in France as a Bûche de Noël, this rolled chocolate sponge cake is frosted to resemble a tree branch.', answer: 'What is a Yule Log?' }
+              ]
+            },
+            {
+              title: "Santa's Workshop",
+              clues: [
+                { value: 100, clue: "Santa's sleigh-pulling crew has eight classic reindeer, plus this famous ninth one with a glowing red nose.", answer: 'Who is Rudolph?' },
+                { value: 200, clue: 'Santa famously checks this document twice to find out who has been naughty or nice.', answer: "What is the Naughty & Nice List (Santa's List)?" },
+                { value: 300, clue: "This frosty geographic location at 90 degrees North latitude is the official home of Santa's toy factory.", answer: 'What is the North Pole?' },
+                { value: 400, clue: 'In the 1823 poem A Visit from St. Nicholas, Santa lays a finger aside of his nose and rises up this part of the house.', answer: 'What is the Chimney?' },
+                { value: 500, clue: 'Alongside Dasher, Dancer, Prancer, and Vixen, these two reindeer names mean "thunder" and "lightning" in German.', answer: 'Who are Donner and Blitzen?' }
+              ]
+            },
+            {
+              title: 'Holiday Traditions',
+              clues: [
+                { value: 100, clue: 'Standing underneath a sprig of this green plant with white berries traditionally invites a holiday kiss.', answer: 'What is Mistletoe?' },
+                { value: 200, clue: 'Families open one tiny numbered cardboard door each day from December 1st to December 24th on this countdown item.', answer: 'What is an Advent Calendar?' },
+                { value: 300, clue: "In this playful gift-exchange game, players unwrap a mystery present or steal someone else's already-opened gift.", answer: 'What is White Elephant (or Yankee Swap)?' },
+                { value: 400, clue: 'The tradition of bringing an evergreen tree indoors and decorating it with candles and apples originated in this European country in the 16th century.', answer: 'What is Germany?' },
+                { value: 500, clue: 'The first commercial Christmas card was commissioned in London in 1843 by Sir Henry Cole—the same year Charles Dickens published this novella.', answer: 'What is A Christmas Carol?' }
+              ]
+            }
+          ],
+          finalJeopardy: {
+            category: 'FAMOUS HOLIDAY CHARACTERS',
+            clue: "Created in 1939 by copywriter Robert L. May for Montgomery Ward department stores as a free coloring-book giveaway, this character wasn't set to music until a decade later.",
+            answer: 'Who is Rudolph the Red-Nosed Reindeer?'
+          }
+        },
+
+        day: {
+          id: 'day',
+          name: "Christmas Day Pack (Brother's)",
+          categories: [
+            {
+              title: 'Winter Fun & Sports',
+              clues: [
+                { value: 100, clue: 'You lie flat on your back in fresh powder and sweep your arms and legs back and forth to leave this winged shape behind.', answer: 'What is a Snow Angel?' },
+                { value: 200, clue: 'Riders sit on a wooden toboggan or plastic saucer to race down snowy hills in this classic winter pastime.', answer: 'What is Sledding?' },
+                { value: 300, clue: 'Every December, visitors lace up rental blades to glide beneath the giant tree at this famous New York City plaza.', answer: 'What is Rockefeller Center?' },
+                { value: 400, clue: 'Athletes in this Winter Olympic sport slide heavy polished granite stones down a sheet of ice while teammates sweep furiously with brooms.', answer: 'What is Curling?' },
+                { value: 500, clue: 'Every real snowflake that forms in the clouds naturally grows with this many symmetrical sides or points.', answer: 'What is Six (6)?' }
+              ]
+            },
+            {
+              title: 'Holiday TV & Specials',
+              clues: [
+                { value: 100, clue: "In a beloved 1965 Peanuts special, this blockhead picks out a tiny, drooping sapling to be the gang's Christmas tree.", answer: 'Who is Charlie Brown?' },
+                { value: 200, clue: 'Living atop Mount Crumpit with his loyal dog Max, this green grouch tries to steal every present in Whoville.', answer: 'Who is the Grinch?' },
+                { value: 300, clue: 'Brought to life by an old silk magician\'s hat, this jolly fellow had a corncob pipe, a button nose, and two eyes made out of coal.', answer: 'Who is Frosty the Snowman?' },
+                { value: 400, clue: "In the 1964 stop-motion special, Hermey isn't interested in making toys because he dreams of practicing this medical profession.", answer: 'What is Dentistry (a Dentist)?' },
+                { value: 500, clue: 'On Seinfeld, Frank Costanza invents this December 23rd alternative holiday featuring an unadorned aluminum pole and the "Airing of Grievances."', answer: 'What is Festivus?' }
+              ]
+            },
+            {
+              title: 'Christmas Around the World',
+              clues: [
+                { value: 100, clue: 'In Mexico and across Latin America, families say these two Spanish words to wish each other "Merry Christmas."', answer: 'What is "Feliz Navidad"?' },
+                { value: 200, clue: 'Celebrated on December 26th in the United Kingdom, Canada, and Australia, this public holiday was historically a day for giving gifts to tradespeople and servants.', answer: 'What is Boxing Day?' },
+                { value: 300, clue: 'Thanks to a wildly successful 1974 marketing campaign, millions of families in Japan celebrate Christmas Eve with a bucket of fried chicken from this fast-food chain.', answer: 'What is KFC (Kentucky Fried Chicken)?' },
+                { value: 400, clue: 'Because Christmas falls in the middle of summer in Australia, families often celebrate outdoors at the beach with this type of meal.', answer: 'What is a Barbecue (BBQ)?' },
+                { value: 500, clue: 'In Italy, a kind old witch named La Befana delivers treats to children on January 5th—the night before this Christian feast day.', answer: "What is Epiphany (Three Kings' Day)?" }
+              ]
+            },
+            {
+              title: 'Festive Feast & Drinks',
+              clues: [
+                { value: 100, clue: 'Kids love floating mini white marshmallows on top of a steaming mug of this chocolatey winter beverage.', answer: 'What is Hot Chocolate (Hot Cocoa)?' },
+                { value: 200, clue: 'Simmered with cinnamon sticks, cloves, and orange peel, this warm spiced orchard drink fills the whole house with holiday aroma.', answer: 'What is Apple Cider (Mulled Cider)?' },
+                { value: 300, clue: 'This sweet crimson berry sauce—either jellied in can-shaped rings or cooked whole—is a staple side dish at holiday dinners.', answer: 'What is Cranberry Sauce?' },
+                { value: 400, clue: 'In "The Christmas Song," Nat King Cole opens by singing about these nuts roasting on an open fire.', answer: 'What are Chestnuts?' },
+                { value: 500, clue: 'Originating in Milan, this tall, dome-shaped Italian sweet bread dotted with raisins and candied fruit is a signature Christmas gift.', answer: 'What is Panettone?' }
+              ]
+            },
+            {
+              title: 'Toys & Games Under the Tree',
+              clues: [
+                { value: 100, clue: 'First introduced in Denmark, these interlocking plastic bricks are beloved by builders—and dreaded by bare feet on Christmas morning.', answer: 'What are LEGO bricks?' },
+                { value: 200, clue: 'Players buy Boardwalk, collect $200 passing Go, and try not to bankrupt their relatives in this classic board game.', answer: 'What is Monopoly?' },
+                { value: 300, clue: 'Invented in 1974 by a Hungarian architecture professor, this twistable six-colored 3D puzzle has over 43 quintillion combinations.', answer: "What is a Rubik's Cube?" },
+                { value: 400, clue: 'Debuting in 1959 at the American International Toy Fair, this Mattel fashion doll inspired a blockbuster 2023 movie.', answer: 'Who is Barbie?' },
+                { value: 500, clue: 'Released in 1989 by Nintendo with Tetris packed right inside the box, this monochrome handheld console became a massive holiday hit.', answer: 'What is the Game Boy?' }
+              ]
+            }
+          ],
+          finalJeopardy: {
+            category: 'HOLIDAY LITERATURE',
+            clue: 'In Charles Dickens\'s 1843 classic "A Christmas Carol," these are the exact first and last names of Ebenezer Scrooge\'s deceased business partner who warns him in chains.',
+            answer: 'Who is Jacob Marley?'
+          }
+        }
+      };
+
+      function validateJeopardySchema(obj) {
+        if (!obj || typeof obj !== 'object') return { ok: false, error: 'Root JSON must be an object with "eve" and "day" packs.' };
+        for (const key of ['eve', 'day']) {
+          const p = obj[key];
+          if (!p || typeof p !== 'object') return { ok: false, error: `Missing Jeopardy pack "${key}".` };
+          if (!Array.isArray(p.categories) || p.categories.length !== 5) {
+            return { ok: false, error: `Pack "${key}" must have exactly 5 categories.` };
+          }
+          for (let c = 0; c < 5; c++) {
+            const cat = p.categories[c];
+            if (!cat.title || !Array.isArray(cat.clues) || cat.clues.length !== 5) {
+              return { ok: false, error: `Pack "${key}" category ${c + 1} needs a title and exactly 5 clues.` };
+            }
+            for (let r = 0; r < 5; r++) {
+              const cl = cat.clues[r];
+              if (!cl.clue || !cl.answer || typeof cl.value !== 'number') {
+                return { ok: false, error: `Pack "${key}" category ${c + 1} clue ${r + 1} needs numeric value, clue, and answer.` };
+              }
+            }
+          }
+          if (!p.finalJeopardy || !p.finalJeopardy.category || !p.finalJeopardy.clue || !p.finalJeopardy.answer) {
+            return { ok: false, error: `Pack "${key}" needs finalJeopardy with category, clue, and answer.` };
+          }
+        }
+        return { ok: true };
+      }
+
+      function loadJeopardyFromStorage() {
+        try {
+          const raw = localStorage.getItem(JP_STORAGE_KEY);
+          if (!raw) return { packs: deepClone(DEFAULT_JEOPARDY_PACKS), isCustom: false };
+          const parsed = JSON.parse(raw);
+          if (validateJeopardySchema(parsed).ok) {
+            return { packs: parsed, isCustom: true };
+          }
+        } catch (err) {}
+        return { packs: deepClone(DEFAULT_JEOPARDY_PACKS), isCustom: false };
+      }
+
+      const loadedJp = loadJeopardyFromStorage();
+
+      function pickTwoDailyDoubles() {
+        // Choose 2 distinct clues, preferring rows 1..4 ($200-$500) like classic Jeopardy
+        const pool = [];
+        for (let c = 0; c < 5; c++) {
+          for (let r = 1; r < 5; r++) {
+            pool.push(`${c}:${r}`);
+          }
+        }
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        return new Set([pool[0], pool[1]]);
+      }
+
       const state = {
         packs: loaded.packs,
         isCustomPacks: loaded.isCustom,
@@ -2025,6 +2826,31 @@
           clockSec: 15,
           clockRunning: false,
           clockHandle: null
+        },
+
+        // Christmas Jeopardy! State
+        jp: {
+          packs: loadedJp.packs,
+          isCustom: loadedJp.isCustom,
+          packId: 'eve',
+          doubleMode: false,
+          scores: [0, 0],
+          completed: Array.from({ length: 5 }, () => [false, false, false, false, false]),
+          dailyDoubles: pickTwoDailyDoubles(),
+          lastControlTeam: 0,
+          activeClue: null, // { col, row, baseValue, effectiveValue, isDD, ddTeam, ddWagerLocked, buzzedTeam, answerRevealed, ddMissed }
+          clueClockSec: 15,
+          clueClockRunning: false,
+          clueClockHandle: null,
+          inFinal: false,
+          finalStep: 1, // 1..4
+          finalWagers: [0, 0],
+          finalBaseScores: [0, 0],
+          finalJudged: [null, null], // null | 'correct' | 'wrong'
+          finalTimerSec: 30,
+          finalTimerRunning: false,
+          finalTimerHandle: null,
+          finalCelebrated: false
         }
       };
 
@@ -2041,16 +2867,17 @@
         gameScreen: $('gameScreen'),
         finalFeudScreen: $('finalFeudScreen'),
         buzzerScreen: $('buzzerScreen'),
+        jeopardyScreen: $('jeopardyScreen'),
 
         // Hub
         hubTeam1Input: $('hubTeam1Input'),
         hubTeam2Input: $('hubTeam2Input'),
         launchFeudBtn: $('launchFeudBtn'),
+        launchJeopardyBtn: $('launchJeopardyBtn'),
         launchBuzzerBtn: $('launchBuzzerBtn'),
 
         // Setup
         setupBackHubBtn: $('setupBackHubBtn'),
-        setupToBuzzerBtn: $('setupToBuzzerBtn'),
         packBtnEve: $('packBtnEve'),
         packBtnDay: $('packBtnDay'),
         packEveMeta: $('packEveMeta'),
@@ -2133,7 +2960,6 @@
 
         // Epic Buzzer Scoreboard
         buzzerBackHubBtn: $('buzzerBackHubBtn'),
-        buzzerToFeudBtn: $('buzzerToFeudBtn'),
         buzzerResetScoresBtn: $('buzzerResetScoresBtn'),
         buzzerCalloutBanner: $('buzzerCalloutBanner'),
         buzzerCalloutText: $('buzzerCalloutText'),
@@ -2151,6 +2977,126 @@
         bzClockStartBtn: $('bzClockStartBtn'),
         bzClockPauseBtn: $('bzClockPauseBtn'),
         bzClockResetBtn: $('bzClockResetBtn'),
+
+        // Jeopardy! Board & Final Jeopardy
+        jpBackHubBtn: $('jpBackHubBtn'),
+        jpPackEveBtn: $('jpPackEveBtn'),
+        jpPackDayBtn: $('jpPackDayBtn'),
+        jpDoubleBtn: $('jpDoubleBtn'),
+        jpFinalBtn: $('jpFinalBtn'),
+        jpEditJsonBtn: $('jpEditJsonBtn'),
+        jpResetBoardBtn: $('jpResetBoardBtn'),
+        jpBoardView: $('jpBoardView'),
+        jpBoardGrid: $('jpBoardGrid'),
+        jpBoardStatusText: $('jpBoardStatusText'),
+        jpTeam1Card: $('jpTeam1Card'),
+        jpTeam2Card: $('jpTeam2Card'),
+        jpTeam1Name: $('jpTeam1Name'),
+        jpTeam2Name: $('jpTeam2Name'),
+        jpTeam1Score: $('jpTeam1Score'),
+        jpTeam2Score: $('jpTeam2Score'),
+        jpTeam1MinusBtn: $('jpTeam1MinusBtn'),
+        jpTeam1PlusBtn: $('jpTeam1PlusBtn'),
+        jpTeam2MinusBtn: $('jpTeam2MinusBtn'),
+        jpTeam2PlusBtn: $('jpTeam2PlusBtn'),
+
+        // Jeopardy! Clue & Daily Double Modal
+        jpClueModal: $('jpClueModal'),
+        jpClueCard: $('jpClueCard'),
+        jpDailyDoubleView: $('jpDailyDoubleView'),
+        jpDdCategory: $('jpDdCategory'),
+        jpDdTeamRedBtn: $('jpDdTeamRedBtn'),
+        jpDdTeamBlueBtn: $('jpDdTeamBlueBtn'),
+        jpDdMaxLabel: $('jpDdMaxLabel'),
+        jpDdWagerInput: $('jpDdWagerInput'),
+        jpDdPresetMin: $('jpDdPresetMin'),
+        jpDdPresetHalf: $('jpDdPresetHalf'),
+        jpDdPresetMax: $('jpDdPresetMax'),
+        jpDdError: $('jpDdError'),
+        jpDdLockBtn: $('jpDdLockBtn'),
+        jpActiveClueView: $('jpActiveClueView'),
+        jpClueCategory: $('jpClueCategory'),
+        jpClueValueBadge: $('jpClueValueBadge'),
+        jpClueTimerDisplay: $('jpClueTimerDisplay'),
+        jpClueTimerStartBtn: $('jpClueTimerStartBtn'),
+        jpClueTimerPauseBtn: $('jpClueTimerPauseBtn'),
+        jpClueTimerResetBtn: $('jpClueTimerResetBtn'),
+        jpClueText: $('jpClueText'),
+        jpClueAnswerBox: $('jpClueAnswerBox'),
+        jpClueAnswerText: $('jpClueAnswerText'),
+        jpClueBuzzStatus: $('jpClueBuzzStatus'),
+        jpClueBuzzRow: $('jpClueBuzzRow'),
+        jpRedBuzzBtn: $('jpRedBuzzBtn'),
+        jpBlueBuzzBtn: $('jpBlueBuzzBtn'),
+        jpRevealAnswerBtn: $('jpRevealAnswerBtn'),
+        jpRedCorrectBtn: $('jpRedCorrectBtn'),
+        jpRedWrongBtn: $('jpRedWrongBtn'),
+        jpBlueCorrectBtn: $('jpBlueCorrectBtn'),
+        jpBlueWrongBtn: $('jpBlueWrongBtn'),
+        jpCloseNoWinnerBtn: $('jpCloseNoWinnerBtn'),
+
+        // Final Jeopardy
+        jpFinalView: $('jpFinalView'),
+        jpFinalStepLabel: $('jpFinalStepLabel'),
+        jpExitFinalBtn: $('jpExitFinalBtn'),
+        jpFinalStep1: $('jpFinalStep1'),
+        jpFinalCategoryBig: $('jpFinalCategoryBig'),
+        jpF1RedName: $('jpF1RedName'),
+        jpF1RedScore: $('jpF1RedScore'),
+        jpF1BlueName: $('jpF1BlueName'),
+        jpF1BlueScore: $('jpF1BlueScore'),
+        jpFinalToWagersBtn: $('jpFinalToWagersBtn'),
+        jpFinalStep2: $('jpFinalStep2'),
+        jpF2Category: $('jpF2Category'),
+        jpF2RedName: $('jpF2RedName'),
+        jpF2RedScore: $('jpF2RedScore'),
+        jpF2RedMax: $('jpF2RedMax'),
+        jpRedWagerInput: $('jpRedWagerInput'),
+        jpToggleRedWagerVis: $('jpToggleRedWagerVis'),
+        jpF2BlueName: $('jpF2BlueName'),
+        jpF2BlueScore: $('jpF2BlueScore'),
+        jpF2BlueMax: $('jpF2BlueMax'),
+        jpBlueWagerInput: $('jpBlueWagerInput'),
+        jpToggleBlueWagerVis: $('jpToggleBlueWagerVis'),
+        jpFinalWagerErr: $('jpFinalWagerErr'),
+        jpLockFinalWagersBtn: $('jpLockFinalWagersBtn'),
+        jpFinalStep3: $('jpFinalStep3'),
+        jpF3Category: $('jpF3Category'),
+        jpFinalTimerDisplay: $('jpFinalTimerDisplay'),
+        jpFinalTimerStartBtn: $('jpFinalTimerStartBtn'),
+        jpFinalTimerPauseBtn: $('jpFinalTimerPauseBtn'),
+        jpFinalTimerResetBtn: $('jpFinalTimerResetBtn'),
+        jpFinalClueText: $('jpFinalClueText'),
+        jpFinalToJudgeBtn: $('jpFinalToJudgeBtn'),
+        jpFinalStep4: $('jpFinalStep4'),
+        jpFinalWinnerBanner: $('jpFinalWinnerBanner'),
+        jpFinalAnswerText: $('jpFinalAnswerText'),
+        jpF4RedName: $('jpF4RedName'),
+        jpF4RedWager: $('jpF4RedWager'),
+        jpF4RedFinalScore: $('jpF4RedFinalScore'),
+        jpF4RedCorrectBtn: $('jpF4RedCorrectBtn'),
+        jpF4RedWrongBtn: $('jpF4RedWrongBtn'),
+        jpF4RedPlus: $('jpF4RedPlus'),
+        jpF4RedMinus: $('jpF4RedMinus'),
+        jpF4BlueName: $('jpF4BlueName'),
+        jpF4BlueWager: $('jpF4BlueWager'),
+        jpF4BlueFinalScore: $('jpF4BlueFinalScore'),
+        jpF4BlueCorrectBtn: $('jpF4BlueCorrectBtn'),
+        jpF4BlueWrongBtn: $('jpF4BlueWrongBtn'),
+        jpF4BluePlus: $('jpF4BluePlus'),
+        jpF4BlueMinus: $('jpF4BlueMinus'),
+        jpFinalNewGameBtn: $('jpFinalNewGameBtn'),
+        jpFinalBackHubBtn: $('jpFinalBackHubBtn'),
+
+        // Jeopardy JSON Modal
+        jpJsonModal: $('jpJsonModal'),
+        jpJsonTextarea: $('jpJsonTextarea'),
+        jpJsonErrorMsg: $('jpJsonErrorMsg'),
+        jpJsonSuccessMsg: $('jpJsonSuccessMsg'),
+        closeJpJsonModalX: $('closeJpJsonModalX'),
+        cancelJpJsonBtn: $('cancelJpJsonBtn'),
+        resetJpJsonBtn: $('resetJpJsonBtn'),
+        saveJpJsonBtn: $('saveJpJsonBtn'),
 
         // JSON Modal
         jsonModal: $('jsonModal'),
@@ -2190,6 +3136,7 @@
         if (state.screen === 'GAME') renderGame();
         if (state.screen === 'BUZZER') renderBuzzerScoreboard();
         if (state.screen === 'FINAL_FEUD') renderFinalFeud();
+        if (state.screen === 'JEOPARDY') renderJeopardy();
       }
 
       function announce(msg) {
@@ -2252,9 +3199,15 @@
         els.gameScreen.classList.toggle('hidden', name !== 'GAME');
         els.finalFeudScreen.classList.toggle('hidden', name !== 'FINAL_FEUD');
         els.buzzerScreen.classList.toggle('hidden', name !== 'BUZZER');
+        els.jeopardyScreen.classList.toggle('hidden', name !== 'JEOPARDY');
 
         if (name !== 'FINAL_FEUD') stopFFTimer();
         if (name !== 'BUZZER') stopBuzzerClock();
+        if (name !== 'JEOPARDY') {
+          stopJpClueClock();
+          stopJpFinalTimer();
+          if (els.jpClueModal.open) els.jpClueModal.close();
+        }
 
         if (name === 'HUB') {
           document.title = 'Christmas Game Night Hub';
@@ -2272,6 +3225,9 @@
         } else if (name === 'BUZZER') {
           document.title = 'Epic Buzzer Scoreboard | Christmas Game Night';
           renderBuzzerScoreboard();
+        } else if (name === 'JEOPARDY') {
+          document.title = 'Christmas Jeopardy! | Christmas Game Night';
+          renderJeopardy();
         }
       }
 
@@ -3504,6 +4460,652 @@
       }
 
       /* =========================================================================
+         12B. CHRISTMAS JEOPARDY! ENGINE (5x5 BOARD, DAILY DOUBLES, FINAL JEOPARDY)
+         ========================================================================= */
+      function formatDollars(amount) {
+        const n = Number(amount) || 0;
+        if (n < 0) return `−$${Math.abs(n).toLocaleString()}`;
+        return `$${n.toLocaleString()}`;
+      }
+
+      function currentJpPack() {
+        return state.jp.packs[state.jp.packId] || state.jp.packs.eve;
+      }
+
+      function getJpMultiplier() {
+        return state.jp.doubleMode ? 2 : 1;
+      }
+
+      function getJpHighestRemainingValue() {
+        const pack = currentJpPack();
+        const mult = getJpMultiplier();
+        let maxVal = 0;
+        for (let c = 0; c < 5; c++) {
+          for (let r = 0; r < 5; r++) {
+            if (!state.jp.completed[c][r]) {
+              const v = pack.categories[c].clues[r].value * mult;
+              if (v > maxVal) maxVal = v;
+            }
+          }
+        }
+        return maxVal > 0 ? maxVal : 500 * mult;
+      }
+
+      function getJpRemainingCount() {
+        let count = 0;
+        for (let c = 0; c < 5; c++) {
+          for (let r = 0; r < 5; r++) {
+            if (!state.jp.completed[c][r]) count++;
+          }
+        }
+        return count;
+      }
+
+      function resetJeopardyBoard(keepScores = false) {
+        stopJpClueClock();
+        stopJpFinalTimer();
+        if (els.jpClueModal.open) els.jpClueModal.close();
+        if (!keepScores) state.jp.scores = [0, 0];
+        state.jp.completed = Array.from({ length: 5 }, () => [false, false, false, false, false]);
+        state.jp.dailyDoubles = pickTwoDailyDoubles();
+        state.jp.activeClue = null;
+        state.jp.inFinal = false;
+        state.jp.finalStep = 1;
+        state.jp.finalJudged = [null, null];
+        state.jp.finalCelebrated = false;
+        renderJeopardy();
+      }
+
+      function switchJpPack(packId) {
+        state.jp.packId = packId;
+        state.jp.doubleMode = false;
+        resetJeopardyBoard(false);
+        AudioFX.flip();
+      }
+
+      function adjustJpScore(teamIdx, delta) {
+        AudioFX.unlock();
+        state.jp.scores[teamIdx] += delta;
+        if (delta > 0) AudioFX.ding();
+        else AudioFX.tick();
+        renderJeopardy();
+      }
+
+      function stopJpClueClock() {
+        if (state.jp.clueClockHandle) {
+          clearInterval(state.jp.clueClockHandle);
+          state.jp.clueClockHandle = null;
+        }
+        state.jp.clueClockRunning = false;
+      }
+
+      function renderJpClueClock() {
+        const s = state.jp.clueClockSec;
+        els.jpClueTimerDisplay.textContent = String(s);
+        els.jpClueTimerDisplay.classList.toggle('text-red-400', s <= 5);
+        els.jpClueTimerDisplay.classList.toggle('text-gold-300', s > 5);
+      }
+
+      function startJpClueClock() {
+        AudioFX.unlock();
+        if (state.jp.clueClockRunning || state.jp.clueClockSec <= 0) return;
+        state.jp.clueClockRunning = true;
+        AudioFX.tick();
+        state.jp.clueClockHandle = setInterval(() => {
+          state.jp.clueClockSec = Math.max(0, state.jp.clueClockSec - 1);
+          renderJpClueClock();
+          if (state.jp.clueClockSec === 0) {
+            stopJpClueClock();
+            AudioFX.buzzer();
+          } else if (state.jp.clueClockSec <= 5) {
+            AudioFX.tick();
+          }
+        }, 1000);
+      }
+
+      function resetJpClueClock() {
+        stopJpClueClock();
+        state.jp.clueClockSec = 15;
+        renderJpClueClock();
+      }
+
+      function openJpClue(col, row) {
+        AudioFX.unlock();
+        if (state.jp.completed[col][row]) return;
+        const pack = currentJpPack();
+        const cat = pack.categories[col];
+        const clueObj = cat.clues[row];
+        const mult = getJpMultiplier();
+        const effVal = clueObj.value * mult;
+        const isDD = state.jp.dailyDoubles.has(`${col}:${row}`);
+
+        state.jp.activeClue = {
+          col,
+          row,
+          category: cat.title,
+          clue: clueObj.clue,
+          answer: clueObj.answer,
+          baseValue: clueObj.value,
+          effectiveValue: effVal,
+          isDD,
+          ddTeam: state.jp.lastControlTeam,
+          ddWagerLocked: !isDD,
+          buzzedTeam: null,
+          answerRevealed: false,
+          ddMissed: false
+        };
+
+        resetJpClueClock();
+
+        if (isDD) {
+          AudioFX.dailyDouble();
+          els.jpDdError.classList.add('hidden');
+          const maxW = Math.max(state.jp.scores[state.jp.activeClue.ddTeam], getJpHighestRemainingValue());
+          els.jpDdWagerInput.value = String(Math.min(effVal, maxW));
+          renderJpClueModal();
+        } else {
+          AudioFX.flip();
+          renderJpClueModal();
+        }
+
+        if (!els.jpClueModal.open) {
+          els.jpClueModal.showModal();
+        }
+      }
+
+      function getDailyDoubleMaxWager(teamIdx) {
+        return Math.max(state.jp.scores[teamIdx], getJpHighestRemainingValue());
+      }
+
+      function lockDailyDoubleWager() {
+        const ac = state.jp.activeClue;
+        if (!ac || !ac.isDD) return;
+        const maxW = getDailyDoubleMaxWager(ac.ddTeam);
+        const minW = Math.min(5, maxW);
+        const parsed = parseInt(els.jpDdWagerInput.value, 10);
+        if (!Number.isFinite(parsed) || parsed < minW || parsed > maxW) {
+          els.jpDdError.textContent = `Please enter a wager between ${formatDollars(minW)} and ${formatDollars(maxW)}.`;
+          els.jpDdError.classList.remove('hidden');
+          AudioFX.buzzer();
+          return;
+        }
+        ac.effectiveValue = parsed;
+        ac.ddWagerLocked = true;
+        ac.buzzedTeam = ac.ddTeam;
+        els.jpDdError.classList.add('hidden');
+        AudioFX.flip();
+        renderJpClueModal();
+      }
+
+      function jpBuzzTeam(teamIdx) {
+        const ac = state.jp.activeClue;
+        if (!ac || !ac.ddWagerLocked) return;
+        AudioFX.unlock();
+        ac.buzzedTeam = teamIdx;
+        AudioFX.buzzIn(teamIdx);
+        triggerScreenBorderFlash(teamIdx);
+        renderJpClueModal();
+        announce(`${getTeamDisplayName(teamIdx)} buzzed in!`);
+      }
+
+      function jpScoreClue(teamIdx, isCorrect) {
+        const ac = state.jp.activeClue;
+        if (!ac || !ac.ddWagerLocked) return;
+        AudioFX.unlock();
+        const val = ac.effectiveValue;
+
+        if (isCorrect) {
+          state.jp.scores[teamIdx] += val;
+          state.jp.lastControlTeam = teamIdx;
+          state.jp.completed[ac.col][ac.row] = true;
+          AudioFX.ding();
+          stopJpClueClock();
+          els.jpClueModal.close();
+          state.jp.activeClue = null;
+          renderJeopardy();
+          return;
+        }
+
+        // Wrong answer: deduct points and keep clue open so the other team can steal!
+        state.jp.scores[teamIdx] -= val;
+        AudioFX.buzzer();
+        stopJpClueClock();
+
+        if (ac.isDD) {
+          // On a Daily Double, only the wagering team answers; reveal answer and allow closing
+          ac.ddMissed = true;
+          ac.answerRevealed = true;
+          state.jp.completed[ac.col][ac.row] = true;
+          renderJpClueModal();
+          renderJeopardy();
+        } else {
+          // Keep clue open for the other team to buzz in & steal!
+          ac.buzzedTeam = null;
+          resetJpClueClock();
+          renderJpClueModal();
+          const otherIdx = teamIdx === 0 ? 1 : 0;
+          els.jpClueBuzzStatus.textContent = `${getTeamDisplayName(teamIdx)} missed (−${formatDollars(val)})! ${getTeamDisplayName(otherIdx)} can buzz in to steal!`;
+          els.jpClueBuzzStatus.className = 'text-sm font-bold uppercase tracking-wider text-amber-300 min-h-[1.25rem]';
+          renderJeopardy();
+        }
+      }
+
+      function jpCloseClueNoWinner() {
+        const ac = state.jp.activeClue;
+        if (ac) {
+          state.jp.completed[ac.col][ac.row] = true;
+        }
+        stopJpClueClock();
+        if (els.jpClueModal.open) els.jpClueModal.close();
+        state.jp.activeClue = null;
+        renderJeopardy();
+      }
+
+      function renderJpClueModal() {
+        const ac = state.jp.activeClue;
+        if (!ac) return;
+        const t0 = getTeamDisplayName(0);
+        const t1 = getTeamDisplayName(1);
+
+        // Card Red / Blue border highlight
+        els.jpClueCard.classList.remove('team-red-active', 'team-blue-active');
+        if (ac.ddWagerLocked && ac.buzzedTeam === 0) els.jpClueCard.classList.add('team-red-active');
+        else if (ac.ddWagerLocked && ac.buzzedTeam === 1) els.jpClueCard.classList.add('team-blue-active');
+
+        const showDD = ac.isDD && !ac.ddWagerLocked;
+        els.jpDailyDoubleView.classList.toggle('hidden', !showDD);
+        els.jpActiveClueView.classList.toggle('hidden', showDD);
+
+        if (showDD) {
+          els.jpDdCategory.textContent = ac.category;
+          const maxW = getDailyDoubleMaxWager(ac.ddTeam);
+          els.jpDdMaxLabel.textContent = `Max Wager: ${formatDollars(maxW)}`;
+          els.jpDdWagerInput.max = String(maxW);
+          els.jpDdWagerInput.min = String(Math.min(5, maxW));
+
+          els.jpDdTeamRedBtn.textContent = `${t0} (${formatDollars(state.jp.scores[0])})`;
+          els.jpDdTeamBlueBtn.textContent = `${t1} (${formatDollars(state.jp.scores[1])})`;
+          els.jpDdTeamRedBtn.className = ac.ddTeam === 0
+            ? 'px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-lg border-2 cursor-pointer transition bg-red-600 border-red-200 text-white shadow-[0_0_20px_rgba(239,68,68,0.65)]'
+            : 'px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-lg border-2 cursor-pointer transition bg-red-950/60 border-red-500/45 text-red-200 hover:bg-red-900/70';
+          els.jpDdTeamBlueBtn.className = ac.ddTeam === 1
+            ? 'px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-lg border-2 cursor-pointer transition bg-blue-600 border-blue-200 text-white shadow-[0_0_20px_rgba(59,130,246,0.65)]'
+            : 'px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-lg border-2 cursor-pointer transition bg-blue-950/60 border-blue-500/45 text-blue-200 hover:bg-blue-900/70';
+          return;
+        }
+
+        const valStr = formatDollars(ac.effectiveValue);
+        els.jpClueCategory.textContent = ac.category;
+        els.jpClueValueBadge.textContent = ac.isDD ? `DAILY DOUBLE • ${valStr}` : valStr;
+        els.jpClueText.textContent = ac.clue;
+        els.jpClueAnswerText.textContent = ac.answer;
+        els.jpClueAnswerBox.classList.toggle('hidden', !ac.answerRevealed);
+        els.jpRevealAnswerBtn.textContent = ac.answerRevealed ? 'Hide Answer' : 'Reveal Answer';
+
+        // Buzzer Row
+        els.jpClueBuzzRow.classList.toggle('hidden', ac.isDD);
+        els.jpRedBuzzBtn.classList.toggle('ring-4', ac.buzzedTeam === 0);
+        els.jpRedBuzzBtn.classList.toggle('ring-red-200', ac.buzzedTeam === 0);
+        els.jpBlueBuzzBtn.classList.toggle('ring-4', ac.buzzedTeam === 1);
+        els.jpBlueBuzzBtn.classList.toggle('ring-blue-200', ac.buzzedTeam === 1);
+
+        if (ac.isDD && ac.ddMissed) {
+          els.jpClueBuzzStatus.textContent = `${getTeamDisplayName(ac.ddTeam)} missed the Daily Double (−${valStr}). Click Close to return to the board.`;
+          els.jpClueBuzzStatus.className = 'text-sm font-bold uppercase tracking-wider text-red-300 min-h-[1.25rem]';
+        } else if (ac.buzzedTeam === 0) {
+          els.jpClueBuzzStatus.textContent = `🔴 ${t0} BUZZED IN!`;
+          els.jpClueBuzzStatus.className = 'text-base font-display font-bold uppercase tracking-wider text-red-300 min-h-[1.25rem]';
+        } else if (ac.buzzedTeam === 1) {
+          els.jpClueBuzzStatus.textContent = `🔵 ${t1} BUZZED IN!`;
+          els.jpClueBuzzStatus.className = 'text-base font-display font-bold uppercase tracking-wider text-blue-300 min-h-[1.25rem]';
+        } else {
+          els.jpClueBuzzStatus.textContent = 'Waiting for Red (R) or Blue (B) buzzer...';
+          els.jpClueBuzzStatus.className = 'text-xs font-semibold uppercase tracking-wider text-blue-200/75 min-h-[1.25rem]';
+        }
+
+        // Scoring Buttons
+        const showRedBtns = !ac.isDD || ac.ddTeam === 0;
+        const showBlueBtns = !ac.isDD || ac.ddTeam === 1;
+        els.jpRedCorrectBtn.classList.toggle('hidden', !showRedBtns || ac.ddMissed);
+        els.jpRedWrongBtn.classList.toggle('hidden', !showRedBtns || ac.ddMissed);
+        els.jpBlueCorrectBtn.classList.toggle('hidden', !showBlueBtns || ac.ddMissed);
+        els.jpBlueWrongBtn.classList.toggle('hidden', !showBlueBtns || ac.ddMissed);
+
+        els.jpRedCorrectBtn.textContent = `Red Correct (+${valStr})`;
+        els.jpRedWrongBtn.textContent = `Red Wrong (−${valStr})`;
+        els.jpBlueCorrectBtn.textContent = `Blue Correct (+${valStr})`;
+        els.jpBlueWrongBtn.textContent = `Blue Wrong (−${valStr})`;
+        els.jpCloseNoWinnerBtn.textContent = ac.ddMissed ? 'Close' : 'Close (No Winner)';
+
+        renderJpClueClock();
+      }
+
+      /* ---------- Final Jeopardy (4 Steps) ---------- */
+      function stopJpFinalTimer() {
+        if (state.jp.finalTimerHandle) {
+          clearInterval(state.jp.finalTimerHandle);
+          state.jp.finalTimerHandle = null;
+        }
+        state.jp.finalTimerRunning = false;
+      }
+
+      function renderJpFinalTimer() {
+        const s = state.jp.finalTimerSec;
+        els.jpFinalTimerDisplay.textContent = String(s);
+        els.jpFinalTimerDisplay.classList.toggle('text-red-400', s <= 5);
+        els.jpFinalTimerDisplay.classList.toggle('text-gold-300', s > 5);
+      }
+
+      function startJpFinalTimer() {
+        AudioFX.unlock();
+        if (state.jp.finalTimerRunning || state.jp.finalTimerSec <= 0) return;
+        state.jp.finalTimerRunning = true;
+        AudioFX.tick();
+        state.jp.finalTimerHandle = setInterval(() => {
+          state.jp.finalTimerSec = Math.max(0, state.jp.finalTimerSec - 1);
+          renderJpFinalTimer();
+          if (state.jp.finalTimerSec === 0) {
+            stopJpFinalTimer();
+            AudioFX.buzzer();
+            announce('Final Jeopardy time is up!');
+          } else if (state.jp.finalTimerSec <= 5) {
+            AudioFX.tick();
+          }
+        }, 1000);
+      }
+
+      function resetJpFinalTimer() {
+        stopJpFinalTimer();
+        state.jp.finalTimerSec = 30;
+        renderJpFinalTimer();
+      }
+
+      function startFinalJeopardy() {
+        AudioFX.unlock();
+        stopJpClueClock();
+        stopJpFinalTimer();
+        if (els.jpClueModal.open) els.jpClueModal.close();
+        state.jp.inFinal = true;
+        state.jp.finalStep = 1;
+        state.jp.finalBaseScores = [state.jp.scores[0], state.jp.scores[1]];
+        state.jp.finalWagers = [0, 0];
+        state.jp.finalJudged = [null, null];
+        state.jp.finalTimerSec = 30;
+        state.jp.finalCelebrated = false;
+        els.jpRedWagerInput.value = '';
+        els.jpBlueWagerInput.value = '';
+        els.jpRedWagerInput.type = 'password';
+        els.jpBlueWagerInput.type = 'password';
+        els.jpToggleRedWagerVis.textContent = 'Show';
+        els.jpToggleBlueWagerVis.textContent = 'Show';
+        els.jpFinalWagerErr.classList.add('hidden');
+        AudioFX.dailyDouble();
+        renderJeopardy();
+      }
+
+      function lockFinalJeopardyWagers() {
+        const max0 = Math.max(0, state.jp.finalBaseScores[0]);
+        const max1 = Math.max(0, state.jp.finalBaseScores[1]);
+        const raw0 = els.jpRedWagerInput.value.trim();
+        const raw1 = els.jpBlueWagerInput.value.trim();
+        const w0 = raw0 === '' ? 0 : parseInt(raw0, 10);
+        const w1 = raw1 === '' ? 0 : parseInt(raw1, 10);
+
+        if (!Number.isFinite(w0) || w0 < 0 || w0 > max0) {
+          els.jpFinalWagerErr.textContent = `${getTeamDisplayName(0)} wager must be between $0 and ${formatDollars(max0)}.`;
+          els.jpFinalWagerErr.classList.remove('hidden');
+          AudioFX.buzzer();
+          return;
+        }
+        if (!Number.isFinite(w1) || w1 < 0 || w1 > max1) {
+          els.jpFinalWagerErr.textContent = `${getTeamDisplayName(1)} wager must be between $0 and ${formatDollars(max1)}.`;
+          els.jpFinalWagerErr.classList.remove('hidden');
+          AudioFX.buzzer();
+          return;
+        }
+
+        els.jpFinalWagerErr.classList.add('hidden');
+        state.jp.finalWagers = [w0, w1];
+        state.jp.finalStep = 3;
+        resetJpFinalTimer();
+        AudioFX.flip();
+        renderJeopardy();
+      }
+
+      function judgeFinalJeopardy(teamIdx, outcome) {
+        AudioFX.unlock();
+        state.jp.finalJudged[teamIdx] = outcome;
+        const delta = outcome === 'correct' ? state.jp.finalWagers[teamIdx] : -state.jp.finalWagers[teamIdx];
+        state.jp.scores[teamIdx] = state.jp.finalBaseScores[teamIdx] + delta;
+        if (outcome === 'correct') AudioFX.ding();
+        else AudioFX.buzzer();
+        renderJeopardy();
+      }
+
+      function renderJeopardy() {
+        const pack = currentJpPack();
+        const mult = getJpMultiplier();
+        const t0 = getTeamDisplayName(0);
+        const t1 = getTeamDisplayName(1);
+
+        // Pack Switcher styling
+        const isEve = state.jp.packId === 'eve';
+        els.jpPackEveBtn.setAttribute('aria-checked', String(isEve));
+        els.jpPackDayBtn.setAttribute('aria-checked', String(!isEve));
+        els.jpPackEveBtn.className = isEve
+          ? 'px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+        els.jpPackDayBtn.className = !isEve
+          ? 'px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+
+        // Double Jeopardy (2x) button
+        els.jpDoubleBtn.setAttribute('aria-pressed', String(state.jp.doubleMode));
+        els.jpDoubleBtn.className = state.jp.doubleMode
+          ? 'px-2.5 py-1.5 rounded-lg bg-amber-500 text-stage-950 border border-yellow-200 font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer shadow-[0_0_16px_rgba(250,204,21,0.55)] transition'
+          : 'px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition';
+
+        const remaining = getJpRemainingCount();
+        els.jpFinalBtn.classList.toggle('win-pulse', remaining === 0 && !state.jp.inFinal);
+
+        // Scorecards
+        els.jpTeam1Name.textContent = t0;
+        els.jpTeam2Name.textContent = t1;
+        els.jpTeam1Score.textContent = formatDollars(state.jp.scores[0]);
+        els.jpTeam2Score.textContent = formatDollars(state.jp.scores[1]);
+
+        // Toggle Board vs Final Jeopardy View
+        els.jpBoardView.classList.toggle('hidden', state.jp.inFinal);
+        els.jpFinalView.classList.toggle('hidden', !state.jp.inFinal);
+
+        if (!state.jp.inFinal) {
+          // Render 5x5 Board
+          let html = '';
+          for (let c = 0; c < 5; c++) {
+            html += `
+              <div class="jp-category-cell rounded-xl px-2 py-1.5 flex items-center justify-center text-center">
+                <span class="font-display font-bold uppercase tracking-wide text-gold-300 leading-tight"
+                  style="font-size: clamp(0.78rem, 1.25vw, 1.08rem);">
+                  ${escapeHtml(pack.categories[c].title)}
+                </span>
+              </div>
+            `;
+          }
+          for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 5; c++) {
+              const done = state.jp.completed[c][r];
+              const val = pack.categories[c].clues[r].value * mult;
+              if (done) {
+                html += `
+                  <button type="button" disabled aria-label="${escapeHtml(pack.categories[c].title)} $${val} completed"
+                    class="jp-tile-used rounded-xl flex items-center justify-center cursor-default opacity-35">
+                    <span class="font-display text-gold-400/35 text-sm font-bold">✓</span>
+                  </button>
+                `;
+              } else {
+                html += `
+                  <button type="button" data-jp-cell="${c}:${r}" aria-label="${escapeHtml(pack.categories[c].title)} for $${val}"
+                    class="jp-tile rounded-xl flex items-center justify-center cursor-pointer transition transform active:scale-95">
+                    <span class="font-display font-bold text-gold-300 tabular-nums drop-shadow"
+                      style="font-size: clamp(1.35rem, 2.5vw, 2.25rem);">
+                      $${val}
+                    </span>
+                  </button>
+                `;
+              }
+            }
+          }
+          els.jpBoardGrid.innerHTML = html;
+          els.jpBoardGrid.querySelectorAll('[data-jp-cell]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const [cStr, rStr] = btn.dataset.jpCell.split(':');
+              openJpClue(parseInt(cStr, 10), parseInt(rStr, 10));
+            });
+          });
+
+          const ddLeft = [...state.jp.dailyDoubles].filter((k) => {
+            const [c, r] = k.split(':').map(Number);
+            return !state.jp.completed[c][r];
+          }).length;
+          els.jpBoardStatusText.textContent = remaining === 0
+            ? 'Board Cleared! Click 🏆 Final Jeopardy to play the finale!'
+            : `${remaining} clue${remaining === 1 ? '' : 's'} remaining • ${ddLeft} Daily Double${ddLeft === 1 ? '' : 's'} hidden${state.jp.doubleMode ? ' • DOUBLE JEOPARDY (2×)' : ''}`;
+          return;
+        }
+
+        // Render Final Jeopardy 4-step view
+        const fj = pack.finalJeopardy;
+        const step = state.jp.finalStep;
+        const stepTitles = {
+          1: 'Step 1 of 4 • Category Reveal',
+          2: 'Step 2 of 4 • Secret Wagers',
+          3: 'Step 3 of 4 • Final Clue & 30s Timer',
+          4: 'Step 4 of 4 • Answer Reveal & Winner'
+        };
+        els.jpFinalStepLabel.textContent = stepTitles[step];
+        els.jpFinalStep1.classList.toggle('hidden', step !== 1);
+        els.jpFinalStep2.classList.toggle('hidden', step !== 2);
+        els.jpFinalStep3.classList.toggle('hidden', step !== 3);
+        els.jpFinalStep4.classList.toggle('hidden', step !== 4);
+
+        if (step === 1) {
+          els.jpFinalCategoryBig.textContent = fj.category;
+          els.jpF1RedName.textContent = t0;
+          els.jpF1BlueName.textContent = t1;
+          els.jpF1RedScore.textContent = formatDollars(state.jp.finalBaseScores[0]);
+          els.jpF1BlueScore.textContent = formatDollars(state.jp.finalBaseScores[1]);
+        } else if (step === 2) {
+          const max0 = Math.max(0, state.jp.finalBaseScores[0]);
+          const max1 = Math.max(0, state.jp.finalBaseScores[1]);
+          els.jpF2Category.textContent = fj.category;
+          els.jpF2RedName.textContent = t0;
+          els.jpF2BlueName.textContent = t1;
+          els.jpF2RedScore.textContent = formatDollars(state.jp.finalBaseScores[0]);
+          els.jpF2BlueScore.textContent = formatDollars(state.jp.finalBaseScores[1]);
+          els.jpF2RedMax.textContent = formatDollars(max0);
+          els.jpF2BlueMax.textContent = formatDollars(max1);
+        } else if (step === 3) {
+          els.jpF3Category.textContent = fj.category;
+          els.jpFinalClueText.textContent = fj.clue;
+          renderJpFinalTimer();
+        } else if (step === 4) {
+          const w0 = state.jp.finalWagers[0];
+          const w1 = state.jp.finalWagers[1];
+          const j0 = state.jp.finalJudged[0];
+          const j1 = state.jp.finalJudged[1];
+          els.jpFinalAnswerText.textContent = fj.answer;
+          els.jpF4RedName.textContent = t0;
+          els.jpF4BlueName.textContent = t1;
+          els.jpF4RedWager.textContent = formatDollars(w0);
+          els.jpF4BlueWager.textContent = formatDollars(w1);
+          els.jpF4RedPlus.textContent = formatDollars(w0);
+          els.jpF4RedMinus.textContent = formatDollars(w0);
+          els.jpF4BluePlus.textContent = formatDollars(w1);
+          els.jpF4BlueMinus.textContent = formatDollars(w1);
+          els.jpF4RedFinalScore.textContent = formatDollars(state.jp.scores[0]);
+          els.jpF4BlueFinalScore.textContent = formatDollars(state.jp.scores[1]);
+
+          els.jpF4RedCorrectBtn.classList.toggle('ring-4', j0 === 'correct');
+          els.jpF4RedCorrectBtn.classList.toggle('ring-emerald-200', j0 === 'correct');
+          els.jpF4RedWrongBtn.classList.toggle('ring-4', j0 === 'wrong');
+          els.jpF4RedWrongBtn.classList.toggle('ring-red-200', j0 === 'wrong');
+          els.jpF4BlueCorrectBtn.classList.toggle('ring-4', j1 === 'correct');
+          els.jpF4BlueCorrectBtn.classList.toggle('ring-emerald-200', j1 === 'correct');
+          els.jpF4BlueWrongBtn.classList.toggle('ring-4', j1 === 'wrong');
+          els.jpF4BlueWrongBtn.classList.toggle('ring-red-200', j1 === 'wrong');
+
+          if (j0 !== null && j1 !== null) {
+            const s0 = state.jp.scores[0];
+            const s1 = state.jp.scores[1];
+            els.jpFinalWinnerBanner.classList.remove('hidden');
+            if (s0 > s1) {
+              els.jpFinalWinnerBanner.className = 'rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0 bg-gradient-to-r from-red-700 via-red-500 to-amber-500 text-white shadow-[0_0_32px_rgba(239,68,68,0.65)] win-pulse';
+              els.jpFinalWinnerBanner.textContent = `🎉 ${t0.toUpperCase()} WINS CHRISTMAS JEOPARDY! (${formatDollars(s0)} to ${formatDollars(s1)}) 🎉`;
+            } else if (s1 > s0) {
+              els.jpFinalWinnerBanner.className = 'rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0 bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 text-white shadow-[0_0_32px_rgba(59,130,246,0.65)] win-pulse';
+              els.jpFinalWinnerBanner.textContent = `🎉 ${t1.toUpperCase()} WINS CHRISTMAS JEOPARDY! (${formatDollars(s1)} to ${formatDollars(s0)}) 🎉`;
+            } else {
+              els.jpFinalWinnerBanner.className = 'rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0 bg-gradient-to-r from-amber-500 via-gold-300 to-amber-500 text-stage-950 win-pulse';
+              els.jpFinalWinnerBanner.textContent = `🤝 IT'S A HOLIDAY TIE AT ${formatDollars(s0)}! MERRY CHRISTMAS! 🤝`;
+            }
+            if (!state.jp.finalCelebrated) {
+              state.jp.finalCelebrated = true;
+              AudioFX.win();
+              launchConfetti();
+            }
+          } else {
+            els.jpFinalWinnerBanner.classList.add('hidden');
+          }
+        }
+      }
+
+      /* ---------- Edit Jeopardy JSON Modal ---------- */
+      function openJpJsonModal() {
+        els.jpJsonTextarea.value = JSON.stringify(state.jp.packs, null, 2);
+        els.jpJsonErrorMsg.classList.add('hidden');
+        els.jpJsonSuccessMsg.classList.add('hidden');
+        els.jpJsonModal.showModal();
+      }
+
+      function saveCustomJpJson() {
+        els.jpJsonErrorMsg.classList.add('hidden');
+        els.jpJsonSuccessMsg.classList.add('hidden');
+        try {
+          const parsed = JSON.parse(els.jpJsonTextarea.value);
+          const check = validateJeopardySchema(parsed);
+          if (!check.ok) {
+            els.jpJsonErrorMsg.textContent = check.error;
+            els.jpJsonErrorMsg.classList.remove('hidden');
+            return;
+          }
+          state.jp.packs = parsed;
+          state.jp.isCustom = true;
+          try {
+            localStorage.setItem(JP_STORAGE_KEY, JSON.stringify(parsed));
+          } catch (e) {}
+          els.jpJsonSuccessMsg.textContent = 'Custom Jeopardy packs saved!';
+          els.jpJsonSuccessMsg.classList.remove('hidden');
+          resetJeopardyBoard(false);
+        } catch (err) {
+          els.jpJsonErrorMsg.textContent = `Invalid JSON: ${err.message}`;
+          els.jpJsonErrorMsg.classList.remove('hidden');
+        }
+      }
+
+      function resetDefaultJpJson() {
+        state.jp.packs = deepClone(DEFAULT_JEOPARDY_PACKS);
+        state.jp.isCustom = false;
+        try {
+          localStorage.removeItem(JP_STORAGE_KEY);
+        } catch (e) {}
+        els.jpJsonTextarea.value = JSON.stringify(state.jp.packs, null, 2);
+        els.jpJsonErrorMsg.classList.add('hidden');
+        els.jpJsonSuccessMsg.textContent = 'Restored default Jeopardy packs!';
+        els.jpJsonSuccessMsg.classList.remove('hidden');
+        resetJeopardyBoard(false);
+      }
+
+      /* =========================================================================
          13. EDIT QUESTIONS JSON MODAL (NATIVE <dialog> + SAFARI FALLBACK)
          ========================================================================= */
       function openJsonModal() {
@@ -3560,16 +5162,18 @@
       }
 
       if (!('closedBy' in HTMLDialogElement.prototype)) {
-        let pressedOutside = false;
         const isOutside = (e, dialog) => {
           const r = dialog.getBoundingClientRect();
           return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
         };
-        els.jsonModal.addEventListener('pointerdown', (e) => {
-          pressedOutside = isOutside(e, els.jsonModal);
-        });
-        els.jsonModal.addEventListener('pointerup', (e) => {
-          if (pressedOutside && isOutside(e, els.jsonModal)) els.jsonModal.close();
+        [els.jsonModal, els.jpJsonModal].forEach((dlg) => {
+          let pressedOutside = false;
+          dlg.addEventListener('pointerdown', (e) => {
+            pressedOutside = isOutside(e, dlg);
+          });
+          dlg.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e, dlg)) dlg.close();
+          });
         });
       }
 
@@ -3583,6 +5187,15 @@
           AudioFX.setEnabled(!AudioFX.isEnabled());
           updateSoundButtons();
           if (AudioFX.isEnabled()) AudioFX.tick();
+        });
+      });
+
+      // Shared Top Mode Switcher (Feud | Jeopardy! | Scoreboard)
+      document.querySelectorAll('[data-nav-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          AudioFX.unlock();
+          AudioFX.tick();
+          showScreen(btn.dataset.navMode);
         });
       });
 
@@ -3601,6 +5214,11 @@
         AudioFX.tick();
         showScreen('SETUP');
       });
+      els.launchJeopardyBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.tick();
+        showScreen('JEOPARDY');
+      });
       els.launchBuzzerBtn.addEventListener('click', () => {
         AudioFX.unlock();
         AudioFX.tick();
@@ -3609,7 +5227,6 @@
 
       // Setup Navigation & Controls
       els.setupBackHubBtn.addEventListener('click', () => showScreen('HUB'));
-      els.setupToBuzzerBtn.addEventListener('click', () => showScreen('BUZZER'));
       els.packBtnEve.addEventListener('click', () => {
         state.selectedPackId = 'eve';
         renderSetup();
@@ -3674,7 +5291,6 @@
 
       // Epic Buzzer Scoreboard Controls
       els.buzzerBackHubBtn.addEventListener('click', () => showScreen('HUB'));
-      els.buzzerToFeudBtn.addEventListener('click', () => showScreen('SETUP'));
       els.buzzerResetScoresBtn.addEventListener('click', resetBuzzerScores);
       els.buzzerClearBannerBtn.addEventListener('click', clearBuzzerHighlight);
       els.bzRedFirstBtn.addEventListener('click', () => setBuzzerFirst(0));
@@ -3690,13 +5306,144 @@
         });
       });
 
-      // Global Hotkeys (Family Feud + Epic Buzzer Scoreboard)
+      // Christmas Jeopardy! Controls
+      els.jpBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+      els.jpPackEveBtn.addEventListener('click', () => switchJpPack('eve'));
+      els.jpPackDayBtn.addEventListener('click', () => switchJpPack('day'));
+      els.jpDoubleBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        state.jp.doubleMode = !state.jp.doubleMode;
+        AudioFX.flip();
+        renderJeopardy();
+      });
+      els.jpFinalBtn.addEventListener('click', startFinalJeopardy);
+      els.jpEditJsonBtn.addEventListener('click', openJpJsonModal);
+      els.jpResetBoardBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.flip();
+        resetJeopardyBoard(false);
+      });
+
+      els.jpTeam1MinusBtn.addEventListener('click', () => adjustJpScore(0, -100));
+      els.jpTeam1PlusBtn.addEventListener('click', () => adjustJpScore(0, 100));
+      els.jpTeam2MinusBtn.addEventListener('click', () => adjustJpScore(1, -100));
+      els.jpTeam2PlusBtn.addEventListener('click', () => adjustJpScore(1, 100));
+
+      // Jeopardy Clue & Daily Double Modal Controls
+      els.jpClueModal.addEventListener('close', () => {
+        stopJpClueClock();
+        state.jp.activeClue = null;
+      });
+      els.jpDdTeamRedBtn.addEventListener('click', () => {
+        if (!state.jp.activeClue) return;
+        state.jp.activeClue.ddTeam = 0;
+        const maxW = getDailyDoubleMaxWager(0);
+        if (parseInt(els.jpDdWagerInput.value, 10) > maxW) els.jpDdWagerInput.value = String(maxW);
+        renderJpClueModal();
+      });
+      els.jpDdTeamBlueBtn.addEventListener('click', () => {
+        if (!state.jp.activeClue) return;
+        state.jp.activeClue.ddTeam = 1;
+        const maxW = getDailyDoubleMaxWager(1);
+        if (parseInt(els.jpDdWagerInput.value, 10) > maxW) els.jpDdWagerInput.value = String(maxW);
+        renderJpClueModal();
+      });
+      els.jpDdPresetMin.addEventListener('click', () => {
+        if (!state.jp.activeClue) return;
+        const maxW = getDailyDoubleMaxWager(state.jp.activeClue.ddTeam);
+        els.jpDdWagerInput.value = String(Math.min(100, maxW));
+      });
+      els.jpDdPresetHalf.addEventListener('click', () => {
+        if (!state.jp.activeClue) return;
+        const maxW = getDailyDoubleMaxWager(state.jp.activeClue.ddTeam);
+        els.jpDdWagerInput.value = String(Math.max(5, Math.floor(maxW / 2)));
+      });
+      els.jpDdPresetMax.addEventListener('click', () => {
+        if (!state.jp.activeClue) return;
+        els.jpDdWagerInput.value = String(getDailyDoubleMaxWager(state.jp.activeClue.ddTeam));
+      });
+      els.jpDdLockBtn.addEventListener('click', lockDailyDoubleWager);
+
+      els.jpClueTimerStartBtn.addEventListener('click', startJpClueClock);
+      els.jpClueTimerPauseBtn.addEventListener('click', stopJpClueClock);
+      els.jpClueTimerResetBtn.addEventListener('click', resetJpClueClock);
+      els.jpRedBuzzBtn.addEventListener('click', () => jpBuzzTeam(0));
+      els.jpBlueBuzzBtn.addEventListener('click', () => jpBuzzTeam(1));
+      els.jpRevealAnswerBtn.addEventListener('click', () => {
+        if (!state.jp.activeClue) return;
+        AudioFX.unlock();
+        state.jp.activeClue.answerRevealed = !state.jp.activeClue.answerRevealed;
+        AudioFX.flip();
+        renderJpClueModal();
+      });
+      els.jpRedCorrectBtn.addEventListener('click', () => jpScoreClue(0, true));
+      els.jpRedWrongBtn.addEventListener('click', () => jpScoreClue(0, false));
+      els.jpBlueCorrectBtn.addEventListener('click', () => jpScoreClue(1, true));
+      els.jpBlueWrongBtn.addEventListener('click', () => jpScoreClue(1, false));
+      els.jpCloseNoWinnerBtn.addEventListener('click', jpCloseClueNoWinner);
+
+      // Final Jeopardy Controls
+      els.jpExitFinalBtn.addEventListener('click', () => {
+        stopJpFinalTimer();
+        state.jp.inFinal = false;
+        renderJeopardy();
+      });
+      els.jpFinalToWagersBtn.addEventListener('click', () => {
+        state.jp.finalStep = 2;
+        AudioFX.flip();
+        renderJeopardy();
+      });
+      els.jpToggleRedWagerVis.addEventListener('click', () => {
+        const isPwd = els.jpRedWagerInput.type === 'password';
+        els.jpRedWagerInput.type = isPwd ? 'text' : 'password';
+        els.jpToggleRedWagerVis.textContent = isPwd ? 'Hide' : 'Show';
+      });
+      els.jpToggleBlueWagerVis.addEventListener('click', () => {
+        const isPwd = els.jpBlueWagerInput.type === 'password';
+        els.jpBlueWagerInput.type = isPwd ? 'text' : 'password';
+        els.jpToggleBlueWagerVis.textContent = isPwd ? 'Hide' : 'Show';
+      });
+      els.jpLockFinalWagersBtn.addEventListener('click', lockFinalJeopardyWagers);
+      els.jpFinalTimerStartBtn.addEventListener('click', startJpFinalTimer);
+      els.jpFinalTimerPauseBtn.addEventListener('click', stopJpFinalTimer);
+      els.jpFinalTimerResetBtn.addEventListener('click', resetJpFinalTimer);
+      els.jpFinalToJudgeBtn.addEventListener('click', () => {
+        stopJpFinalTimer();
+        state.jp.finalStep = 4;
+        AudioFX.flip();
+        renderJeopardy();
+      });
+      els.jpF4RedCorrectBtn.addEventListener('click', () => judgeFinalJeopardy(0, 'correct'));
+      els.jpF4RedWrongBtn.addEventListener('click', () => judgeFinalJeopardy(0, 'wrong'));
+      els.jpF4BlueCorrectBtn.addEventListener('click', () => judgeFinalJeopardy(1, 'correct'));
+      els.jpF4BlueWrongBtn.addEventListener('click', () => judgeFinalJeopardy(1, 'wrong'));
+      els.jpFinalNewGameBtn.addEventListener('click', () => resetJeopardyBoard(false));
+      els.jpFinalBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+
+      // Jeopardy JSON Modal Controls
+      els.closeJpJsonModalX.addEventListener('click', () => els.jpJsonModal.close());
+      els.cancelJpJsonBtn.addEventListener('click', () => els.jpJsonModal.close());
+      els.saveJpJsonBtn.addEventListener('click', saveCustomJpJson);
+      els.resetJpJsonBtn.addEventListener('click', resetDefaultJpJson);
+
+      // Global Hotkeys (Family Feud + Jeopardy Clue Modal + Epic Buzzer Scoreboard)
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (els.jsonModal.open) return;
+        if (els.jsonModal.open || els.jpJsonModal.open) return;
 
         const target = e.target;
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+          return;
+        }
+
+        if (els.jpClueModal.open && state.jp.activeClue && state.jp.activeClue.ddWagerLocked && !state.jp.activeClue.isDD) {
+          if (e.key === 'r' || e.key === 'R') {
+            e.preventDefault();
+            jpBuzzTeam(0);
+          } else if (e.key === 'b' || e.key === 'B') {
+            e.preventDefault();
+            jpBuzzTeam(1);
+          }
           return;
         }
 
