@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christmas Family Feud</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308163a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='32' fill='%23facc15'%3EFF%3C/text%3E%3C/svg%3E">
+  <title>Christmas Game Night — Family Feud &amp; Epic Buzzer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308163a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ccircle cx='22' cy='34' r='11' fill='%23ef4444'/%3E%3Ccircle cx='42' cy='34' r='11' fill='%233b82f6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -53,8 +53,8 @@
     /* Stage radial spotlight + subtle marquee glow */
     .stage-bg {
       background:
-        radial-gradient(ellipse 80% 55% at 50% 10%, rgba(37, 99, 235, 0.34), transparent 68%),
-        radial-gradient(ellipse 70% 45% at 50% 95%, rgba(234, 179, 8, 0.16), transparent 65%),
+        radial-gradient(ellipse 80% 55% at 50% 10%, rgba(37, 99, 235, 0.32), transparent 68%),
+        radial-gradient(ellipse 70% 45% at 50% 95%, rgba(234, 179, 8, 0.14), transparent 65%),
         linear-gradient(180deg, #050d26 0%, #081740 50%, #040a1d 100%);
     }
 
@@ -82,12 +82,54 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 14px rgba(250, 204, 21, 0.35);
     }
 
-    .team-card-active {
-      border-color: #fde047 !important;
+    /* Red vs. Blue Physical Buzzer Team Cards */
+    .team-red-card {
+      border: 2px solid rgba(239, 68, 68, 0.62);
+      background: linear-gradient(180deg, rgba(127, 29, 29, 0.34) 0%, rgba(7, 19, 51, 0.94) 55%, rgba(69, 10, 10, 0.28) 100%);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.18), inset 0 1px 0 rgba(252, 165, 165, 0.25);
+    }
+
+    .team-red-active {
+      border-color: #f87171 !important;
       box-shadow:
-        0 0 0 2px rgba(250, 204, 21, 0.65),
-        0 0 34px rgba(250, 204, 21, 0.38),
-        inset 0 0 20px rgba(250, 204, 21, 0.14);
+        0 0 0 3px rgba(239, 68, 68, 0.9),
+        0 0 42px rgba(239, 68, 68, 0.65),
+        inset 0 0 28px rgba(239, 68, 68, 0.28) !important;
+    }
+
+    .team-blue-card {
+      border: 2px solid rgba(59, 130, 246, 0.65);
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.44) 0%, rgba(7, 19, 51, 0.94) 55%, rgba(23, 37, 84, 0.34) 100%);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.2), inset 0 1px 0 rgba(147, 197, 253, 0.25);
+    }
+
+    .team-blue-active {
+      border-color: #60a5fa !important;
+      box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.92),
+        0 0 42px rgba(59, 130, 246, 0.68),
+        inset 0 0 28px rgba(59, 130, 246, 0.3) !important;
+    }
+
+    /* Full-Screen Buzzer Border Flash */
+    @keyframes borderFlashRed {
+      0% { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); opacity: 0; }
+      20% { box-shadow: inset 0 0 0 18px rgba(239, 68, 68, 0.98), inset 0 0 95px rgba(239, 68, 68, 0.58); opacity: 1; }
+      100% { box-shadow: inset 0 0 0 6px rgba(239, 68, 68, 0.35), inset 0 0 32px rgba(239, 68, 68, 0.08); opacity: 0; }
+    }
+
+    @keyframes borderFlashBlue {
+      0% { box-shadow: inset 0 0 0 0 rgba(59, 130, 246, 0); opacity: 0; }
+      20% { box-shadow: inset 0 0 0 18px rgba(59, 130, 246, 0.98), inset 0 0 95px rgba(59, 130, 246, 0.58); opacity: 1; }
+      100% { box-shadow: inset 0 0 0 6px rgba(59, 130, 246, 0.35), inset 0 0 32px rgba(59, 130, 246, 0.08); opacity: 0; }
+    }
+
+    .flash-red {
+      animation: borderFlashRed 0.85s ease-out forwards;
+    }
+
+    .flash-blue {
+      animation: borderFlashBlue 0.85s ease-out forwards;
     }
 
     /* 3D Tile Flip (rotateX) */
@@ -260,7 +302,7 @@
     /* Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .tile-card { transition-duration: 0.01ms !important; }
-      .strike-x-box, .shake-once, .win-pulse, .confetti-piece { animation: none !important; }
+      .strike-x-box, .shake-once, .win-pulse, .confetti-piece, .flash-red, .flash-blue { animation: none !important; }
     }
   </style>
 </head>
@@ -268,20 +310,176 @@
   <!-- Centralized Polite Live Announcer -->
   <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Full-Viewport 16:9 Projector Stage Container -->
-  <div id="app" class="h-dvh h-screen w-screen overflow-hidden flex flex-col">
+  <!-- Full-Viewport Screen Border Flash Overlay (for Red/Blue Buzz-In) -->
+  <div id="screenFlashOverlay" class="fixed inset-0 pointer-events-none z-40" aria-hidden="true"></div>
 
-    <!-- ==================== SETUP SCREEN ==================== -->
-    <main id="setupScreen" class="h-full w-full flex flex-col items-center justify-between p-4 lg:p-6 overflow-hidden">
-      <!-- Top Marquee Header -->
+  <!-- Full-Viewport 16:9 Projector Stage Container (Single <main> landmark) -->
+  <main id="app" class="h-dvh h-screen w-screen overflow-hidden flex flex-col">
+
+    <!-- ==================== 0. GAME NIGHT LAUNCHER HUB ==================== -->
+    <section id="hubScreen" aria-label="Christmas Game Night Launcher" class="h-full w-full flex flex-col items-center justify-between p-4 lg:p-6 overflow-hidden">
+      <!-- Top Bar -->
       <header class="w-full max-w-6xl flex items-center justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-2.5 text-gold-300/90 text-xs sm:text-sm font-semibold tracking-widest uppercase">
+        <div class="flex items-center gap-2.5 text-gold-300/95 text-xs sm:text-sm font-semibold tracking-widest uppercase">
           <svg aria-hidden="true" class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.3 6.8L21 11l-6.7 2.2L12 20l-2.3-6.8L3 11l6.7-2.2L12 2z"/>
           </svg>
-          <span>Projector Edition • 16:9 Stage</span>
+          <span>Christmas Game Night • 16:9 Projector Hub</span>
         </div>
         <div class="flex items-center gap-2">
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-white text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer flex items-center gap-1.5">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hub Main Content -->
+      <div class="w-full max-w-6xl flex-1 min-h-0 flex flex-col justify-center gap-4 lg:gap-5 py-2">
+        <!-- Marquee Header -->
+        <div class="text-center shrink-0">
+          <div class="inline-block px-7 py-2.5 rounded-2xl gold-frame bg-gradient-to-b from-stage-800 via-stage-900 to-stage-950">
+            <div class="marquee-dots h-2 w-full opacity-75 mb-1" aria-hidden="true"></div>
+            <h1 class="font-display font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-gold-400 to-amber-500 drop-shadow"
+              style="font-size: clamp(2.1rem, 4.5vw, 3.7rem); line-height: 1.04;">
+              Christmas Game Night
+            </h1>
+            <div class="marquee-dots h-2 w-full opacity-75 mt-1" aria-hidden="true"></div>
+          </div>
+          <p class="text-blue-200/90 text-sm sm:text-base mt-2 font-medium">
+            Red Buzzer vs. Blue Buzzer — Pick Your Show &amp; Customize Team Names Below
+          </p>
+        </div>
+
+        <!-- Shared Red vs. Blue Team Name Bar -->
+        <div class="grid grid-cols-11 gap-3 items-center shrink-0">
+          <!-- Red Buzzer Team Input -->
+          <div class="col-span-5 team-red-card rounded-xl p-3 lg:p-3.5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="hubTeam1Input" class="text-xs font-bold uppercase tracking-wider text-red-200">
+                Team 1 Name
+              </label>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/35 border border-red-400/75 text-red-100 text-[11px] font-bold uppercase tracking-wider">
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
+                  <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+                </svg>
+                RED BUZZER
+              </span>
+            </div>
+            <input id="hubTeam1Input" data-team-input="0" type="text" value="Red Team" maxlength="24" autocomplete="off"
+              class="w-full px-3.5 py-2 rounded-lg bg-stage-950/90 border-2 border-red-500/60 focus:border-red-400 text-white font-display text-xl lg:text-2xl tracking-wide">
+          </div>
+
+          <!-- Center VS Badge -->
+          <div class="col-span-1 flex items-center justify-center">
+            <div class="w-11 h-11 rounded-full gold-frame bg-stage-950 flex items-center justify-center font-display font-bold text-lg text-gold-300">
+              VS
+            </div>
+          </div>
+
+          <!-- Blue Buzzer Team Input -->
+          <div class="col-span-5 team-blue-card rounded-xl p-3 lg:p-3.5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="hubTeam2Input" class="text-xs font-bold uppercase tracking-wider text-blue-200">
+                Team 2 Name
+              </label>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[11px] font-bold uppercase tracking-wider">
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
+                  <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+                </svg>
+                BLUE BUZZER
+              </span>
+            </div>
+            <input id="hubTeam2Input" data-team-input="1" type="text" value="Blue Team" maxlength="24" autocomplete="off"
+              class="w-full px-3.5 py-2 rounded-lg bg-stage-950/90 border-2 border-blue-500/65 focus:border-blue-400 text-white font-display text-xl lg:text-2xl tracking-wide">
+          </div>
+        </div>
+
+        <!-- Two Mode Launcher Cards -->
+        <div class="grid grid-cols-2 gap-4 lg:gap-5 flex-1 min-h-0 max-h-[270px]">
+          <!-- Mode 1: Christmas Family Feud -->
+          <button type="button" id="launchFeudBtn"
+            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-5 lg:p-6 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-xs font-bold uppercase tracking-wider">
+                  Full Game Show • 2 Holiday Packs
+                </span>
+                <span class="text-2xl" aria-hidden="true">🎄</span>
+              </div>
+              <h2 class="font-display font-bold uppercase tracking-wide text-gold-300 group-hover:text-yellow-200"
+                style="font-size: clamp(1.6rem, 2.7vw, 2.3rem); line-height: 1.1;">
+                Christmas Family Feud
+              </h2>
+              <p class="text-blue-100/85 text-xs sm:text-sm lg:text-base mt-2 leading-relaxed">
+                Authentic Face-Off, Play or Pass, 1×/2×/3× multipliers, 3-strike Steal, Sudden Death, Final Feud to 200, and customizable Christmas Eve &amp; Day packs.
+              </p>
+            </div>
+            <div class="pt-3 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-base lg:text-lg shadow">
+                Open Family Feud →
+              </span>
+              <span class="text-xs text-blue-200/70 hidden lg:inline">Keyboard &amp; Mouse Ready</span>
+            </div>
+          </button>
+
+          <!-- Mode 2: Epic Buzzer Scoreboard (Box Trivia Mode) -->
+          <button type="button" id="launchBuzzerBtn"
+            class="group rounded-2xl border-2 border-blue-400/75 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-5 lg:p-6 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_28px_rgba(59,130,246,0.22)]">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-500/25 border border-blue-400/75 text-white text-xs font-bold uppercase tracking-wider">
+                  Box Trivia Mode • Physical Cards
+                </span>
+                <span class="inline-flex items-center gap-1" aria-hidden="true">
+                  <span class="w-3.5 h-3.5 rounded-full bg-red-500 border border-red-200"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-blue-500 border border-blue-200"></span>
+                </span>
+              </div>
+              <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300"
+                style="font-size: clamp(1.6rem, 2.7vw, 2.3rem); line-height: 1.1;">
+                Epic Buzzer Scoreboard
+              </h2>
+              <p class="text-blue-100/85 text-xs sm:text-sm lg:text-base mt-2 leading-relaxed">
+                Oversized Red vs. Blue scoreboard built for physical <em>Epic Game Show</em> trivia cards &amp; buzzers — +1/+5/+10/−1 scoring, 15s Shot Clock &amp; Buzzed-First spotlight.
+              </p>
+            </div>
+            <div class="pt-3 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-red-600 via-purple-700 to-blue-600 border border-white/30 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg shadow">
+                Open Buzzer Scoreboard →
+              </span>
+              <span class="text-xs text-blue-200/70 hidden lg:inline">15s Shot Clock Included</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <footer class="w-full max-w-6xl text-center text-blue-300/65 text-xs shrink-0">
+        Custom team names &amp; sound settings automatically carry across Family Feud and Epic Buzzer Scoreboard
+      </footer>
+    </section>
+
+    <!-- ==================== 1. FAMILY FEUD SETUP SCREEN ==================== -->
+    <section id="setupScreen" aria-label="Christmas Family Feud Setup" class="hidden h-full w-full flex flex-col items-center justify-between p-4 lg:p-6 overflow-hidden">
+      <!-- Top Header -->
+      <header class="w-full max-w-6xl flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="setupBackHubBtn"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
+            ← Back to Hub
+          </button>
+          <span class="hidden sm:inline text-gold-300/90 text-xs sm:text-sm font-semibold tracking-widest uppercase">
+            Family Feud Setup
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="setupToBuzzerBtn"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/50 text-blue-100 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
+            Buzzer Scoreboard
+          </button>
           <button type="button" id="setupEditJsonBtn"
             class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
             Edit Questions (JSON)
@@ -298,21 +496,18 @@
       <div class="w-full max-w-5xl flex-1 min-h-0 flex flex-col justify-center gap-4 lg:gap-5 py-2">
         <!-- Title Marquee -->
         <div class="text-center shrink-0">
-          <div class="inline-block px-6 py-2.5 rounded-2xl gold-frame bg-gradient-to-b from-stage-800 via-stage-900 to-stage-950 relative">
-            <div class="marquee-dots h-2.5 w-full opacity-75 mb-1" aria-hidden="true"></div>
+          <div class="inline-block px-6 py-2 rounded-2xl gold-frame bg-gradient-to-b from-stage-800 via-stage-900 to-stage-950 relative">
+            <div class="marquee-dots h-2 w-full opacity-75 mb-1" aria-hidden="true"></div>
             <h1 class="font-display font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-gold-400 to-amber-500 drop-shadow"
-              style="font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.05;">
+              style="font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1.05;">
               Christmas Family Feud
             </h1>
-            <div class="marquee-dots h-2.5 w-full opacity-75 mt-1" aria-hidden="true"></div>
+            <div class="marquee-dots h-2 w-full opacity-75 mt-1" aria-hidden="true"></div>
           </div>
-          <p class="text-blue-200/90 text-sm sm:text-base mt-2 font-medium">
-            Authentic Face-Off, Play or Pass, 3-Strike Steal &amp; Fast Money Final Feud
-          </p>
         </div>
 
         <!-- Pack Selector -->
-        <section aria-labelledby="packSelectHeading" class="shrink-0">
+        <div aria-labelledby="packSelectHeading" class="shrink-0">
           <div class="flex items-center justify-between mb-2">
             <h2 id="packSelectHeading" class="font-display uppercase tracking-widest text-gold-300 text-sm sm:text-base font-semibold">
               1. Choose Question Pack
@@ -354,43 +549,66 @@
               </p>
             </button>
           </div>
-        </section>
+        </div>
 
-        <!-- Team Names & Target Score -->
-        <section aria-labelledby="teamsSetupHeading" class="gold-frame rounded-xl bg-stage-900/85 p-3.5 lg:p-4 shrink-0">
+        <!-- Buzzer-Matched Team Names & Target Score -->
+        <div aria-labelledby="teamsSetupHeading" class="gold-frame rounded-xl bg-stage-900/85 p-3.5 lg:p-4 shrink-0">
           <h2 id="teamsSetupHeading" class="font-display uppercase tracking-widest text-gold-300 text-sm sm:text-base font-semibold mb-2.5">
-            2. Teams &amp; Goal Score
+            2. Buzzer Teams &amp; Goal Score
           </h2>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-end">
-            <div class="col-span-5">
-              <label for="team1Input" class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1">
-                Team 1 Name
-              </label>
-              <input id="team1Input" type="text" value="Team Holly" maxlength="24" autocomplete="off"
-                class="w-full px-3.5 py-2.5 rounded-lg bg-stage-950 border-2 border-blue-400/40 focus:border-gold-400 text-white font-display text-lg sm:text-xl tracking-wide">
+            <!-- Red Team -->
+            <div class="col-span-5 team-red-card rounded-xl p-2.5">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <label for="team1Input" class="text-xs font-bold uppercase tracking-wider text-red-200">
+                  Team 1
+                </label>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600/40 border border-red-400/75 text-red-100 text-[10px] font-bold uppercase tracking-wider">
+                  <svg aria-hidden="true" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
+                    <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+                  </svg>
+                  RED BUZZER
+                </span>
+              </div>
+              <input id="team1Input" data-team-input="0" type="text" value="Red Team" maxlength="24" autocomplete="off"
+                class="w-full px-3 py-2 rounded-lg bg-stage-950 border-2 border-red-500/60 focus:border-red-400 text-white font-display text-lg sm:text-xl tracking-wide">
             </div>
-            <div class="col-span-5">
-              <label for="team2Input" class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1">
-                Team 2 Name
-              </label>
-              <input id="team2Input" type="text" value="Team Mistletoe" maxlength="24" autocomplete="off"
-                class="w-full px-3.5 py-2.5 rounded-lg bg-stage-950 border-2 border-blue-400/40 focus:border-gold-400 text-white font-display text-lg sm:text-xl tracking-wide">
+
+            <!-- Blue Team -->
+            <div class="col-span-5 team-blue-card rounded-xl p-2.5">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <label for="team2Input" class="text-xs font-bold uppercase tracking-wider text-blue-200">
+                  Team 2
+                </label>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[10px] font-bold uppercase tracking-wider">
+                  <svg aria-hidden="true" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
+                    <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+                  </svg>
+                  BLUE BUZZER
+                </span>
+              </div>
+              <input id="team2Input" data-team-input="1" type="text" value="Blue Team" maxlength="24" autocomplete="off"
+                class="w-full px-3 py-2 rounded-lg bg-stage-950 border-2 border-blue-500/65 focus:border-blue-400 text-white font-display text-lg sm:text-xl tracking-wide">
             </div>
-            <div class="col-span-2">
-              <label for="targetScoreInput" class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1">
+
+            <!-- Goal Score -->
+            <div class="col-span-2 rounded-xl bg-stage-950/70 border border-gold-400/40 p-2.5">
+              <label for="targetScoreInput" class="block text-xs font-bold uppercase tracking-wider text-gold-300 mb-1 text-center">
                 Goal Score
               </label>
               <input id="targetScoreInput" type="number" value="200" min="50" max="1500" step="10"
-                class="w-full px-3 py-2.5 rounded-lg bg-stage-950 border-2 border-gold-400/60 focus:border-gold-400 text-gold-300 font-display text-lg sm:text-xl text-center font-bold">
+                class="w-full px-2 py-2 rounded-lg bg-stage-950 border-2 border-gold-400/60 focus:border-gold-400 text-gold-300 font-display text-lg sm:text-xl text-center font-bold">
             </div>
           </div>
-        </section>
+        </div>
 
         <!-- Start Button -->
         <div class="flex flex-col items-center gap-2 shrink-0">
           <button type="button" id="startGameBtn"
-            class="px-10 py-3.5 rounded-xl font-display text-2xl sm:text-3xl font-bold uppercase tracking-widest bg-gradient-to-b from-gold-300 via-gold-400 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 shadow-[0_0_32px_rgba(250,204,21,0.48)] border-2 border-yellow-100 transition transform active:scale-95 cursor-pointer">
-            Start Game
+            class="px-10 py-3 rounded-xl font-display text-2xl sm:text-3xl font-bold uppercase tracking-widest bg-gradient-to-b from-gold-300 via-gold-400 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 shadow-[0_0_32px_rgba(250,204,21,0.48)] border-2 border-yellow-100 transition transform active:scale-95 cursor-pointer">
+            Start Family Feud
           </button>
           <p class="text-blue-200/75 text-xs">
             Hotkeys during play: <kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/30 text-gold-300 font-mono">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/30 text-gold-300 font-mono">8</kbd> Reveal Tile &nbsp;•&nbsp;
@@ -401,24 +619,28 @@
       </div>
 
       <footer class="w-full max-w-6xl text-center text-blue-300/60 text-xs shrink-0">
-        Single-file Web Audio &amp; Vanilla JS • Ready for GitHub Pages
+        Single-file Web Audio &amp; Vanilla JS • Red vs. Blue Buzzer Edition
       </footer>
-    </main>
+    </section>
 
-    <!-- ==================== MAIN GAMEPLAY SCREEN ==================== -->
-    <div id="gameScreen" class="hidden h-full w-full flex flex-col p-3 lg:p-4 gap-2.5 lg:gap-3 overflow-hidden">
+    <!-- ==================== 2. FAMILY FEUD MAIN GAMEPLAY SCREEN ==================== -->
+    <section id="gameScreen" aria-label="Christmas Family Feud Board" class="hidden h-full w-full flex flex-col p-3 lg:p-4 gap-2.5 lg:gap-3 overflow-hidden">
       <!-- Top Bar -->
       <header class="grid grid-cols-12 items-center gap-2 shrink-0">
         <!-- Left Info -->
-        <div class="col-span-4 flex items-center gap-2 min-w-0">
+        <div class="col-span-4 flex items-center gap-1.5 min-w-0">
+          <button type="button" id="gameBackHubBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/35 text-blue-100 text-xs font-semibold transition cursor-pointer shrink-0">
+            Hub
+          </button>
           <button type="button" id="backToSetupBtn"
             class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/35 text-blue-100 text-xs font-semibold transition cursor-pointer shrink-0">
-            ← Setup
+            Setup
           </button>
-          <div class="min-w-0">
-            <div id="roundBadge" class="font-display text-base lg:text-lg font-bold uppercase tracking-wider text-gold-300 truncate">
+          <div class="min-w-0 pl-1">
+            <h1 id="roundBadge" class="font-display text-base lg:text-lg font-bold uppercase tracking-wider text-gold-300 truncate leading-tight">
               ROUND 1 • SINGLE (1×)
-            </div>
+            </h1>
             <div id="packTitleBadge" class="text-[11px] lg:text-xs text-blue-200/80 truncate">
               Christmas Eve Pack (In-Laws)
             </div>
@@ -459,48 +681,55 @@
         </div>
       </header>
 
-      <!-- Middle Stage: Team 1 | Main Board | Team 2 -->
+      <!-- Middle Stage: Red Team | Main Board | Blue Team -->
       <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 lg:gap-4 items-stretch">
-        <!-- Team 1 Scoreboard -->
-        <aside id="team1Card" aria-label="Team 1 Scoreboard"
-          class="col-span-2 rounded-2xl bg-stage-900/90 border-2 border-blue-400/35 p-3 flex flex-col justify-between transition-all">
+        <!-- Team 1 Scoreboard (RED BUZZER) -->
+        <aside id="team1Card" aria-label="Red Team Scoreboard"
+          class="col-span-2 rounded-2xl team-red-card p-3 flex flex-col justify-between transition-all">
           <div class="text-center">
-            <div id="team1RoleBadge" class="inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5"></div>
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/35 border border-red-400/75 text-red-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+              </svg>
+              <span>RED BUZZER</span>
+            </div>
+            <div id="team1RoleBadge" class="block min-h-[1.35rem] px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1"></div>
             <h2 id="team1NameDisplay" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
-              Team Holly
+              Red Team
             </h2>
           </div>
 
-          <div class="my-auto text-center py-2">
-            <div class="rounded-xl bg-stage-950/90 border-2 border-gold-400/65 py-3 px-2 shadow-inner">
-              <div id="team1ScoreDisplay" class="font-display font-bold text-gold-300 tabular-nums leading-none"
+          <div class="my-auto text-center py-1.5">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-red-500/70 py-3 px-2 shadow-inner">
+              <div id="team1ScoreDisplay" class="font-display font-bold text-red-300 tabular-nums leading-none"
                 style="font-size: clamp(2.4rem, 4.2vw, 3.8rem);">
                 0
               </div>
-              <div class="text-[11px] font-semibold uppercase tracking-widest text-blue-200/75 mt-1">
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-red-200/75 mt-1">
                 Goal: <span class="target-score-label">200</span>
               </div>
             </div>
-            <div class="w-full h-2 bg-stage-950 rounded-full overflow-hidden mt-2.5 border border-blue-400/25">
-              <div id="team1ProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-gold-300 transition-all duration-300" style="width: 0%"></div>
+            <div class="w-full h-2 bg-stage-950 rounded-full overflow-hidden mt-2.5 border border-red-400/35">
+              <div id="team1ProgressBar" class="h-full bg-gradient-to-r from-red-600 via-red-400 to-gold-300 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
           <!-- Manual Override +/-10 -->
           <div class="flex items-center justify-center gap-2 pt-1">
-            <button type="button" id="team1MinusBtn" aria-label="Subtract 10 points from Team 1"
-              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-red-900/70 border border-blue-400/35 text-blue-100 font-display font-bold text-sm cursor-pointer transition">
+            <button type="button" id="team1MinusBtn" aria-label="Subtract 10 points from Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-400/45 text-red-100 font-display font-bold text-sm cursor-pointer transition">
               -10
             </button>
-            <button type="button" id="team1PlusBtn" aria-label="Add 10 points to Team 1"
-              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-emerald-800/80 border border-blue-400/35 text-gold-300 font-display font-bold text-sm cursor-pointer transition">
+            <button type="button" id="team1PlusBtn" aria-label="Add 10 points to Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-700/80 hover:bg-red-600 border border-red-300/60 text-white font-display font-bold text-sm cursor-pointer transition">
               +10
             </button>
           </div>
         </aside>
 
         <!-- Center Survey Board -->
-        <section aria-label="Survey Board" class="col-span-8 flex flex-col gap-2.5 min-h-0">
+        <div aria-label="Survey Board" class="col-span-8 flex flex-col gap-2.5 min-h-0">
           <!-- Question Prompt + Phase Banner -->
           <div class="gold-frame rounded-xl bg-gradient-to-b from-stage-800/95 to-stage-950/95 px-4 py-2.5 shrink-0">
             <div class="flex items-center justify-between gap-3 mb-1">
@@ -530,21 +759,28 @@
           <div id="boardGrid" class="flex-1 min-h-0 grid grid-cols-2 grid-rows-4 gap-2.5 lg:gap-3 p-2.5 lg:p-3 rounded-2xl gold-frame bg-stage-950/90">
             <!-- Populated dynamically by JS -->
           </div>
-        </section>
+        </div>
 
-        <!-- Team 2 Scoreboard -->
-        <aside id="team2Card" aria-label="Team 2 Scoreboard"
-          class="col-span-2 rounded-2xl bg-stage-900/90 border-2 border-blue-400/35 p-3 flex flex-col justify-between transition-all">
+        <!-- Team 2 Scoreboard (BLUE BUZZER) -->
+        <aside id="team2Card" aria-label="Blue Team Scoreboard"
+          class="col-span-2 rounded-2xl team-blue-card p-3 flex flex-col justify-between transition-all">
           <div class="text-center">
-            <div id="team2RoleBadge" class="inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5"></div>
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+              </svg>
+              <span>BLUE BUZZER</span>
+            </div>
+            <div id="team2RoleBadge" class="block min-h-[1.35rem] px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1"></div>
             <h2 id="team2NameDisplay" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
-              Team Mistletoe
+              Blue Team
             </h2>
           </div>
 
-          <div class="my-auto text-center py-2">
-            <div class="rounded-xl bg-stage-950/90 border-2 border-gold-400/65 py-3 px-2 shadow-inner">
-              <div id="team2ScoreDisplay" class="font-display font-bold text-gold-300 tabular-nums leading-none"
+          <div class="my-auto text-center py-1.5">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-blue-500/75 py-3 px-2 shadow-inner">
+              <div id="team2ScoreDisplay" class="font-display font-bold text-blue-300 tabular-nums leading-none"
                 style="font-size: clamp(2.4rem, 4.2vw, 3.8rem);">
                 0
               </div>
@@ -552,19 +788,19 @@
                 Goal: <span class="target-score-label">200</span>
               </div>
             </div>
-            <div class="w-full h-2 bg-stage-950 rounded-full overflow-hidden mt-2.5 border border-blue-400/25">
-              <div id="team2ProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-gold-300 transition-all duration-300" style="width: 0%"></div>
+            <div class="w-full h-2 bg-stage-950 rounded-full overflow-hidden mt-2.5 border border-blue-400/35">
+              <div id="team2ProgressBar" class="h-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-300 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
           <!-- Manual Override +/-10 -->
           <div class="flex items-center justify-center gap-2 pt-1">
-            <button type="button" id="team2MinusBtn" aria-label="Subtract 10 points from Team 2"
-              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-red-900/70 border border-blue-400/35 text-blue-100 font-display font-bold text-sm cursor-pointer transition">
+            <button type="button" id="team2MinusBtn" aria-label="Subtract 10 points from Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-950/85 hover:bg-blue-900 border border-blue-400/45 text-blue-100 font-display font-bold text-sm cursor-pointer transition">
               -10
             </button>
-            <button type="button" id="team2PlusBtn" aria-label="Add 10 points to Team 2"
-              class="flex-1 py-1.5 rounded-lg bg-stage-800 hover:bg-emerald-800/80 border border-blue-400/35 text-gold-300 font-display font-bold text-sm cursor-pointer transition">
+            <button type="button" id="team2PlusBtn" aria-label="Add 10 points to Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-700/85 hover:bg-blue-600 border border-blue-300/60 text-white font-display font-bold text-sm cursor-pointer transition">
               +10
             </button>
           </div>
@@ -590,27 +826,31 @@
           <kbd class="px-1.5 py-0.5 text-xs rounded bg-red-950/80 border border-red-300/50 font-mono">X</kbd>
         </button>
 
-        <div id="feedbackBanner" class="hidden md:flex items-center justify-end min-w-[210px] max-w-[300px] text-right text-xs lg:text-sm font-semibold text-blue-200 truncate">
+        <div id="feedbackBanner" class="hidden md:flex items-center justify-end min-w-[210px] max-w-[320px] text-right text-xs lg:text-sm font-semibold text-blue-200 truncate">
           Ready for Face-Off
         </div>
       </footer>
-    </div>
+    </section>
 
-    <!-- ==================== FINAL FEUD SCREEN ==================== -->
-    <div id="finalFeudScreen" class="hidden h-full w-full flex flex-col p-3 lg:p-5 gap-3 overflow-hidden">
+    <!-- ==================== 3. FINAL FEUD SCREEN ==================== -->
+    <section id="finalFeudScreen" aria-label="Final Feud Fast Money" class="hidden h-full w-full flex flex-col p-3 lg:p-5 gap-3 overflow-hidden">
       <!-- Top Bar -->
       <header class="flex items-center justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="ffBackHubBtn"
+            class="px-3 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/35 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Hub
+          </button>
           <button type="button" id="ffBackToSetupBtn"
             class="px-3 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/35 text-blue-100 text-xs font-semibold cursor-pointer">
-            ← Setup
+            Setup
           </button>
           <div>
             <h1 class="font-display text-2xl lg:text-3xl font-bold uppercase tracking-wider text-gold-300 leading-none">
               Final Feud • Fast Money
             </h1>
             <p id="ffTeamSubtitle" class="text-xs lg:text-sm text-blue-200/85 mt-0.5">
-              Team Holly playing for 200+ Points!
+              Red Team playing for 200+ Points!
             </p>
           </div>
         </div>
@@ -628,7 +868,7 @@
       </header>
 
       <!-- Sub-view A: Player 1 Input (20s) -->
-      <section id="ffPlayer1View" aria-label="Final Feud Player 1" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+      <div id="ffPlayer1View" aria-label="Final Feud Player 1" class="hidden flex-1 min-h-0 flex flex-col gap-3">
         <div class="gold-frame rounded-xl bg-stage-900/90 px-4 py-2.5 flex items-center justify-between gap-4 shrink-0">
           <div>
             <h2 class="font-display text-xl lg:text-2xl font-bold uppercase text-white tracking-wide">
@@ -660,10 +900,10 @@
             Lock In &amp; Hide Screen →
           </button>
         </div>
-      </section>
+      </div>
 
       <!-- Sub-view B: Hide Curtain Screen -->
-      <section id="ffCurtainView" aria-label="Hide Curtain Between Players" class="hidden flex-1 min-h-0 flex items-center justify-center">
+      <div id="ffCurtainView" aria-label="Hide Curtain Between Players" class="hidden flex-1 min-h-0 flex items-center justify-center">
         <div class="gold-frame rounded-3xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 p-8 lg:p-12 max-w-3xl w-full text-center flex flex-col items-center gap-5">
           <div class="w-20 h-20 rounded-full bg-gold-400/20 border-2 border-gold-400 flex items-center justify-center text-4xl" aria-hidden="true">
             🎄
@@ -682,10 +922,10 @@
             Ready for Player 2 (25s) →
           </button>
         </div>
-      </section>
+      </div>
 
       <!-- Sub-view C: Player 2 Input (25s + Duplicate Check) -->
-      <section id="ffPlayer2View" aria-label="Final Feud Player 2" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+      <div id="ffPlayer2View" aria-label="Final Feud Player 2" class="hidden flex-1 min-h-0 flex flex-col gap-3">
         <div class="gold-frame rounded-xl bg-stage-900/90 px-4 py-2.5 flex items-center justify-between gap-4 shrink-0">
           <div>
             <h2 class="font-display text-xl lg:text-2xl font-bold uppercase text-white tracking-wide">
@@ -718,10 +958,10 @@
             Go to Reveal Board →
           </button>
         </div>
-      </section>
+      </div>
 
       <!-- Sub-view D: Dual-Column Click-to-Reveal Board -->
-      <section id="ffRevealView" aria-label="Final Feud Reveal Board" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+      <div id="ffRevealView" aria-label="Final Feud Reveal Board" class="hidden flex-1 min-h-0 flex flex-col gap-3">
         <!-- Win Banner (when >= 200) or Summary Banner -->
         <div id="ffResultBanner" class="hidden rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0"></div>
 
@@ -774,9 +1014,229 @@
             </div>
           </div>
         </div>
-      </section>
-    </div>
-  </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EPIC BUZZER SCOREBOARD (BOX TRIVIA MODE) ==================== -->
+    <section id="buzzerScreen" aria-label="Epic Buzzer Scoreboard" class="hidden h-full w-full flex flex-col p-3 lg:p-5 gap-3 overflow-hidden transition-all">
+      <!-- Top Header -->
+      <header class="flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="buzzerBackHubBtn"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs sm:text-sm font-semibold cursor-pointer">
+            ← Back to Hub
+          </button>
+          <button type="button" id="buzzerToFeudBtn"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs sm:text-sm font-semibold cursor-pointer">
+            Family Feud
+          </button>
+          <div class="pl-1">
+            <h1 class="font-display text-xl lg:text-3xl font-bold uppercase tracking-wider text-gold-300 leading-none">
+              Epic Buzzer Scoreboard
+            </h1>
+            <p class="text-[11px] lg:text-xs text-blue-200/80 mt-0.5">
+              Box Trivia Mode • Physical Question Cards &amp; Red / Blue Buzzers
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="buzzerResetScoresBtn"
+            class="px-3.5 py-2 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-400/55 text-red-100 text-xs sm:text-sm font-semibold cursor-pointer">
+            Reset Scores
+          </button>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-white text-xs sm:text-sm font-semibold cursor-pointer flex items-center gap-1.5">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Buzzed-First Spotlight Banner -->
+      <div id="buzzerCalloutBanner" class="gold-frame rounded-xl bg-stage-900/95 px-5 py-2.5 flex items-center justify-between gap-4 shrink-0 transition-all">
+        <div id="buzzerCalloutText" class="font-display uppercase tracking-wider font-bold text-lg lg:text-2xl text-gold-300 mx-auto text-center">
+          READY FOR TRIVIA — HIT RED OR BLUE BUZZER!
+        </div>
+        <button type="button" id="buzzerClearBannerBtn"
+          class="hidden px-3.5 py-1 rounded-lg bg-black/35 hover:bg-black/55 border border-white/40 text-white font-display uppercase tracking-wider text-sm font-bold cursor-pointer shrink-0">
+          Clear (C)
+        </button>
+      </div>
+
+      <!-- Main Arena: Red Score Card | 15s Shot Clock | Blue Score Card -->
+      <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 lg:gap-5 items-stretch">
+        <!-- RED TEAM OVERSIZED CARD -->
+        <div id="bzTeam1Card" class="col-span-5 rounded-3xl team-red-card p-4 lg:p-5 flex flex-col justify-between transition-all">
+          <!-- Header -->
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="bzTeam1Name" class="font-display font-bold uppercase tracking-wide text-white truncate"
+              style="font-size: clamp(1.7rem, 3.1vw, 2.7rem); line-height: 1.05;">
+              Red Team
+            </h2>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/40 border border-red-400/80 text-red-100 text-xs font-bold uppercase tracking-wider shrink-0">
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+              </svg>
+              RED BUZZER
+            </span>
+          </div>
+
+          <!-- Huge Score Readout -->
+          <div class="my-auto rounded-2xl bg-stage-950/90 border-2 border-red-500/70 py-4 px-4 text-center shadow-inner">
+            <div id="bzTeam1Score" class="font-display font-bold text-red-300 tabular-nums leading-none"
+              style="font-size: clamp(4.6rem, 9.5vw, 8.2rem);">
+              0
+            </div>
+            <div class="text-xs font-bold uppercase tracking-widest text-red-200/70 mt-1">
+              POINTS
+            </div>
+          </div>
+
+          <!-- Buzzed First + Quick Scoring Controls -->
+          <div class="flex flex-col gap-2.5 pt-2">
+            <button type="button" id="bzRedFirstBtn"
+              class="w-full py-2.5 lg:py-3 rounded-xl bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 border-2 border-red-200/80 text-white font-display font-bold uppercase tracking-wider text-xl lg:text-2xl shadow-[0_0_24px_rgba(239,68,68,0.45)] transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2.5">
+              <svg aria-hidden="true" class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#fecaca" stroke-width="1.5"/>
+              </svg>
+              <span>Red Buzzed First!</span>
+            </button>
+
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-bz-score="0:-1" aria-label="Subtract 1 point from Red Team"
+                class="py-2 rounded-xl bg-red-950/85 hover:bg-red-900 border border-red-400/50 text-red-200 font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                −1
+              </button>
+              <button type="button" data-bz-score="0:1" aria-label="Add 1 point to Red Team"
+                class="py-2 rounded-xl bg-red-800/80 hover:bg-red-700 border border-red-300/60 text-white font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                +1
+              </button>
+              <button type="button" data-bz-score="0:5" aria-label="Add 5 points to Red Team"
+                class="py-2 rounded-xl bg-red-700/90 hover:bg-red-600 border border-red-300/75 text-white font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                +5
+              </button>
+              <button type="button" data-bz-score="0:10" aria-label="Add 10 points to Red Team"
+                class="py-2 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 border border-yellow-100 text-stage-950 font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                +10
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER 15-SECOND SHOT CLOCK -->
+        <aside aria-label="15-Second Shot Clock" class="col-span-2 rounded-3xl gold-frame bg-stage-900/95 p-3 lg:p-4 flex flex-col justify-between items-center text-center">
+          <div>
+            <div class="font-display text-sm lg:text-base font-bold uppercase tracking-widest text-gold-300">
+              Shot Clock
+            </div>
+            <div class="text-[11px] text-blue-200/75 font-medium">
+              Optional 15s Timer
+            </div>
+          </div>
+
+          <div class="w-full my-auto flex flex-col items-center gap-2.5">
+            <div class="w-full gold-bank-box rounded-2xl py-3 px-2 flex items-center justify-center">
+              <span id="bzClockDisplay" class="font-display font-bold text-gold-300 tabular-nums leading-none"
+                style="font-size: clamp(3.2rem, 5.8vw, 5.2rem);">
+                15
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-stage-950 rounded-full overflow-hidden border border-gold-400/40">
+              <div id="bzClockBar" class="h-full bg-gradient-to-r from-red-500 via-gold-400 to-emerald-400 transition-all duration-300" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="w-full flex flex-col gap-2">
+            <button type="button" id="bzClockStartBtn"
+              class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-300/70 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer transition">
+              Start
+            </button>
+            <button type="button" id="bzClockPauseBtn"
+              class="w-full py-2 rounded-xl bg-stage-800 hover:bg-stage-700 border border-blue-400/45 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer transition">
+              Pause
+            </button>
+            <button type="button" id="bzClockResetBtn"
+              class="w-full py-2 rounded-xl bg-stage-800 hover:bg-stage-700 border border-gold-400/45 text-gold-300 font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer transition">
+              Reset (15s)
+            </button>
+          </div>
+        </aside>
+
+        <!-- BLUE TEAM OVERSIZED CARD -->
+        <div id="bzTeam2Card" class="col-span-5 rounded-3xl team-blue-card p-4 lg:p-5 flex flex-col justify-between transition-all">
+          <!-- Header -->
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="bzTeam2Name" class="font-display font-bold uppercase tracking-wide text-white truncate"
+              style="font-size: clamp(1.7rem, 3.1vw, 2.7rem); line-height: 1.05;">
+              Blue Team
+            </h2>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-xs font-bold uppercase tracking-wider shrink-0">
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+              </svg>
+              BLUE BUZZER
+            </span>
+          </div>
+
+          <!-- Huge Score Readout -->
+          <div class="my-auto rounded-2xl bg-stage-950/90 border-2 border-blue-500/75 py-4 px-4 text-center shadow-inner">
+            <div id="bzTeam2Score" class="font-display font-bold text-blue-300 tabular-nums leading-none"
+              style="font-size: clamp(4.6rem, 9.5vw, 8.2rem);">
+              0
+            </div>
+            <div class="text-xs font-bold uppercase tracking-widest text-blue-200/70 mt-1">
+              POINTS
+            </div>
+          </div>
+
+          <!-- Buzzed First + Quick Scoring Controls -->
+          <div class="flex flex-col gap-2.5 pt-2">
+            <button type="button" id="bzBlueFirstBtn"
+              class="w-full py-2.5 lg:py-3 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-400 hover:to-blue-600 border-2 border-blue-200/80 text-white font-display font-bold uppercase tracking-wider text-xl lg:text-2xl shadow-[0_0_24px_rgba(59,130,246,0.48)] transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2.5">
+              <svg aria-hidden="true" class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#bfdbfe" stroke-width="1.5"/>
+              </svg>
+              <span>Blue Buzzed First!</span>
+            </button>
+
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-bz-score="1:-1" aria-label="Subtract 1 point from Blue Team"
+                class="py-2 rounded-xl bg-blue-950/85 hover:bg-blue-900 border border-blue-400/50 text-blue-200 font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                −1
+              </button>
+              <button type="button" data-bz-score="1:1" aria-label="Add 1 point to Blue Team"
+                class="py-2 rounded-xl bg-blue-800/80 hover:bg-blue-700 border border-blue-300/60 text-white font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                +1
+              </button>
+              <button type="button" data-bz-score="1:5" aria-label="Add 5 points to Blue Team"
+                class="py-2 rounded-xl bg-blue-700/90 hover:bg-blue-600 border border-blue-300/75 text-white font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                +5
+              </button>
+              <button type="button" data-bz-score="1:10" aria-label="Add 10 points to Blue Team"
+                class="py-2 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 border border-yellow-100 text-stage-950 font-display font-bold text-lg lg:text-xl cursor-pointer transition">
+                +10
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotkeys Footer -->
+      <footer class="shrink-0 text-center text-blue-200/75 text-xs">
+        Hotkeys:
+        <kbd class="px-1.5 py-0.5 rounded bg-red-950 border border-red-400/50 text-red-200 font-mono">R</kbd> Red Buzzed First &nbsp;•&nbsp;
+        <kbd class="px-1.5 py-0.5 rounded bg-blue-950 border border-blue-400/50 text-blue-200 font-mono">B</kbd> Blue Buzzed First &nbsp;•&nbsp;
+        <kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/35 text-gold-300 font-mono">C</kbd> Clear Highlight &nbsp;•&nbsp;
+        <kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/35 text-emerald-300 font-mono">Space</kbd> Start/Pause Shot Clock
+      </footer>
+    </section>
+
+  </main>
 
   <!-- ==================== FULL-SCREEN RED X STRIKE OVERLAY ==================== -->
   <div id="strikeOverlay" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center pointer-events-none" aria-hidden="true">
@@ -1180,6 +1640,29 @@
           });
         }
 
+        function buzzIn(teamIdx) {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          // Distinct crisp two-tone chime: Red (higher bright pair) vs Blue (warm resonant pair)
+          const pair = teamIdx === 0 ? [659.25, 987.77] : [523.25, 783.99];
+          pair.forEach((freq, i) => {
+            const t = now + i * 0.085;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.22, t + 0.014);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(t);
+            osc.stop(t + 0.38);
+          });
+        }
+
         function buzzer() {
           if (!enabled) return;
           const ac = ensureContext();
@@ -1246,7 +1729,6 @@
           if (!ac) return;
           const now = ac.currentTime;
 
-          // Mechanical clack
           const osc = ac.createOscillator();
           const gain = ac.createGain();
           osc.type = 'triangle';
@@ -1259,7 +1741,6 @@
           osc.start(now);
           osc.stop(now + 0.1);
 
-          // Filtered whoosh
           const bufLen = Math.floor(ac.sampleRate * 0.07);
           const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
           const data = buf.getChannelData(0);
@@ -1326,7 +1807,7 @@
           });
         }
 
-        return { unlock, setEnabled, isEnabled, ding, buzzer, duplicate, flip, tick, win };
+        return { unlock, setEnabled, isEnabled, ding, buzzIn, buzzer, duplicate, flip, tick, win };
       })();
 
       /* =========================================================================
@@ -1359,14 +1840,11 @@
       function normalizeText(raw) {
         if (!raw) return '';
         let s = String(raw).toLowerCase().trim();
-        // Normalize smart apostrophes and strip possessive 's
         s = s.replace(/[’'`]/g, "'");
         s = s.replace(/'s\b/g, '');
         s = s.replace(/'/g, '');
-        // Replace punctuation/slashes/hyphens with spaces
         s = s.replace(/[^a-z0-9\s]/g, ' ');
         s = s.replace(/\s+/g, ' ').trim();
-        // Drop leading articles a / an / the
         s = s.replace(/^(a|an|the)\s+/i, '').trim();
         return s;
       }
@@ -1391,7 +1869,6 @@
 
       function buildAnswerVariants(answer) {
         const rawList = [answer.text, ...(Array.isArray(answer.synonyms) ? answer.synonyms : [])];
-        // Also split slash-separated answer display text like "Gloves / Mittens" into individual candidates
         if (typeof answer.text === 'string' && answer.text.includes('/')) {
           answer.text.split('/').forEach((part) => rawList.push(part));
         }
@@ -1423,11 +1900,11 @@
         const matchScore = (answer) => {
           const variants = buildAnswerVariants(answer);
           for (const v of variants) {
-            if (gNorm === v.norm || gSing === v.sing) return 3; // Exact / singular-plural match
+            if (gNorm === v.norm || gSing === v.sing) return 3;
           }
           for (const v of variants) {
             if (wordBoundaryContains(v.sing, gSing) || wordBoundaryContains(gSing, v.sing)) {
-              return 2; // Whole-word phrase containment
+              return 2;
             }
           }
           return 0;
@@ -1447,7 +1924,6 @@
           }
         });
 
-        // If exact match exists on an already-revealed answer and only weak match on unrevealed, prefer exact
         if (bestRevealed.score === 3 && bestUnrevealed.score < 3) {
           return { status: 'already_revealed', index: bestRevealed.index, answer: answers[bestRevealed.index] };
         }
@@ -1475,9 +1951,7 @@
           if (validatePacksSchema(parsed).ok) {
             return { packs: parsed, isCustom: true };
           }
-        } catch (err) {
-          // Ignore corrupted or unavailable storage
-        }
+        } catch (err) {}
         return { packs: deepClone(DEFAULT_PACKS), isCustom: false };
       }
 
@@ -1506,32 +1980,32 @@
         packs: loaded.packs,
         isCustomPacks: loaded.isCustom,
         selectedPackId: 'eve',
-        screen: 'SETUP', // 'SETUP' | 'GAME' | 'FINAL_FEUD'
-        teamNames: ['Team Holly', 'Team Mistletoe'],
+        screen: 'HUB', // 'HUB' | 'SETUP' | 'GAME' | 'FINAL_FEUD' | 'BUZZER'
+        teamNames: ['Red Team', 'Blue Team'],
         scores: [0, 0],
         targetScore: 200,
 
-        // Main Round State
+        // Family Feud Round State
         roundIndex: 0,
-        phase: 'FACE_OFF', // 'FACE_OFF' | 'PLAY_OR_PASS' | 'PLAY' | 'STEAL' | 'ROUND_OVER'
+        phase: 'FACE_OFF',
         revealed: [],
-        roundBank: 0, // already multiplied points accumulated
+        roundBank: 0,
         strikes: 0,
-        controllingTeam: 0, // 0 or 1
+        controllingTeam: 0,
         stealingTeam: 1,
         faceOffActiveTeam: 0,
-        faceOffResults: [null, null], // best rank index (0 is #1) or 'miss'
+        faceOffResults: [null, null],
         faceOffWinner: 0,
         roundWinner: null,
         roundAwardedPoints: 0,
 
         // Final Feud State
         ff: {
-          subPhase: 'FF_P1', // 'FF_P1' | 'FF_CURTAIN' | 'FF_P2' | 'FF_REVEAL'
+          subPhase: 'FF_P1',
           playingTeam: 0,
           p1Answers: ['', '', '', '', ''],
           p2Answers: ['', '', '', '', ''],
-          p1Scored: [], // [{ text, matchedIndex, points }]
+          p1Scored: [],
           p2Scored: [],
           p1RevealedText: [false, false, false, false, false],
           p1RevealedPts: [false, false, false, false, false],
@@ -1542,6 +2016,15 @@
           timerRunning: false,
           timerHandle: null,
           winCelebrated: false
+        },
+
+        // Epic Buzzer Scoreboard (Box Trivia Mode) State
+        buzzer: {
+          scores: [0, 0],
+          highlightedTeam: null, // null | 0 (Red) | 1 (Blue)
+          clockSec: 15,
+          clockRunning: false,
+          clockHandle: null
         }
       };
 
@@ -1552,11 +2035,22 @@
 
       const els = {
         liveAnnouncer: $('liveAnnouncer'),
+        screenFlashOverlay: $('screenFlashOverlay'),
+        hubScreen: $('hubScreen'),
         setupScreen: $('setupScreen'),
         gameScreen: $('gameScreen'),
         finalFeudScreen: $('finalFeudScreen'),
+        buzzerScreen: $('buzzerScreen'),
+
+        // Hub
+        hubTeam1Input: $('hubTeam1Input'),
+        hubTeam2Input: $('hubTeam2Input'),
+        launchFeudBtn: $('launchFeudBtn'),
+        launchBuzzerBtn: $('launchBuzzerBtn'),
 
         // Setup
+        setupBackHubBtn: $('setupBackHubBtn'),
+        setupToBuzzerBtn: $('setupToBuzzerBtn'),
         packBtnEve: $('packBtnEve'),
         packBtnDay: $('packBtnDay'),
         packEveMeta: $('packEveMeta'),
@@ -1568,7 +2062,8 @@
         startGameBtn: $('startGameBtn'),
         setupEditJsonBtn: $('setupEditJsonBtn'),
 
-        // Game
+        // Family Feud Game
+        gameBackHubBtn: $('gameBackHubBtn'),
         backToSetupBtn: $('backToSetupBtn'),
         gameEditJsonBtn: $('gameEditJsonBtn'),
         headerFinalFeudBtn: $('headerFinalFeudBtn'),
@@ -1606,6 +2101,7 @@
         strikeOverlayContent: $('strikeOverlayContent'),
 
         // Final Feud
+        ffBackHubBtn: $('ffBackHubBtn'),
         ffBackToSetupBtn: $('ffBackToSetupBtn'),
         ffTeamSubtitle: $('ffTeamSubtitle'),
         ffPhaseBadge: $('ffPhaseBadge'),
@@ -1635,6 +2131,27 @@
         ffTotalProgressBar: $('ffTotalProgressBar'),
         ffProgressPct: $('ffProgressPct'),
 
+        // Epic Buzzer Scoreboard
+        buzzerBackHubBtn: $('buzzerBackHubBtn'),
+        buzzerToFeudBtn: $('buzzerToFeudBtn'),
+        buzzerResetScoresBtn: $('buzzerResetScoresBtn'),
+        buzzerCalloutBanner: $('buzzerCalloutBanner'),
+        buzzerCalloutText: $('buzzerCalloutText'),
+        buzzerClearBannerBtn: $('buzzerClearBannerBtn'),
+        bzTeam1Card: $('bzTeam1Card'),
+        bzTeam2Card: $('bzTeam2Card'),
+        bzTeam1Name: $('bzTeam1Name'),
+        bzTeam2Name: $('bzTeam2Name'),
+        bzTeam1Score: $('bzTeam1Score'),
+        bzTeam2Score: $('bzTeam2Score'),
+        bzRedFirstBtn: $('bzRedFirstBtn'),
+        bzBlueFirstBtn: $('bzBlueFirstBtn'),
+        bzClockDisplay: $('bzClockDisplay'),
+        bzClockBar: $('bzClockBar'),
+        bzClockStartBtn: $('bzClockStartBtn'),
+        bzClockPauseBtn: $('bzClockPauseBtn'),
+        bzClockResetBtn: $('bzClockResetBtn'),
+
         // JSON Modal
         jsonModal: $('jsonModal'),
         jsonTextarea: $('jsonTextarea'),
@@ -1647,7 +2164,7 @@
       };
 
       /* =========================================================================
-         6. HELPERS & ACCESSIBILITY ANNOUNCER
+         6. SHARED TEAM NAMES, NAVIGATION & HELPERS
          ========================================================================= */
       function currentPack() {
         return state.packs[state.selectedPackId] || state.packs.eve;
@@ -1656,6 +2173,23 @@
       function currentRound() {
         const pack = currentPack();
         return pack.rounds[state.roundIndex] || pack.rounds[0];
+      }
+
+      function getTeamDisplayName(idx) {
+        const raw = (state.teamNames[idx] || '').trim();
+        return raw || (idx === 0 ? 'Red Team' : 'Blue Team');
+      }
+
+      function syncTeamInputs(sourceInput = null) {
+        document.querySelectorAll('[data-team-input]').forEach((inp) => {
+          if (inp === sourceInput) return;
+          const idx = parseInt(inp.dataset.teamInput, 10);
+          inp.value = state.teamNames[idx];
+        });
+        // Update live displays if visible
+        if (state.screen === 'GAME') renderGame();
+        if (state.screen === 'BUZZER') renderBuzzerScoreboard();
+        if (state.screen === 'FINAL_FEUD') renderFinalFeud();
       }
 
       function announce(msg) {
@@ -1686,6 +2220,20 @@
           .replace(/'/g, '&#39;');
       }
 
+      function buzzerIconSvg(teamIdx, sizeClass = 'w-3.5 h-3.5') {
+        if (teamIdx === 0) {
+          return `<svg aria-hidden="true" class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none"><path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/><rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/></svg>`;
+        }
+        return `<svg aria-hidden="true" class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none"><path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/><rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/></svg>`;
+      }
+
+      function triggerScreenBorderFlash(teamIdx) {
+        const overlay = els.screenFlashOverlay;
+        overlay.classList.remove('flash-red', 'flash-blue');
+        void overlay.offsetWidth;
+        overlay.classList.add(teamIdx === 0 ? 'flash-red' : 'flash-blue');
+      }
+
       function updateSoundButtons() {
         const on = AudioFX.isEnabled();
         document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
@@ -1699,20 +2247,31 @@
 
       function showScreen(name) {
         state.screen = name;
+        els.hubScreen.classList.toggle('hidden', name !== 'HUB');
         els.setupScreen.classList.toggle('hidden', name !== 'SETUP');
         els.gameScreen.classList.toggle('hidden', name !== 'GAME');
         els.finalFeudScreen.classList.toggle('hidden', name !== 'FINAL_FEUD');
-        if (name === 'SETUP') {
+        els.buzzerScreen.classList.toggle('hidden', name !== 'BUZZER');
+
+        if (name !== 'FINAL_FEUD') stopFFTimer();
+        if (name !== 'BUZZER') stopBuzzerClock();
+
+        if (name === 'HUB') {
+          document.title = 'Christmas Game Night Hub';
+          syncTeamInputs();
+        } else if (name === 'SETUP') {
           document.title = 'Setup | Christmas Family Feud';
-          stopFFTimer();
+          syncTeamInputs();
           renderSetup();
         } else if (name === 'GAME') {
           document.title = `${currentRound().title} | Christmas Family Feud`;
-          stopFFTimer();
           renderGame();
         } else if (name === 'FINAL_FEUD') {
           document.title = 'Final Feud | Christmas Family Feud';
           renderFinalFeud();
+        } else if (name === 'BUZZER') {
+          document.title = 'Epic Buzzer Scoreboard | Christmas Game Night';
+          renderBuzzerScoreboard();
         }
       }
 
@@ -1747,7 +2306,7 @@
       }
 
       function launchConfetti() {
-        const colors = ['#facc15', '#fde047', '#ef4444', '#22c55e', '#ffffff', '#60a5fa'];
+        const colors = ['#facc15', '#fde047', '#ef4444', '#3b82f6', '#22c55e', '#ffffff'];
         for (let i = 0; i < 65; i++) {
           const piece = document.createElement('div');
           piece.className = 'confetti-piece';
@@ -1797,8 +2356,10 @@
         AudioFX.unlock();
         AudioFX.win();
 
-        state.teamNames[0] = (els.team1Input.value || '').trim() || 'Team 1';
-        state.teamNames[1] = (els.team2Input.value || '').trim() || 'Team 2';
+        state.teamNames[0] = (els.team1Input.value || '').trim() || 'Red Team';
+        state.teamNames[1] = (els.team2Input.value || '').trim() || 'Blue Team';
+        syncTeamInputs();
+
         const parsedTarget = parseInt(els.targetScoreInput.value, 10);
         state.targetScore = Number.isFinite(parsedTarget) && parsedTarget >= 50 ? parsedTarget : 200;
         els.targetScoreInput.value = String(state.targetScore);
@@ -1811,7 +2372,7 @@
       }
 
       /* =========================================================================
-         9. MAIN ROUND ENGINE (FACE_OFF -> PLAY_OR_PASS -> PLAY -> STEAL -> ROUND_OVER)
+         9. FAMILY FEUD MAIN ROUND ENGINE
          ========================================================================= */
       function initRound(index) {
         const pack = currentPack();
@@ -1843,7 +2404,6 @@
         const round = currentRound();
         state.faceOffWinner = teamIdx;
         if (round.type === 'sudden_death') {
-          // Sudden Death: 1 answer wins immediately!
           const ans = round.answers[0];
           if (!state.revealed[0]) {
             state.revealed[0] = true;
@@ -1855,7 +2415,7 @@
           return;
         }
         state.phase = 'PLAY_OR_PASS';
-        setFeedback(`${state.teamNames[teamIdx]} won the Face-Off! Choose Play or Pass.`, 'success');
+        setFeedback(`${getTeamDisplayName(teamIdx)} won the Face-Off! Choose Play or Pass.`, 'success');
         renderGame();
       }
 
@@ -1868,7 +2428,7 @@
         state.strikes = 0;
         state.phase = 'PLAY';
         setFeedback(
-          `${state.teamNames[state.controllingTeam]} ${choice === 'PLAY' ? 'chose to PLAY' : 'takes control after PASS'}!`,
+          `${getTeamDisplayName(state.controllingTeam)} ${choice === 'PLAY' ? 'chose to PLAY' : 'takes control after PASS'}!`,
           'info'
         );
         renderGame();
@@ -1881,7 +2441,7 @@
         state.roundAwardedPoints = awardedPts;
         state.scores[winnerTeamIdx] += awardedPts;
         AudioFX.win();
-        setFeedback(`${state.teamNames[winnerTeamIdx]} wins the round (+${awardedPts})!`, 'success');
+        setFeedback(`${getTeamDisplayName(winnerTeamIdx)} wins the round (+${awardedPts})!`, 'success');
         renderGame();
       }
 
@@ -1896,16 +2456,14 @@
           state.faceOffResults[t] = 'miss';
           showStrikeOverlay(1);
 
-          // If other team already got an answer on the board, they win Face-Off!
           if (typeof state.faceOffResults[other] === 'number') {
-            setFeedback(`${state.teamNames[t]} missed! ${state.teamNames[other]} wins Face-Off!`, 'warn');
+            setFeedback(`${getTeamDisplayName(t)} missed! ${getTeamDisplayName(other)} wins Face-Off!`, 'warn');
             setTimeout(() => {
               if (state.phase === 'FACE_OFF') awardFaceOffWinner(other);
             }, 650);
           } else {
-            // Switch to other team for Face-Off
             state.faceOffActiveTeam = other;
-            setFeedback(customMessage || `${state.teamNames[t]} missed! ${state.teamNames[other]}'s turn in Face-Off.`, 'error');
+            setFeedback(customMessage || `${getTeamDisplayName(t)} missed! ${getTeamDisplayName(other)}'s turn in Face-Off.`, 'error');
             renderGame();
           }
           return;
@@ -1918,7 +2476,7 @@
           if (strikesNow >= 3) {
             state.phase = 'STEAL';
             state.stealingTeam = state.controllingTeam === 0 ? 1 : 0;
-            setFeedback(`3 STRIKES! ${state.teamNames[state.stealingTeam]} gets ONE guess to STEAL ${state.roundBank} pts!`, 'warn');
+            setFeedback(`3 STRIKES! ${getTeamDisplayName(state.stealingTeam)} gets ONE guess to STEAL ${state.roundBank} pts!`, 'warn');
             renderGame();
             showStrikeOverlay(3);
           } else {
@@ -1931,12 +2489,11 @@
 
         if (state.phase === 'STEAL') {
           showStrikeOverlay(1, () => {
-            // Keep bank with original controlling team
             if (state.phase === 'STEAL') {
               finishRound(state.controllingTeam, state.roundBank);
             }
           });
-          setFeedback(`${state.teamNames[state.stealingTeam]} missed the steal! ${state.teamNames[state.controllingTeam]} keeps ${state.roundBank} pts!`, 'error');
+          setFeedback(`${getTeamDisplayName(state.stealingTeam)} missed the steal! ${getTeamDisplayName(state.controllingTeam)} keeps ${state.roundBank} pts!`, 'error');
           renderGame();
         }
       }
@@ -1957,7 +2514,6 @@
         AudioFX.flip();
         setTimeout(() => AudioFX.ding(), 130);
 
-        // ROUND_OVER: host revealing remaining answers (no bank change)
         if (state.phase === 'ROUND_OVER') {
           setFeedback(`Revealed #${idx + 1}: ${answer.text} (${answer.points})`, 'info');
           renderGame();
@@ -1972,16 +2528,14 @@
           const other = t === 0 ? 1 : 0;
           state.faceOffResults[t] = idx;
 
-          // Sudden Death: #1 answer ends round immediately
           if (round.type === 'sudden_death') {
             renderGame();
             setTimeout(() => finishRound(t, state.roundBank), 550);
             return;
           }
 
-          // #1 Answer wins Face-Off immediately!
           if (idx === 0) {
-            setFeedback(`#1 ANSWER! ${answer.text} (+${ptsEarned}) — ${state.teamNames[t]} wins Face-Off!`, 'success');
+            setFeedback(`#1 ANSWER! ${answer.text} (+${ptsEarned}) — ${getTeamDisplayName(t)} wins Face-Off!`, 'success');
             renderGame();
             setTimeout(() => {
               if (state.phase === 'FACE_OFF') awardFaceOffWinner(t);
@@ -1989,11 +2543,10 @@
             return;
           }
 
-          // If other team already went in Face-Off
           if (state.faceOffResults[other] !== null) {
             const otherRes = state.faceOffResults[other];
             const winner = (otherRes === 'miss' || idx < otherRes) ? t : other;
-            setFeedback(`${answer.text} (+${ptsEarned}) — ${state.teamNames[winner]} had the top answer!`, 'success');
+            setFeedback(`${answer.text} (+${ptsEarned}) — ${getTeamDisplayName(winner)} had the top answer!`, 'success');
             renderGame();
             setTimeout(() => {
               if (state.phase === 'FACE_OFF') awardFaceOffWinner(winner);
@@ -2001,15 +2554,13 @@
             return;
           }
 
-          // Otherwise, give the other team a chance to beat this rank
           state.faceOffActiveTeam = other;
-          setFeedback(`#${idx + 1} ${answer.text} (+${ptsEarned})! ${state.teamNames[other]}'s turn to top it.`, 'success');
+          setFeedback(`#${idx + 1} ${answer.text} (+${ptsEarned})! ${getTeamDisplayName(other)}'s turn to top it.`, 'success');
           renderGame();
           return;
         }
 
         if (state.phase === 'PLAY_OR_PASS') {
-          // If host clicks a tile during Play/Pass, add to bank safely
           state.roundBank += ptsEarned;
           renderGame();
           return;
@@ -2029,9 +2580,8 @@
         }
 
         if (state.phase === 'STEAL') {
-          // Authentic Family Feud: successful steal takes the accumulated bank
           const stolenAmt = state.roundBank > 0 ? state.roundBank : ptsEarned;
-          setFeedback(`STOLEN! #${idx + 1} ${answer.text} — ${state.teamNames[state.stealingTeam]} steals ${stolenAmt} pts!`, 'success');
+          setFeedback(`STOLEN! #${idx + 1} ${answer.text} — ${getTeamDisplayName(state.stealingTeam)} steals ${stolenAmt} pts!`, 'success');
           renderGame();
           setTimeout(() => {
             if (state.phase === 'STEAL') finishRound(state.stealingTeam, stolenAmt);
@@ -2090,7 +2640,6 @@
 
       function goToNextRound() {
         const pack = currentPack();
-        // If tied at or above goal score and there is a sudden death round, jump straight to it!
         const sdIdx = pack.rounds.findIndex((r) => r.type === 'sudden_death');
         if (isTiedAtGoal() && sdIdx >= 0 && state.roundIndex !== sdIdx) {
           initRound(sdIdx);
@@ -2111,12 +2660,14 @@
       }
 
       /* =========================================================================
-         10. RENDER MAIN GAMEPLAY SCREEN
+         10. RENDER FAMILY FEUD MAIN SCREEN (RED vs. BLUE BUZZER STYLING)
          ========================================================================= */
       function renderGame() {
         const pack = currentPack();
         const round = currentRound();
         const multLabel = round.multiplier === 1 ? 'SINGLE (1×)' : round.multiplier === 2 ? 'DOUBLE (2×)' : `TRIPLE (${round.multiplier}×)`;
+        const t0Name = getTeamDisplayName(0);
+        const t1Name = getTeamDisplayName(1);
 
         els.roundBadge.textContent = `${round.title.toUpperCase()} • ${multLabel}`;
         els.packTitleBadge.textContent = pack.name;
@@ -2124,18 +2675,17 @@
         els.multiplierPill.textContent = `${round.multiplier}×`;
         els.questionText.textContent = round.question;
 
-        // Target labels & scores
         document.querySelectorAll('.target-score-label').forEach((el) => {
           el.textContent = String(state.targetScore);
         });
-        els.team1NameDisplay.textContent = state.teamNames[0];
-        els.team2NameDisplay.textContent = state.teamNames[1];
+        els.team1NameDisplay.textContent = t0Name;
+        els.team2NameDisplay.textContent = t1Name;
         els.team1ScoreDisplay.textContent = String(state.scores[0]);
         els.team2ScoreDisplay.textContent = String(state.scores[1]);
         els.team1ProgressBar.style.width = `${Math.min(100, Math.round((state.scores[0] / state.targetScore) * 100))}%`;
         els.team2ProgressBar.style.width = `${Math.min(100, Math.round((state.scores[1] / state.targetScore) * 100))}%`;
 
-        // Active team glow & role badges
+        // Active team strong Red or Blue highlight
         const teamRoles = ['', ''];
         const teamActive = [false, false];
 
@@ -2157,38 +2707,43 @@
           teamRoles[state.roundWinner] = 'ROUND WINNER';
         }
 
+        els.team1Card.classList.toggle('team-red-active', teamActive[0]);
+        els.team2Card.classList.toggle('team-blue-active', teamActive[1]);
+
         [0, 1].forEach((i) => {
-          const card = i === 0 ? els.team1Card : els.team2Card;
           const badge = i === 0 ? els.team1RoleBadge : els.team2RoleBadge;
-          card.classList.toggle('team-card-active', teamActive[i]);
           badge.textContent = teamRoles[i];
           if (!teamRoles[i]) {
-            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5';
-          } else if (state.phase === 'STEAL' && i === state.stealingTeam) {
-            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5 bg-red-600 text-white';
+            badge.className = 'block min-h-[1.35rem] px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1';
           } else if (teamActive[i]) {
-            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5 bg-gold-400 text-stage-950';
+            badge.className = i === 0
+              ? 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1 bg-red-500 text-white shadow-[0_0_12px_rgba(239,68,68,0.75)]'
+              : 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1 bg-blue-500 text-white shadow-[0_0_12px_rgba(59,130,246,0.75)]';
           } else {
-            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5 bg-stage-800 text-blue-200';
+            badge.className = 'inline-block min-h-[1.35rem] px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1 bg-stage-800 text-blue-200';
           }
         });
 
-        // Header Final Feud shortcut when goal reached (and not tied)
         els.headerFinalFeudBtn.classList.toggle('hidden', !hasReachedGoal() || isTiedAtGoal());
 
-        // Phase Pill
+        const activePlayCls = state.controllingTeam === 0
+          ? 'bg-red-600/55 border-red-300 text-white'
+          : 'bg-blue-600/55 border-blue-300 text-white';
+        const activeStealCls = state.stealingTeam === 0
+          ? 'bg-red-600/75 border-red-200 text-white'
+          : 'bg-blue-600/75 border-blue-200 text-white';
+
         const pillMap = {
-          FACE_OFF: { text: 'FACE-OFF', cls: 'bg-blue-600/45 border-blue-300/60 text-blue-100' },
+          FACE_OFF: { text: 'FACE-OFF', cls: 'bg-gold-400/20 border-gold-300 text-gold-200' },
           PLAY_OR_PASS: { text: 'PLAY OR PASS', cls: 'bg-amber-500/30 border-gold-400 text-gold-300' },
-          PLAY: { text: `PLAYING • ${state.teamNames[state.controllingTeam].toUpperCase()}`, cls: 'bg-emerald-600/40 border-emerald-300/60 text-emerald-100' },
-          STEAL: { text: `STEAL ATTEMPT • ${state.teamNames[state.stealingTeam].toUpperCase()}`, cls: 'bg-red-600/65 border-red-300 text-white' },
+          PLAY: { text: `PLAYING • ${getTeamDisplayName(state.controllingTeam).toUpperCase()}`, cls: activePlayCls },
+          STEAL: { text: `STEAL ATTEMPT • ${getTeamDisplayName(state.stealingTeam).toUpperCase()}`, cls: activeStealCls },
           ROUND_OVER: { text: 'ROUND COMPLETE', cls: 'bg-gold-400/30 border-gold-300 text-gold-200' }
         };
         const pm = pillMap[state.phase];
         els.phasePill.textContent = pm.text;
         els.phasePill.className = `px-2.5 py-0.5 rounded-full border font-display text-xs lg:text-sm uppercase tracking-wider font-semibold ${pm.cls}`;
 
-        // Strike slots
         els.strikeTracker.querySelectorAll('[data-strike-slot]').forEach((slot) => {
           const n = parseInt(slot.dataset.strikeSlot, 10);
           const lit = n <= state.strikes;
@@ -2197,7 +2752,6 @@
             : 'w-7 h-7 rounded bg-stage-950 border border-red-500/35 flex items-center justify-center font-display font-bold text-lg text-red-500/20';
         });
 
-        // Input enabled state
         const inputDisabled = state.phase === 'PLAY_OR_PASS' || state.phase === 'ROUND_OVER';
         els.guessInput.disabled = inputDisabled;
         els.submitGuessBtn.disabled = inputDisabled;
@@ -2213,20 +2767,28 @@
         const bar = els.phaseActionBar;
         const round = currentRound();
         const hasUnrevealed = state.revealed.some((r) => !r);
+        const t0 = escapeHtml(getTeamDisplayName(0));
+        const t1 = escapeHtml(getTeamDisplayName(1));
 
         if (state.phase === 'FACE_OFF') {
-          const t0 = escapeHtml(state.teamNames[0]);
-          const t1 = escapeHtml(state.teamNames[1]);
           bar.innerHTML = `
             <div class="flex items-center gap-2 text-xs lg:text-sm text-blue-100">
               <span class="font-semibold text-gold-300 uppercase tracking-wider font-display">Buzzing:</span>
-              <button type="button" data-fo-turn="0" class="px-2.5 py-1 rounded-lg font-semibold cursor-pointer border ${state.faceOffActiveTeam === 0 ? 'bg-gold-400 text-stage-950 border-yellow-200' : 'bg-stage-800 text-blue-100 border-blue-400/35 hover:bg-stage-700'}">${t0}</button>
-              <button type="button" data-fo-turn="1" class="px-2.5 py-1 rounded-lg font-semibold cursor-pointer border ${state.faceOffActiveTeam === 1 ? 'bg-gold-400 text-stage-950 border-yellow-200' : 'bg-stage-800 text-blue-100 border-blue-400/35 hover:bg-stage-700'}">${t1}</button>
+              <button type="button" data-fo-turn="0" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold cursor-pointer border transition ${state.faceOffActiveTeam === 0 ? 'bg-red-600 text-white border-red-200 shadow-[0_0_14px_rgba(239,68,68,0.65)]' : 'bg-red-950/60 text-red-200 border-red-500/45 hover:bg-red-900/70'}">
+                ${buzzerIconSvg(0, 'w-3.5 h-3.5')}<span>${t0}</span>
+              </button>
+              <button type="button" data-fo-turn="1" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold cursor-pointer border transition ${state.faceOffActiveTeam === 1 ? 'bg-blue-600 text-white border-blue-200 shadow-[0_0_14px_rgba(59,130,246,0.65)]' : 'bg-blue-950/60 text-blue-200 border-blue-500/45 hover:bg-blue-900/70'}">
+                ${buzzerIconSvg(1, 'w-3.5 h-3.5')}<span>${t1}</span>
+              </button>
             </div>
             <div class="flex items-center gap-2 text-xs">
-              <span class="text-blue-200/75 hidden lg:inline">Or award Face-Off directly:</span>
-              <button type="button" data-fo-win="0" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/45 text-gold-300 font-semibold cursor-pointer">${t0} Wins</button>
-              <button type="button" data-fo-win="1" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/45 text-gold-300 font-semibold cursor-pointer">${t1} Wins</button>
+              <span class="text-blue-200/75 hidden lg:inline">Award Face-Off:</span>
+              <button type="button" data-fo-win="0" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-700/90 hover:bg-red-600 border border-red-300/75 text-white font-semibold cursor-pointer transition">
+                ${buzzerIconSvg(0, 'w-3.5 h-3.5')}<span>${t0} Won</span>
+              </button>
+              <button type="button" data-fo-win="1" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-700/90 hover:bg-blue-600 border border-blue-300/75 text-white font-semibold cursor-pointer transition">
+                ${buzzerIconSvg(1, 'w-3.5 h-3.5')}<span>${t1} Won</span>
+              </button>
             </div>
           `;
           bar.querySelectorAll('[data-fo-turn]').forEach((b) => {
@@ -2243,18 +2805,27 @@
         }
 
         if (state.phase === 'PLAY_OR_PASS') {
-          const winnerName = escapeHtml(state.teamNames[state.faceOffWinner]);
-          const otherName = escapeHtml(state.teamNames[state.faceOffWinner === 0 ? 1 : 0]);
+          const w = state.faceOffWinner;
+          const o = w === 0 ? 1 : 0;
+          const winnerName = escapeHtml(getTeamDisplayName(w));
+          const otherName = escapeHtml(getTeamDisplayName(o));
+          const playCls = w === 0
+            ? 'bg-red-600 hover:bg-red-500 border-red-200'
+            : 'bg-blue-600 hover:bg-blue-500 border-blue-200';
+          const passCls = o === 0
+            ? 'bg-red-800/90 hover:bg-red-700 border-red-300'
+            : 'bg-blue-800/90 hover:bg-blue-700 border-blue-300';
+
           bar.innerHTML = `
             <div class="font-display text-base lg:text-lg uppercase tracking-wide text-gold-300 font-bold">
               ${winnerName} won the Face-Off! Play or Pass?
             </div>
             <div class="flex items-center gap-2.5">
-              <button type="button" id="btnPlayBoard" class="px-5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 border-2 border-emerald-300 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
-                Play (${winnerName})
+              <button type="button" id="btnPlayBoard" class="inline-flex items-center gap-1.5 px-5 py-1.5 rounded-lg border-2 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer ${playCls}">
+                ${buzzerIconSvg(w, 'w-4 h-4')}<span>Play (${winnerName})</span>
               </button>
-              <button type="button" id="btnPassBoard" class="px-5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 border-2 border-yellow-300 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
-                Pass to ${otherName}
+              <button type="button" id="btnPassBoard" class="inline-flex items-center gap-1.5 px-5 py-1.5 rounded-lg border-2 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer ${passCls}">
+                ${buzzerIconSvg(o, 'w-4 h-4')}<span>Pass to ${otherName}</span>
               </button>
             </div>
           `;
@@ -2264,12 +2835,14 @@
         }
 
         if (state.phase === 'PLAY') {
-          const ctrlName = escapeHtml(state.teamNames[state.controllingTeam]);
+          const ctrlName = escapeHtml(getTeamDisplayName(state.controllingTeam));
+          const ctrlColor = state.controllingTeam === 0 ? 'text-red-300' : 'text-blue-300';
           const leftCount = state.revealed.filter((r) => !r).length;
           bar.innerHTML = `
-            <div class="text-xs lg:text-sm text-blue-100">
-              <span class="font-display text-gold-300 uppercase tracking-wider font-bold text-sm lg:text-base">${ctrlName}</span>
-              is playing the board • <strong class="text-white">${leftCount}</strong> answer${leftCount === 1 ? '' : 's'} left • <strong class="text-red-300">${3 - state.strikes}</strong> strike${3 - state.strikes === 1 ? '' : 's'} remaining
+            <div class="text-xs lg:text-sm text-blue-100 flex items-center gap-1.5">
+              ${buzzerIconSvg(state.controllingTeam, 'w-4 h-4')}
+              <span class="font-display uppercase tracking-wider font-bold text-sm lg:text-base ${ctrlColor}">${ctrlName}</span>
+              <span>is playing • <strong class="text-white">${leftCount}</strong> left • <strong class="text-red-300">${3 - state.strikes}</strong> strike${3 - state.strikes === 1 ? '' : 's'} remaining</span>
             </div>
             <div class="text-xs text-blue-200/75 hidden sm:block">
               Click any tile or press <kbd class="px-1 rounded bg-stage-800 border border-blue-400/30 text-gold-300">1–${round.answers.length}</kbd>
@@ -2279,11 +2852,13 @@
         }
 
         if (state.phase === 'STEAL') {
-          const stealName = escapeHtml(state.teamNames[state.stealingTeam]);
-          const origName = escapeHtml(state.teamNames[state.controllingTeam]);
+          const stealName = escapeHtml(getTeamDisplayName(state.stealingTeam));
+          const origName = escapeHtml(getTeamDisplayName(state.controllingTeam));
+          const stealColor = state.stealingTeam === 0 ? 'text-red-300' : 'text-blue-300';
           bar.innerHTML = `
-            <div class="font-display text-base lg:text-lg uppercase tracking-wide text-red-200 font-bold">
-              ⚡ ${stealName} — ONE GUESS TO STEAL ${state.roundBank} PTS!
+            <div class="font-display text-base lg:text-lg uppercase tracking-wide font-bold flex items-center gap-2 ${stealColor}">
+              ${buzzerIconSvg(state.stealingTeam, 'w-5 h-5')}
+              <span>⚡ ${stealName} — ONE GUESS TO STEAL ${state.roundBank} PTS!</span>
             </div>
             <div class="text-xs text-blue-200/85">
               Right = Steal Bank • Wrong = ${origName} Keeps Bank
@@ -2293,7 +2868,7 @@
         }
 
         // ROUND_OVER
-        const winName = state.roundWinner !== null ? escapeHtml(state.teamNames[state.roundWinner]) : '';
+        const winName = state.roundWinner !== null ? escapeHtml(getTeamDisplayName(state.roundWinner)) : '';
         const goalMet = hasReachedGoal();
         const tied = isTiedAtGoal();
         const pack = currentPack();
@@ -2322,7 +2897,6 @@
         const totalAns = round.answers.length;
         const grid = els.boardGrid;
 
-        // Sudden Death 1-answer dramatic centered board
         if (totalAns === 1) {
           grid.className = 'flex-1 min-h-0 flex items-center justify-center p-6 rounded-2xl gold-frame bg-stage-950/90';
           const existing = grid.querySelector('[data-tile-index="0"]');
@@ -2336,13 +2910,10 @@
           return;
         }
 
-        // Classic 8-slot 2-column × 4-row board (Col 1: 1-4, Col 2: 5-8)
         grid.className = 'flex-1 min-h-0 grid grid-cols-2 grid-rows-4 gap-2.5 lg:gap-3 p-2.5 lg:p-3 rounded-2xl gold-frame bg-stage-950/90';
         const sig = `${state.selectedPackId}-${state.roundIndex}-${totalAns}`;
         if (grid.dataset.roundSignature !== sig) {
           grid.dataset.roundSignature = sig;
-          // Fill row-major so visual columns are 1-4 on left and 5-8 on right:
-          // Row 0: [0, 4], Row 1: [1, 5], Row 2: [2, 6], Row 3: [3, 7]
           const slotOrder = [0, 4, 1, 5, 2, 6, 3, 7];
           grid.innerHTML = slotOrder.map((idx) => {
             if (idx < totalAns) {
@@ -2375,13 +2946,11 @@
           <button type="button" data-tile-index="${idx}" aria-pressed="false" aria-label="Reveal answer ${idx + 1}"
             class="tile-scene ${sizeClass} block text-left cursor-pointer bg-transparent border-0 p-0">
             <div data-tile-card="${idx}" class="tile-card">
-              <!-- Front Face (Numbered) -->
               <div class="tile-face tile-front flex items-center justify-center">
                 <div class="tile-number-badge w-12 h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center font-display font-bold text-2xl lg:text-3xl text-gold-300">
                   ${idx + 1}
                 </div>
               </div>
-              <!-- Back Face (Revealed Answer + Gold Points Box) -->
               <div class="tile-face tile-back flex items-stretch justify-between">
                 <div class="flex-1 flex items-center gap-2.5 px-3.5 lg:px-4 min-w-0">
                   <span class="font-display text-gold-400/75 font-bold text-sm lg:text-base shrink-0">${idx + 1}.</span>
@@ -2511,7 +3080,7 @@
       function renderFinalFeud() {
         const pack = currentPack();
         const sub = state.ff.subPhase;
-        els.ffTeamSubtitle.textContent = `${state.teamNames[state.ff.playingTeam]} playing for 200+ Points! • ${pack.name}`;
+        els.ffTeamSubtitle.textContent = `${getTeamDisplayName(state.ff.playingTeam)} playing for 200+ Points! • ${pack.name}`;
 
         const badgeLabels = {
           FF_P1: 'PLAYER 1 (20s)',
@@ -2667,7 +3236,6 @@
       }
 
       function proceedToFFReveal() {
-        // Validate any remaining duplicates before proceeding
         let firstDupIdx = -1;
         for (let i = 0; i < 5; i++) {
           if (checkP2RowDuplicate(i, false)) {
@@ -2712,7 +3280,6 @@
             textArr[idx] = true;
             AudioFX.flip();
           } else if (!ptsArr[idx]) {
-            // Clicking already-revealed answer also reveals its points for effortless hosting
             ptsArr[idx] = true;
             if (scoredArr[idx].points > 0) AudioFX.ding();
             else AudioFX.buzzer();
@@ -2737,11 +3304,8 @@
           state.ff.p2RevealedPts[i] = true;
         }
         const total = computeRevealedFFTotal();
-        if (total >= 200) {
-          AudioFX.win();
-        } else {
-          AudioFX.ding();
-        }
+        if (total >= 200) AudioFX.win();
+        else AudioFX.ding();
         renderFFRevealBoard();
       }
 
@@ -2757,7 +3321,6 @@
 
           return `
             <div class="grid grid-cols-12 gap-3 items-stretch">
-              <!-- Player 1 Cell -->
               <div class="col-span-5 flex items-stretch gap-1.5">
                 <button type="button" data-ff-rev="1:${idx}:text"
                   class="flex-1 rounded-lg px-3.5 flex items-center justify-between font-display text-lg lg:text-xl uppercase tracking-wide cursor-pointer transition border-2 ${p1T ? 'bg-stage-800 border-gold-400 text-white' : 'bg-stage-900 hover:bg-stage-800 border-blue-400/40 text-blue-300/65'}">
@@ -2769,13 +3332,11 @@
                 </button>
               </div>
 
-              <!-- Question Number + Short Label -->
               <div class="col-span-2 rounded-lg bg-stage-900/75 border border-blue-400/25 px-2 flex flex-col items-center justify-center text-center">
                 <span class="font-display text-xs uppercase tracking-widest text-gold-300 font-bold">Q${idx + 1}</span>
                 <span class="text-[11px] text-blue-200/80 line-clamp-2 leading-tight">${escapeHtml(q.question)}</span>
               </div>
 
-              <!-- Player 2 Cell -->
               <div class="col-span-5 flex items-stretch gap-1.5">
                 <button type="button" data-ff-rev="2:${idx}:text"
                   class="flex-1 rounded-lg px-3.5 flex items-center justify-between font-display text-lg lg:text-xl uppercase tracking-wide cursor-pointer transition border-2 ${p2T ? 'bg-stage-800 border-gold-400 text-white' : 'bg-stage-900 hover:bg-stage-800 border-blue-400/40 text-blue-300/65'}">
@@ -2808,12 +3369,12 @@
         if (total >= 200) {
           els.ffResultBanner.classList.remove('hidden');
           els.ffResultBanner.className = 'rounded-xl px-5 py-2.5 text-center font-display uppercase tracking-wider font-bold text-xl lg:text-2xl shrink-0 bg-gradient-to-r from-amber-500 via-gold-300 to-amber-500 text-stage-950 shadow-[0_0_32px_rgba(250,204,21,0.65)] win-pulse';
-          els.ffResultBanner.textContent = `🎉 GRAND CHAMPIONS! ${state.teamNames[state.ff.playingTeam].toUpperCase()} WINS FINAL FEUD WITH ${total} POINTS! 🎉`;
+          els.ffResultBanner.textContent = `🎉 GRAND CHAMPIONS! ${getTeamDisplayName(state.ff.playingTeam).toUpperCase()} WINS FINAL FEUD WITH ${total} POINTS! 🎉`;
           if (!state.ff.winCelebrated) {
             state.ff.winCelebrated = true;
             AudioFX.win();
             launchConfetti();
-            announce(`Grand Champions! ${state.teamNames[state.ff.playingTeam]} wins Final Feud with ${total} points!`);
+            announce(`Grand Champions! ${getTeamDisplayName(state.ff.playingTeam)} wins Final Feud with ${total} points!`);
           }
         } else if (allDone) {
           els.ffResultBanner.classList.remove('hidden');
@@ -2825,7 +3386,125 @@
       }
 
       /* =========================================================================
-         12. EDIT QUESTIONS JSON MODAL (NATIVE <dialog> + SAFARI FALLBACK)
+         12. EPIC BUZZER SCOREBOARD (BOX TRIVIA MODE)
+         ========================================================================= */
+      function stopBuzzerClock() {
+        if (state.buzzer.clockHandle) {
+          clearInterval(state.buzzer.clockHandle);
+          state.buzzer.clockHandle = null;
+        }
+        state.buzzer.clockRunning = false;
+      }
+
+      function renderBuzzerClock() {
+        const sec = state.buzzer.clockSec;
+        els.bzClockDisplay.textContent = String(sec);
+        els.bzClockDisplay.classList.toggle('text-red-400', sec <= 5);
+        els.bzClockDisplay.classList.toggle('text-gold-300', sec > 5);
+        els.bzClockBar.style.width = `${Math.round((sec / 15) * 100)}%`;
+      }
+
+      function startBuzzerClock() {
+        AudioFX.unlock();
+        if (state.buzzer.clockRunning || state.buzzer.clockSec <= 0) return;
+        state.buzzer.clockRunning = true;
+        AudioFX.tick();
+        state.buzzer.clockHandle = setInterval(() => {
+          state.buzzer.clockSec = Math.max(0, state.buzzer.clockSec - 1);
+          renderBuzzerClock();
+          if (state.buzzer.clockSec === 0) {
+            stopBuzzerClock();
+            AudioFX.buzzer();
+            announce('Shot clock expired!');
+          } else if (state.buzzer.clockSec <= 5) {
+            AudioFX.tick();
+          }
+        }, 1000);
+      }
+
+      function pauseBuzzerClock() {
+        stopBuzzerClock();
+      }
+
+      function resetBuzzerClock() {
+        stopBuzzerClock();
+        state.buzzer.clockSec = 15;
+        renderBuzzerClock();
+      }
+
+      function setBuzzerFirst(teamIdx) {
+        AudioFX.unlock();
+        state.buzzer.highlightedTeam = teamIdx;
+        AudioFX.buzzIn(teamIdx);
+        triggerScreenBorderFlash(teamIdx);
+        renderBuzzerScoreboard();
+        announce(`${getTeamDisplayName(teamIdx)} buzzed first!`);
+      }
+
+      function clearBuzzerHighlight() {
+        state.buzzer.highlightedTeam = null;
+        renderBuzzerScoreboard();
+      }
+
+      function adjustBuzzerScore(teamIdx, delta) {
+        AudioFX.unlock();
+        state.buzzer.scores[teamIdx] = Math.max(0, state.buzzer.scores[teamIdx] + delta);
+        if (delta > 0) AudioFX.ding();
+        else AudioFX.tick();
+        renderBuzzerScoreboard();
+      }
+
+      function resetBuzzerScores() {
+        AudioFX.unlock();
+        state.buzzer.scores = [0, 0];
+        state.buzzer.highlightedTeam = null;
+        resetBuzzerClock();
+        AudioFX.flip();
+        renderBuzzerScoreboard();
+        announce('Buzzer scoreboard scores reset to zero.');
+      }
+
+      function renderBuzzerScoreboard() {
+        const t0Name = getTeamDisplayName(0);
+        const t1Name = getTeamDisplayName(1);
+        const hi = state.buzzer.highlightedTeam;
+
+        els.bzTeam1Name.textContent = t0Name;
+        els.bzTeam2Name.textContent = t1Name;
+        els.bzTeam1Score.textContent = String(state.buzzer.scores[0]);
+        els.bzTeam2Score.textContent = String(state.buzzer.scores[1]);
+
+        els.bzTeam1Card.classList.toggle('team-red-active', hi === 0);
+        els.bzTeam2Card.classList.toggle('team-blue-active', hi === 1);
+
+        // Subtle tinted perimeter ring while a team holds the buzz
+        els.buzzerScreen.classList.toggle('ring-4', hi !== null);
+        els.buzzerScreen.classList.toggle('ring-inset', hi !== null);
+        els.buzzerScreen.classList.toggle('ring-red-500/85', hi === 0);
+        els.buzzerScreen.classList.toggle('ring-blue-500/85', hi === 1);
+
+        if (hi === 0) {
+          els.buzzerCalloutBanner.className = 'rounded-xl bg-gradient-to-r from-red-800 via-red-600 to-red-800 border-2 border-red-200 px-5 py-2.5 flex items-center justify-between gap-4 shrink-0 shadow-[0_0_32px_rgba(239,68,68,0.65)] transition-all';
+          els.buzzerCalloutText.className = 'font-display uppercase tracking-wider font-bold text-xl lg:text-2xl text-white flex items-center gap-2.5 mx-auto';
+          els.buzzerCalloutText.innerHTML = `${buzzerIconSvg(0, 'w-6 h-6')}<span>${escapeHtml(t0Name)} BUZZED FIRST! — YOUR ANSWER!</span>`;
+          els.buzzerClearBannerBtn.classList.remove('hidden');
+        } else if (hi === 1) {
+          els.buzzerCalloutBanner.className = 'rounded-xl bg-gradient-to-r from-blue-800 via-blue-600 to-blue-800 border-2 border-blue-200 px-5 py-2.5 flex items-center justify-between gap-4 shrink-0 shadow-[0_0_32px_rgba(59,130,246,0.65)] transition-all';
+          els.buzzerCalloutText.className = 'font-display uppercase tracking-wider font-bold text-xl lg:text-2xl text-white flex items-center gap-2.5 mx-auto';
+          els.buzzerCalloutText.innerHTML = `${buzzerIconSvg(1, 'w-6 h-6')}<span>${escapeHtml(t1Name)} BUZZED FIRST! — YOUR ANSWER!</span>`;
+          els.buzzerClearBannerBtn.classList.remove('hidden');
+        } else {
+          els.buzzerCalloutBanner.className = 'gold-frame rounded-xl bg-stage-900/95 px-5 py-2.5 flex items-center justify-between gap-4 shrink-0 transition-all';
+          els.buzzerCalloutText.className = 'font-display uppercase tracking-wider font-bold text-lg lg:text-2xl text-gold-300 mx-auto text-center';
+          els.buzzerCalloutText.textContent = 'READY FOR TRIVIA — HIT RED OR BLUE BUZZER!';
+          els.buzzerClearBannerBtn.classList.add('hidden');
+        }
+
+        renderBuzzerClock();
+      }
+
+      /* =========================================================================
+         13. EDIT QUESTIONS JSON MODAL (NATIVE <dialog> + SAFARI FALLBACK)
          ========================================================================= */
       function openJsonModal() {
         els.jsonTextarea.value = JSON.stringify(state.packs, null, 2);
@@ -2849,9 +3528,7 @@
           state.isCustomPacks = true;
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-          } catch (e) {
-            // Storage quota / private mode fallback
-          }
+          } catch (e) {}
           els.jsonSuccessMsg.textContent = 'Custom question packs saved!';
           els.jsonSuccessMsg.classList.remove('hidden');
           renderSetup();
@@ -2882,7 +3559,6 @@
         }
       }
 
-      // Safari fallback for closedby="any" light-dismiss
       if (!('closedBy' in HTMLDialogElement.prototype)) {
         let pressedOutside = false;
         const isOutside = (e, dialog) => {
@@ -2898,9 +3574,9 @@
       }
 
       /* =========================================================================
-         13. EVENT BINDINGS & GLOBAL HOTKEYS
+         14. EVENT BINDINGS & GLOBAL HOTKEYS
          ========================================================================= */
-      // Sound toggles (all screens)
+      // Shared Sound Toggles
       document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
           AudioFX.unlock();
@@ -2910,7 +3586,30 @@
         });
       });
 
-      // Setup Pack Selection
+      // Shared Team Name Live Sync (Hub <-> Family Feud Setup <-> All Boards)
+      document.querySelectorAll('[data-team-input]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const idx = parseInt(inp.dataset.teamInput, 10);
+          state.teamNames[idx] = inp.value;
+          syncTeamInputs(inp);
+        });
+      });
+
+      // Hub Launchers
+      els.launchFeudBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.tick();
+        showScreen('SETUP');
+      });
+      els.launchBuzzerBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.tick();
+        showScreen('BUZZER');
+      });
+
+      // Setup Navigation & Controls
+      els.setupBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+      els.setupToBuzzerBtn.addEventListener('click', () => showScreen('BUZZER'));
       els.packBtnEve.addEventListener('click', () => {
         state.selectedPackId = 'eve';
         renderSetup();
@@ -2919,19 +3618,20 @@
         state.selectedPackId = 'day';
         renderSetup();
       });
-
       els.startGameBtn.addEventListener('click', startNewGame);
       els.setupEditJsonBtn.addEventListener('click', openJsonModal);
       els.gameEditJsonBtn.addEventListener('click', openJsonModal);
 
-      // Modal buttons
+      // Modal Controls
       els.closeJsonModalX.addEventListener('click', () => els.jsonModal.close());
       els.cancelJsonBtn.addEventListener('click', () => els.jsonModal.close());
       els.saveJsonBtn.addEventListener('click', saveCustomJson);
       els.resetJsonBtn.addEventListener('click', resetDefaultJson);
 
-      // Game Navigation & Overrides
+      // Family Feud Game Controls
+      els.gameBackHubBtn.addEventListener('click', () => showScreen('HUB'));
       els.backToSetupBtn.addEventListener('click', () => showScreen('SETUP'));
+      els.ffBackHubBtn.addEventListener('click', () => showScreen('HUB'));
       els.ffBackToSetupBtn.addEventListener('click', () => showScreen('SETUP'));
       els.headerFinalFeudBtn.addEventListener('click', startFinalFeud);
 
@@ -2940,7 +3640,6 @@
       els.team2MinusBtn.addEventListener('click', () => adjustScore(1, -10));
       els.team2PlusBtn.addEventListener('click', () => adjustScore(1, 10));
 
-      // Guess Submission (native form submit + IME-safe Enter)
       els.guessForm.addEventListener('submit', (e) => {
         e.preventDefault();
         AudioFX.unlock();
@@ -2948,10 +3647,8 @@
       });
 
       els.guessInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          if (e.isComposing || e.keyCode === 229) {
-            e.preventDefault();
-          }
+        if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) {
+          e.preventDefault();
         }
       });
 
@@ -2960,7 +3657,7 @@
         triggerWrongAnswer();
       });
 
-      // Final Feud buttons
+      // Final Feud Controls
       els.ffP1StartBtn.addEventListener('click', startFFTimer);
       els.ffP1PauseBtn.addEventListener('click', pauseFFTimer);
       els.ffP1ResetBtn.addEventListener('click', () => resetFFTimer(20));
@@ -2975,9 +3672,26 @@
       els.ffRevealAllBtn.addEventListener('click', revealAllFFSlots);
       els.ffPlayAgainBtn.addEventListener('click', () => showScreen('SETUP'));
 
-      // Global Hotkeys (1-8 reveal tile, X wrong buzzer) when not in input/modal
+      // Epic Buzzer Scoreboard Controls
+      els.buzzerBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+      els.buzzerToFeudBtn.addEventListener('click', () => showScreen('SETUP'));
+      els.buzzerResetScoresBtn.addEventListener('click', resetBuzzerScores);
+      els.buzzerClearBannerBtn.addEventListener('click', clearBuzzerHighlight);
+      els.bzRedFirstBtn.addEventListener('click', () => setBuzzerFirst(0));
+      els.bzBlueFirstBtn.addEventListener('click', () => setBuzzerFirst(1));
+      els.bzClockStartBtn.addEventListener('click', startBuzzerClock);
+      els.bzClockPauseBtn.addEventListener('click', pauseBuzzerClock);
+      els.bzClockResetBtn.addEventListener('click', resetBuzzerClock);
+
+      document.querySelectorAll('[data-bz-score]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [teamStr, deltaStr] = btn.dataset.bzScore.split(':');
+          adjustBuzzerScore(parseInt(teamStr, 10), parseInt(deltaStr, 10));
+        });
+      });
+
+      // Global Hotkeys (Family Feud + Epic Buzzer Scoreboard)
       document.addEventListener('keydown', (e) => {
-        if (state.screen !== 'GAME') return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (els.jsonModal.open) return;
 
@@ -2986,26 +3700,45 @@
           return;
         }
 
-        if (e.key >= '1' && e.key <= '8') {
-          e.preventDefault();
-          AudioFX.unlock();
-          const idx = parseInt(e.key, 10) - 1;
-          if (idx < currentRound().answers.length) {
-            revealTileByIndex(idx, true);
+        if (state.screen === 'GAME') {
+          if (e.key >= '1' && e.key <= '8') {
+            e.preventDefault();
+            AudioFX.unlock();
+            const idx = parseInt(e.key, 10) - 1;
+            if (idx < currentRound().answers.length) {
+              revealTileByIndex(idx, true);
+            }
+            return;
+          }
+          if (e.key === 'x' || e.key === 'X') {
+            e.preventDefault();
+            AudioFX.unlock();
+            triggerWrongAnswer();
           }
           return;
         }
 
-        if (e.key === 'x' || e.key === 'X') {
-          e.preventDefault();
-          AudioFX.unlock();
-          triggerWrongAnswer();
+        if (state.screen === 'BUZZER') {
+          if (e.key === 'r' || e.key === 'R') {
+            e.preventDefault();
+            setBuzzerFirst(0);
+          } else if (e.key === 'b' || e.key === 'B') {
+            e.preventDefault();
+            setBuzzerFirst(1);
+          } else if (e.key === 'c' || e.key === 'C') {
+            e.preventDefault();
+            clearBuzzerHighlight();
+          } else if (e.key === ' ') {
+            e.preventDefault();
+            if (state.buzzer.clockRunning) pauseBuzzerClock();
+            else startBuzzerClock();
+          }
         }
       });
 
-      // Initial render
+      // Initial render (Game Night Launcher Hub)
       updateSoundButtons();
-      showScreen('SETUP');
+      showScreen('HUB');
     })();
   </script>
 </body>
