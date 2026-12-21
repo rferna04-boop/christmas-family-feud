@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christmas Game Night — Family Feud, Jeopardy!, Price Is Right &amp; Buzzer</title>
+  <title>Christmas Game Night — 6-in-1 Projector Edition</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308163a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ccircle cx='22' cy='34' r='11' fill='%23ef4444'/%3E%3Ccircle cx='42' cy='34' r='11' fill='%233b82f6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,6 +330,29 @@
       box-shadow: 0 0 24px rgba(239, 68, 68, 0.72), inset 0 0 16px rgba(254, 202, 202, 0.35);
     }
 
+    /* Wheel of Fortune Letter Tiles */
+    @keyframes wofPop {
+      0% { transform: scale(0.72) rotateY(70deg); }
+      60% { transform: scale(1.08) rotateY(-8deg); }
+      100% { transform: scale(1) rotateY(0deg); }
+    }
+    .wof-tile-blank {
+      background: linear-gradient(180deg, #0b1c47 0%, #050e29 100%);
+      border: 1.5px solid rgba(59, 130, 246, 0.28);
+    }
+    .wof-tile-hidden {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 2px solid #facc15;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .wof-tile-revealed {
+      background: linear-gradient(180deg, #ffffff 0%, #fef9c3 100%);
+      border: 2px solid #facc15;
+      color: #050d26;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45), inset 0 1px 0 #ffffff;
+      animation: wofPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
@@ -463,28 +486,28 @@
           </div>
         </div>
 
-        <!-- Four Mode Launcher Cards (Balanced 2x2 Grid, 16:9 No-Scroll Fit) -->
-        <div id="hubCardGrid" class="grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 gap-3 flex-1 min-h-0 max-h-[410px]">
+        <!-- Six Mode Launcher Cards (Balanced 3x2 Grid, 16:9 No-Scroll Fit) -->
+        <div id="hubCardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-2.5 lg:gap-3 flex-1 min-h-0 max-h-[430px]">
           <!-- Mode 1: Christmas Family Feud -->
           <button type="button" id="launchFeudBtn"
-            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer min-h-0">
+            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer min-h-0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
+                <span class="px-2 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
                   Full Game Show · 2 Holiday Packs
                 </span>
-                <span class="text-lg" aria-hidden="true">🎄</span>
+                <span class="text-base shrink-0" aria-hidden="true">🎄</span>
               </div>
-              <h2 class="font-display font-bold uppercase tracking-wide text-gold-300 group-hover:text-yellow-200"
-                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
+              <h2 class="font-display font-bold uppercase tracking-wide text-gold-300 group-hover:text-yellow-200 leading-tight"
+                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
                 Christmas Family Feud
               </h2>
-              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
-                Authentic Face-Off, Play or Pass, 1×/2×/3× multipliers, 3-strike Steal, Sudden Death &amp; Final Feud to 200.
+              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+                Face-Off, Play or Pass, 1×–3× multipliers, 3-strike Steal, Sudden Death &amp; Final Feud to 200.
               </p>
             </div>
-            <div class="pt-2 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+            <div class="pt-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
                 Open Family Feud →
               </span>
             </div>
@@ -492,24 +515,24 @@
 
           <!-- Mode 2: Christmas Jeopardy! -->
           <button type="button" id="launchJeopardyBtn"
-            class="group rounded-2xl border-2 border-blue-400/80 hover:border-gold-400 bg-gradient-to-b from-blue-900/75 via-stage-900/95 to-stage-950/95 hover:from-blue-800/80 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_24px_rgba(37,99,235,0.25)] min-h-0">
+            class="group rounded-2xl border-2 border-blue-400/80 hover:border-gold-400 bg-gradient-to-b from-blue-900/75 via-stage-900/95 to-stage-950/95 hover:from-blue-800/80 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.22)] min-h-0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/25 border border-gold-400/75 text-gold-300 text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
+                <span class="px-2 py-0.5 rounded-full bg-blue-500/25 border border-gold-400/75 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
                   Buzzer Trivia · 2 Holiday Packs
                 </span>
-                <span class="text-lg" aria-hidden="true">⭐</span>
+                <span class="text-base shrink-0" aria-hidden="true">⭐</span>
               </div>
-              <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300"
-                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
+              <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300 leading-tight"
+                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
                 Christmas Jeopardy!
               </h2>
-              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
-                5×5 holiday clue board, Daily Doubles, Double Jeopardy (2×), Final Jeopardy wagers &amp; Red vs. Blue buzzers.
+              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+                5×5 holiday clue board, Daily Doubles, Double Jeopardy (2×), Final Jeopardy wagers &amp; Red/Blue buzzers.
               </p>
             </div>
-            <div class="pt-2 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-900 border-2 border-gold-400 text-gold-300 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+            <div class="pt-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-900 border-2 border-gold-400 text-gold-300 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
                 Open Jeopardy! →
               </span>
             </div>
@@ -517,52 +540,102 @@
 
           <!-- Mode 3: The Price Is Right: Holiday Edition -->
           <button type="button" id="launchPriceBtn"
-            class="group rounded-2xl border-2 border-emerald-400/80 hover:border-gold-400 bg-gradient-to-b from-emerald-950/80 via-stage-900/95 to-stage-950/95 hover:from-emerald-900/80 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_24px_rgba(16,185,129,0.24)] min-h-0">
+            class="group rounded-2xl border-2 border-emerald-400/80 hover:border-gold-400 bg-gradient-to-b from-emerald-950/80 via-stage-900/95 to-stage-950/95 hover:from-emerald-900/80 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.22)] min-h-0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-gold-400/75 text-gold-300 text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
-                  Bidding &amp; Buzzer · 2 Holiday Packs
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-gold-400/75 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
+                  Bidding &amp; Buzzer · 7 Classic Games
                 </span>
-                <span class="text-lg" aria-hidden="true">🏷️</span>
+                <span class="text-base shrink-0" aria-hidden="true">🏷️</span>
               </div>
-              <h2 class="font-display font-bold uppercase tracking-wide text-emerald-200 group-hover:text-gold-300"
-                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
+              <h2 class="font-display font-bold uppercase tracking-wide text-emerald-200 group-hover:text-gold-300 leading-tight"
+                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
                 The Price Is Right: Holiday Edition
               </h2>
-              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
-                One Bid closest without going over, Higher or Lower Red/Blue buzzer duels &amp; 3-item Holiday Showcase Showdown.
+              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+                One Bid, Higher/Lower, Plinko!, Cliff Hangers, Punch-a-Bunch, Range Game &amp; Holiday Showcase.
               </p>
             </div>
-            <div class="pt-2 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-emerald-500 via-emerald-600 to-green-800 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+            <div class="pt-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-emerald-500 via-emerald-600 to-green-800 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
                 Open Price Is Right →
               </span>
             </div>
           </button>
 
-          <!-- Mode 4: Epic Buzzer Scoreboard (Box Trivia Mode) -->
-          <button type="button" id="launchBuzzerBtn"
-            class="group rounded-2xl border-2 border-red-400/70 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_24px_rgba(239,68,68,0.2)] min-h-0">
+          <!-- Mode 4: Wheel of Fortune: Holiday Edition -->
+          <button type="button" id="launchWheelBtn"
+            class="group rounded-2xl border-2 border-purple-400/80 hover:border-gold-400 bg-gradient-to-b from-purple-950/80 via-stage-900/95 to-stage-950/95 hover:from-purple-900/80 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.24)] min-h-0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-400/75 text-white text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
-                  Box Trivia Mode · Physical Cards
+                <span class="px-2 py-0.5 rounded-full bg-purple-500/25 border border-gold-400/75 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
+                  Spin &amp; Solve · 2 Holiday Packs
                 </span>
-                <span class="inline-flex items-center gap-1" aria-hidden="true">
-                  <span class="w-3 h-3 rounded-full bg-red-500 border border-red-200"></span>
-                  <span class="w-3 h-3 rounded-full bg-blue-500 border border-blue-200"></span>
-                </span>
+                <span class="text-base shrink-0" aria-hidden="true">🎡</span>
               </div>
-              <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300"
-                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
-                Epic Buzzer Scoreboard
+              <h2 class="font-display font-bold uppercase tracking-wide text-purple-200 group-hover:text-gold-300 leading-tight"
+                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
+                Wheel of Fortune: Holiday Edition
               </h2>
-              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
-                Oversized Red vs. Blue scoreboard built for physical <em>Epic Game Show</em> trivia cards &amp; buzzers — +1/+5/+10/−1 &amp; 15s Shot Clock.
+              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+                Spinning holiday wheel, 4-row letter board, Buy a Vowel ($250), Bankrupt, Free Play &amp; Solve Puzzle.
               </p>
             </div>
-            <div class="pt-2 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-red-500 to-red-700 border border-red-200/70 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+            <div class="pt-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-purple-500 via-purple-700 to-indigo-900 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+                Open Wheel →
+              </span>
+            </div>
+          </button>
+
+          <!-- Mode 5: Finish the Line: Songs & Movies -->
+          <button type="button" id="launchFinishBtn"
+            class="group rounded-2xl border-2 border-red-400/80 hover:border-gold-400 bg-gradient-to-br from-red-950/70 via-stage-900/95 to-emerald-950/75 hover:from-red-900/70 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(239,68,68,0.22)] min-h-0">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-red-600/30 border border-emerald-400/80 text-emerald-200 text-[10px] font-bold uppercase tracking-wider truncate">
+                  Buzzer Blitz · 2 Holiday Packs
+                </span>
+                <span class="text-base shrink-0" aria-hidden="true">🎵</span>
+              </div>
+              <h2 class="font-display font-bold uppercase tracking-wide text-red-100 group-hover:text-gold-300 leading-tight"
+                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
+                Finish the Line: Songs &amp; Movies
+              </h2>
+              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+                Classic holiday lyrics &amp; movie quotes for Red/Blue buzzers, 15s shot clock, steals &amp; Sang/Acted +1 bonus.
+              </p>
+            </div>
+            <div class="pt-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 border-2 border-gold-300/90 text-white font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+                Open Finish the Line →
+              </span>
+            </div>
+          </button>
+
+          <!-- Mode 6: Epic Buzzer Scoreboard (Box Trivia Mode) -->
+          <button type="button" id="launchBuzzerBtn"
+            class="group rounded-2xl border-2 border-red-400/65 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(59,130,246,0.2)] min-h-0">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-red-500/25 border border-blue-400/75 text-white text-[10px] font-bold uppercase tracking-wider truncate">
+                  Box Trivia Mode · Physical Cards
+                </span>
+                <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-500 border border-red-200"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500 border border-blue-200"></span>
+                </span>
+              </div>
+              <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300 leading-tight"
+                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
+                Epic Buzzer Scoreboard
+              </h2>
+              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+                Oversized Red vs. Blue scoreboard for physical <em>Epic Game Show</em> cards — +1/+5/+10/−1 &amp; 15s Shot Clock.
+              </p>
+            </div>
+            <div class="pt-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-red-500 to-red-700 border border-red-200/70 text-white font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
                 Open Buzzer Scoreboard →
               </span>
             </div>
@@ -571,7 +644,7 @@
       </div>
 
       <footer class="w-full max-w-6xl text-center text-blue-300/65 text-xs shrink-0">
-        Custom team names &amp; sound settings automatically carry across Family Feud, Jeopardy!, Price Is Right, and Epic Buzzer Scoreboard
+        Custom team names &amp; sound settings automatically carry across Family Feud, Jeopardy!, Price Is Right, Wheel of Fortune, Finish the Line, and Epic Buzzer Scoreboard
       </footer>
     </section>
 
@@ -588,6 +661,8 @@
             <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Feud</button>
             <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
         </div>
@@ -781,6 +856,8 @@
             <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Feud</button>
             <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <button type="button" id="headerFinalFeudBtn"
@@ -1148,6 +1225,8 @@
             <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
             <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Scoreboard</button>
           </nav>
           <div class="pl-1">
@@ -1369,6 +1448,8 @@
             <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
             <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Jeopardy!</button>
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <h1 class="font-display text-lg lg:text-2xl font-bold uppercase tracking-wider text-gold-300 leading-none pl-1">
@@ -1725,6 +1806,8 @@
             <button type="button" data-nav-mode="SETUP" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
             <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
             <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-emerald-300 leading-none pl-1">
@@ -2562,6 +2645,430 @@
       </div>
     </section>
 
+    <!-- ==================== 7. WHEEL OF FORTUNE: HOLIDAY EDITION ==================== -->
+    <section id="wheelScreen" aria-label="Wheel of Fortune Holiday Edition" class="hidden h-full w-full flex flex-col p-2.5 lg:p-3.5 gap-2 overflow-hidden">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="wofBackHubBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Hub
+          </button>
+          <nav aria-label="Game Mode Switcher" class="hidden lg:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-[11px] font-semibold">
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-0.5 rounded-md bg-purple-500 text-white font-bold cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+          </nav>
+          <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-purple-200 leading-none pl-1">
+            Wheel of Fortune
+          </h1>
+        </div>
+
+        <!-- Center Pack + Puzzle Controls -->
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-lg bg-stage-950/90 border border-purple-400/55 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="Wheel Pack">
+            <button type="button" id="wofPackEveBtn" role="radio" aria-checked="true"
+              class="px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition">
+              Eve (In-Laws)
+            </button>
+            <button type="button" id="wofPackDayBtn" role="radio" aria-checked="false"
+              class="px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              Day (Brother's)
+            </button>
+          </div>
+          <span id="wofPuzzleCounter" class="px-2.5 py-1 rounded-lg bg-stage-950 border border-gold-400/45 font-display text-xs lg:text-sm font-bold text-gold-300">
+            PUZZLE 1 / 8
+          </span>
+          <button type="button" id="wofRevealLetterBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-purple-400/50 text-purple-200 text-xs font-semibold cursor-pointer">
+            Reveal Letter
+          </button>
+          <button type="button" id="wofNextPuzzleBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/55 text-gold-300 text-xs font-semibold cursor-pointer">
+            Next Puzzle →
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="wofEditJsonBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs font-semibold cursor-pointer">
+            Edit Wheel JSON
+          </button>
+          <button type="button" id="wofResetBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-red-900/75 border border-red-400/45 text-red-200 text-xs font-semibold cursor-pointer">
+            Reset
+          </button>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label hidden xl:inline">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stage: Left (Wheel + Scorecards) | Right (4-Row Board + A-Z + Solve) -->
+      <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 items-stretch">
+        <!-- Left 4 cols: Dual Scorecards + Canvas Wheel + Spin/Vowel -->
+        <div class="col-span-4 flex flex-col gap-2 min-h-0">
+          <!-- Compact Red vs Blue Total + Round Bank Cards -->
+          <div class="grid grid-cols-2 gap-2 shrink-0">
+            <div id="wofTeam1Card" class="team-red-card rounded-xl p-2 flex flex-col gap-1 transition-all">
+              <button type="button" id="wofSelectRedBtn" class="text-left cursor-pointer">
+                <div class="flex items-center justify-between gap-1">
+                  <span id="wofTeam1Name" class="font-display font-bold uppercase text-sm lg:text-base text-white truncate">Red Team</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-red-600/50 border border-red-400 text-red-100 font-bold">RED</span>
+                </div>
+                <div class="flex items-baseline justify-between mt-0.5">
+                  <span id="wofTeam1Total" class="font-display font-bold text-xl lg:text-2xl text-red-200 tabular-nums">$0</span>
+                  <span class="text-[11px] font-display text-gold-300">Bank: <strong id="wofTeam1Bank">$0</strong></span>
+                </div>
+              </button>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" id="wofTeam1MinusBtn" class="py-0.5 rounded bg-red-950/85 hover:bg-red-900 border border-red-400/40 text-red-200 font-display text-xs font-bold cursor-pointer">−$100</button>
+                <button type="button" id="wofTeam1PlusBtn" class="py-0.5 rounded bg-red-700/85 hover:bg-red-600 border border-red-300/60 text-white font-display text-xs font-bold cursor-pointer">+$100</button>
+              </div>
+            </div>
+
+            <div id="wofTeam2Card" class="team-blue-card rounded-xl p-2 flex flex-col gap-1 transition-all">
+              <button type="button" id="wofSelectBlueBtn" class="text-left cursor-pointer">
+                <div class="flex items-center justify-between gap-1">
+                  <span id="wofTeam2Name" class="font-display font-bold uppercase text-sm lg:text-base text-white truncate">Blue Team</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-600/50 border border-blue-400 text-blue-100 font-bold">BLUE</span>
+                </div>
+                <div class="flex items-baseline justify-between mt-0.5">
+                  <span id="wofTeam2Total" class="font-display font-bold text-xl lg:text-2xl text-blue-200 tabular-nums">$0</span>
+                  <span class="text-[11px] font-display text-gold-300">Bank: <strong id="wofTeam2Bank">$0</strong></span>
+                </div>
+              </button>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" id="wofTeam2MinusBtn" class="py-0.5 rounded bg-blue-950/85 hover:bg-blue-900 border border-blue-400/40 text-blue-200 font-display text-xs font-bold cursor-pointer">−$100</button>
+                <button type="button" id="wofTeam2PlusBtn" class="py-0.5 rounded bg-blue-700/85 hover:bg-blue-600 border border-blue-300/60 text-white font-display text-xs font-bold cursor-pointer">+$100</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Spinning Wheel -->
+          <div class="flex-1 min-h-0 gold-frame rounded-2xl bg-stage-950/90 p-2 flex flex-col items-center justify-center relative overflow-hidden">
+            <canvas id="wofCanvas" width="320" height="320" class="max-h-full max-w-full aspect-square block"></canvas>
+          </div>
+
+          <!-- Spin Status + Spin / Buy Vowel Buttons -->
+          <div class="shrink-0 flex flex-col gap-1.5">
+            <div id="wofSpinBanner" class="rounded-lg bg-stage-900 border border-gold-400/55 px-3 py-1.5 text-center font-display uppercase tracking-wider text-xs lg:text-sm font-bold text-gold-300 truncate">
+              SPIN THE WHEEL TO BEGIN!
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+              <button type="button" id="wofSpinBtn"
+                class="col-span-7 py-2 rounded-xl bg-gradient-to-b from-gold-300 via-gold-400 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shadow-lg">
+                🎡 Spin Wheel
+              </button>
+              <button type="button" id="wofBuyVowelBtn"
+                class="col-span-5 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 disabled:opacity-40 disabled:cursor-not-allowed border border-purple-300/70 text-white font-display font-bold uppercase tracking-wider text-xs lg:text-sm cursor-pointer">
+                Buy Vowel ($250)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 8 cols: 4-Row Classic Letter Board + Category + A-Z Keyboard + Solve -->
+        <div class="col-span-8 flex flex-col gap-2 min-h-0">
+          <!-- 4-Row Centered Letter Board -->
+          <div class="flex-1 min-h-0 gold-frame rounded-2xl bg-gradient-to-b from-[#0b2a3c] via-[#071e30] to-[#051126] p-2.5 lg:p-3 flex flex-col justify-between gap-2">
+            <div id="wofBoardGrid" class="flex-1 min-h-0 grid grid-rows-4 gap-1.5 lg:gap-2">
+              <!-- 4 rows x 14 columns populated by JS -->
+            </div>
+            <!-- Bold Category Banner Underneath -->
+            <div class="rounded-xl bg-stage-950/90 border-2 border-gold-400 px-4 py-1.5 flex items-center justify-between gap-3 shrink-0">
+              <span id="wofCategoryBanner" class="font-display font-bold uppercase tracking-widest text-gold-300 text-base lg:text-xl">
+                CATEGORY: HOLIDAY MOVIES
+              </span>
+              <span id="wofTurnStatus" class="text-xs lg:text-sm font-semibold text-blue-100 truncate">
+                Red Team's Turn
+              </span>
+            </div>
+          </div>
+
+          <!-- On-Screen A-Z Keyboard (2 rows x 13 keys) -->
+          <div id="wofKeyboard" class="rounded-xl bg-stage-900/95 border border-purple-400/45 p-2 grid grid-cols-13 gap-1 shrink-0" style="grid-template-columns: repeat(13, minmax(0, 1fr));">
+            <!-- A-Z buttons populated by JS -->
+          </div>
+
+          <!-- Solve Puzzle Bar -->
+          <form id="wofSolveForm" class="shrink-0 flex items-center gap-2 bg-stage-900/95 border border-gold-400/45 rounded-xl px-3 py-1.5">
+            <label for="wofSolveInput" class="visually-hidden">Solve Wheel of Fortune puzzle</label>
+            <input id="wofSolveInput" type="text" autocomplete="off" placeholder="Type full puzzle solution to solve..."
+              class="flex-1 min-w-0 px-3.5 py-1.5 rounded-lg bg-stage-950 border-2 border-purple-400/45 focus:border-gold-400 text-white text-sm lg:text-base font-medium placeholder:text-blue-300/45">
+            <button type="submit" id="wofSolveBtn"
+              class="px-5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 border border-emerald-300 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer shrink-0">
+              Solve Puzzle
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FINISH THE LINE: SONGS & MOVIES ==================== -->
+    <section id="finishScreen" aria-label="Finish the Line Songs and Movies" class="hidden h-full w-full flex flex-col p-3 lg:p-4 gap-2.5 overflow-hidden transition-all">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="ftlBackHubBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Hub
+          </button>
+          <nav aria-label="Game Mode Switcher" class="hidden lg:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-[11px] font-semibold">
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-0.5 rounded-md bg-red-600 text-white font-bold cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+          </nav>
+          <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-red-200 leading-none pl-1">
+            Finish the Line
+          </h1>
+        </div>
+
+        <!-- Center Pack + Filter Chips + Shuffle -->
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-lg bg-stage-950/90 border border-red-400/50 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="Finish the Line Pack">
+            <button type="button" id="ftlPackEveBtn" role="radio" aria-checked="true"
+              class="px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition">
+              Eve (In-Laws)
+            </button>
+            <button type="button" id="ftlPackDayBtn" role="radio" aria-checked="false"
+              class="px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              Day (Brother's)
+            </button>
+          </div>
+
+          <div class="inline-flex rounded-lg bg-stage-950/90 border border-emerald-400/50 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="Category Filter">
+            <button type="button" id="ftlFilterAllBtn" data-ftl-filter="all" role="radio" aria-checked="true"
+              class="px-2.5 py-0.5 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer">All</button>
+            <button type="button" id="ftlFilterSongsBtn" data-ftl-filter="song" role="radio" aria-checked="false"
+              class="px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">🎵 Songs</button>
+            <button type="button" id="ftlFilterMoviesBtn" data-ftl-filter="movie" role="radio" aria-checked="false"
+              class="px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">🎬 Movies</button>
+          </div>
+
+          <button type="button" id="ftlShuffleBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-gold-300 text-xs font-semibold cursor-pointer">
+            🔀 Shuffle Deck
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="ftlEditJsonBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs font-semibold cursor-pointer">
+            Edit Lines JSON
+          </button>
+          <button type="button" id="ftlResetBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-red-900/75 border border-red-400/45 text-red-200 text-xs font-semibold cursor-pointer">
+            Reset
+          </button>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label hidden xl:inline">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stage: Red Scorecard | Center Prompt Card | Blue Scorecard -->
+      <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 items-stretch">
+        <!-- Red Team Scorecard -->
+        <aside id="ftlTeam1Card" aria-label="Red Team Finish the Line Score"
+          class="col-span-2 rounded-2xl team-red-card p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/35 border border-red-400/75 text-red-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+              </svg>
+              <span>RED BUZZER</span>
+            </div>
+            <h2 id="ftlTeam1Name" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Red Team
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-red-500/70 py-4 px-2 shadow-inner">
+              <div id="ftlTeam1Score" class="font-display font-bold text-red-300 tabular-nums leading-none"
+                style="font-size: clamp(2.8rem, 4.8vw, 4.2rem);">
+                0
+              </div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-red-200/70 mt-1.5">
+                POINTS
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5">
+            <button type="button" id="ftlTeam1MinusBtn" aria-label="Subtract 1 point from Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-950/85 hover:bg-red-900 border border-red-400/45 text-red-100 font-display font-bold text-base cursor-pointer transition">
+              −1
+            </button>
+            <button type="button" id="ftlTeam1PlusBtn" aria-label="Add 1 point to Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-700/85 hover:bg-red-600 border border-red-300/60 text-white font-display font-bold text-base cursor-pointer transition">
+              +1
+            </button>
+          </div>
+        </aside>
+
+        <!-- Center Buzzer Blitz Prompt Stage -->
+        <div class="col-span-8 flex flex-col gap-2.5 min-h-0">
+          <!-- Card Counter + Hint Toggle + Optional 15s Shot Clock -->
+          <div class="rounded-xl bg-stage-900/95 border border-gold-400/50 px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5">
+              <span id="ftlCardCounter" class="px-2.5 py-0.5 rounded-full bg-gold-400 text-stage-950 font-display font-bold uppercase tracking-wider text-xs">
+                Card 1 of 16
+              </span>
+              <span id="ftlTypeBadge" class="font-display uppercase tracking-wider text-sm lg:text-base text-emerald-300 font-bold">
+                🎵 CHRISTMAS SONG
+              </span>
+              <button type="button" id="ftlHintToggleBtn"
+                class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
+                Show Source Title
+              </button>
+            </div>
+
+            <!-- Optional 15s Shot Clock -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200 hidden sm:inline">Clock</span>
+              <div id="ftlClockDisplay" class="gold-bank-box px-3 py-0.5 rounded-lg font-display font-bold text-xl text-gold-300 tabular-nums min-w-[48px] text-center">
+                15
+              </div>
+              <button type="button" id="ftlClockStartBtn" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-display uppercase font-bold text-xs cursor-pointer">Start</button>
+              <button type="button" id="ftlClockPauseBtn" class="px-2 py-1 rounded bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-display uppercase font-bold text-xs cursor-pointer">Pause</button>
+              <button type="button" id="ftlClockResetBtn" class="px-2 py-1 rounded bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-200 font-display uppercase font-bold text-xs cursor-pointer">Reset</button>
+            </div>
+          </div>
+
+          <!-- Oversized Lyric / Quote Card -->
+          <div id="ftlStageCard" class="flex-1 min-h-0 gold-frame rounded-2xl bg-gradient-to-b from-red-950/45 via-stage-900/95 to-emerald-950/45 p-5 lg:p-7 flex flex-col items-center justify-center text-center gap-4 transition-all">
+            <div class="flex items-center gap-3">
+              <span id="ftlBigIcon" class="text-4xl lg:text-5xl" aria-hidden="true">🎵</span>
+              <span id="ftlSourceTitlePill" class="hidden px-4 py-1 rounded-full bg-gold-400/20 border border-gold-400 text-gold-300 font-display uppercase tracking-wider text-sm lg:text-base font-bold">
+                Source: Jingle Bells
+              </span>
+            </div>
+
+            <p id="ftlPromptLine" class="font-display font-semibold text-white tracking-wide leading-snug max-w-4xl"
+              style="font-size: clamp(1.55rem, 2.95vw, 2.55rem);">
+              "Dashing through the snow, in a one-horse open sleigh..."
+            </p>
+
+            <!-- Glowing Blank Line / Revealed Missing Line -->
+            <div id="ftlAnswerBox" class="w-full max-w-3xl rounded-2xl px-6 py-4 border-2 border-dashed border-gold-400/75 bg-stage-950/80 transition-all">
+              <div id="ftlBlankLine" class="font-display font-bold tracking-[0.2em] text-gold-300/75 text-2xl lg:text-3xl">
+                __________________________
+              </div>
+              <div id="ftlRevealedLine" class="hidden font-display font-bold text-gold-300 tracking-wide leading-snug"
+                style="font-size: clamp(1.35rem, 2.4vw, 2.15rem);">
+                "O'er the fields we go, laughing all the way!"
+              </div>
+            </div>
+
+            <div id="ftlBuzzBanner" class="text-sm lg:text-base font-display uppercase tracking-wider font-bold text-blue-200/85 min-h-[1.5rem]">
+              Press R (Red) or B (Blue) to buzz in first!
+            </div>
+          </div>
+
+          <!-- Red / Blue Buzzer Spotlight Row -->
+          <div class="grid grid-cols-2 gap-3 shrink-0">
+            <button type="button" id="ftlRedBuzzBtn"
+              class="py-2.5 px-4 rounded-xl bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 border-2 border-red-200/80 text-white font-display font-bold uppercase tracking-wider text-lg lg:text-xl cursor-pointer flex items-center justify-center gap-2 shadow">
+              <span>RED BUZZED</span>
+              <kbd class="px-1.5 py-0.5 text-xs rounded bg-red-950/75 border border-red-200/50 font-mono">R</kbd>
+            </button>
+            <button type="button" id="ftlBlueBuzzBtn"
+              class="py-2.5 px-4 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-400 hover:to-blue-600 border-2 border-blue-200/80 text-white font-display font-bold uppercase tracking-wider text-lg lg:text-xl cursor-pointer flex items-center justify-center gap-2 shadow">
+              <span>BLUE BUZZED</span>
+              <kbd class="px-1.5 py-0.5 text-xs rounded bg-blue-950/75 border border-blue-200/50 font-mono">B</kbd>
+            </button>
+          </div>
+
+          <!-- Reveal + One-Click Scoring + Bonus + Wrong/Steal + Next Card -->
+          <div class="flex flex-wrap items-center justify-between gap-2 shrink-0 bg-stage-900/95 border border-gold-400/45 rounded-xl px-3 py-2">
+            <button type="button" id="ftlRevealBtn"
+              class="px-4 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer shadow">
+              Reveal Line
+            </button>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="ftlRedPlus1Btn"
+                class="px-3 py-2 rounded-lg bg-red-700 hover:bg-red-600 border border-red-300/75 text-white font-display font-bold uppercase text-xs lg:text-sm cursor-pointer">
+                Red +1
+              </button>
+              <button type="button" id="ftlBluePlus1Btn"
+                class="px-3 py-2 rounded-lg bg-blue-700 hover:bg-blue-600 border border-blue-300/75 text-white font-display font-bold uppercase text-xs lg:text-sm cursor-pointer">
+                Blue +1
+              </button>
+              <button type="button" id="ftlBonusBtn"
+                class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 border border-emerald-200/80 text-white font-display font-bold uppercase text-xs lg:text-sm cursor-pointer">
+                🌟 Bonus +1 (Sang / Acted It!)
+              </button>
+              <button type="button" id="ftlWrongStealBtn"
+                class="px-3 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 border border-yellow-300/70 text-white font-display font-bold uppercase text-xs lg:text-sm cursor-pointer">
+                Wrong / Steal
+              </button>
+            </div>
+
+            <button type="button" id="ftlNextCardBtn"
+              class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/60 text-gold-300 font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
+              Next Card →
+            </button>
+          </div>
+        </div>
+
+        <!-- Blue Team Scorecard -->
+        <aside id="ftlTeam2Card" aria-label="Blue Team Finish the Line Score"
+          class="col-span-2 rounded-2xl team-blue-card p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+              </svg>
+              <span>BLUE BUZZER</span>
+            </div>
+            <h2 id="ftlTeam2Name" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Blue Team
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-blue-500/75 py-4 px-2 shadow-inner">
+              <div id="ftlTeam2Score" class="font-display font-bold text-blue-300 tabular-nums leading-none"
+                style="font-size: clamp(2.8rem, 4.8vw, 4.2rem);">
+                0
+              </div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-blue-200/70 mt-1.5">
+                POINTS
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5">
+            <button type="button" id="ftlTeam2MinusBtn" aria-label="Subtract 1 point from Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-950/85 hover:bg-blue-900 border border-blue-400/45 text-blue-100 font-display font-bold text-base cursor-pointer transition">
+              −1
+            </button>
+            <button type="button" id="ftlTeam2PlusBtn" aria-label="Add 1 point to Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-700/85 hover:bg-blue-600 border border-blue-300/60 text-white font-display font-bold text-base cursor-pointer transition">
+              +1
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== FULL-SCREEN RED X STRIKE OVERLAY ==================== -->
@@ -2792,6 +3299,70 @@
             class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
             Save Custom Price Packs
           </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE EDIT WHEEL JSON DIALOG ==================== -->
+  <dialog id="wofJsonModal" closedby="any" aria-labelledby="wofJsonModalTitle">
+    <div class="gold-frame rounded-2xl bg-stage-900 text-white p-5 lg:p-6 flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 id="wofJsonModalTitle" class="font-display text-2xl font-bold uppercase tracking-wider text-purple-200">
+            Edit Wheel of Fortune Packs (JSON)
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-200/80">
+            Customize holiday puzzle categories &amp; phrases for both packs. Saved in <code class="text-gold-300">localStorage</code>.
+          </p>
+        </div>
+        <button type="button" id="closeWofJsonModalX" aria-label="Close Wheel JSON modal"
+          class="w-9 h-9 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <label for="wofJsonTextarea" class="visually-hidden">Wheel of Fortune Packs JSON</label>
+      <textarea id="wofJsonTextarea" spellcheck="false" autofocus
+        class="w-full h-[52vh] p-3.5 rounded-xl bg-stage-950 border-2 border-purple-400/45 focus:border-gold-400 text-emerald-200 font-mono text-xs sm:text-sm leading-relaxed resize-none"></textarea>
+      <div id="wofJsonErrorMsg" role="alert" class="hidden px-3.5 py-2 rounded-lg bg-red-950/90 border border-red-400 text-red-200 text-xs sm:text-sm font-medium"></div>
+      <div id="wofJsonSuccessMsg" class="hidden px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="resetWofJsonBtn" class="px-4 py-2 rounded-lg bg-red-900/75 hover:bg-red-800 border border-red-400/60 text-red-100 font-semibold text-sm cursor-pointer">Reset to Default</button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelWofJsonBtn" class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">Close</button>
+          <button type="button" id="saveWofJsonBtn" class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">Save Wheel Packs</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE EDIT FINISH THE LINE JSON DIALOG ==================== -->
+  <dialog id="ftlJsonModal" closedby="any" aria-labelledby="ftlJsonModalTitle">
+    <div class="gold-frame rounded-2xl bg-stage-900 text-white p-5 lg:p-6 flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 id="ftlJsonModalTitle" class="font-display text-2xl font-bold uppercase tracking-wider text-red-200">
+            Edit Finish the Line Packs (JSON)
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-200/80">
+            Customize song lyrics &amp; movie quotes for both packs. Saved in <code class="text-gold-300">localStorage</code>.
+          </p>
+        </div>
+        <button type="button" id="closeFtlJsonModalX" aria-label="Close Finish the Line JSON modal"
+          class="w-9 h-9 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <label for="ftlJsonTextarea" class="visually-hidden">Finish the Line Packs JSON</label>
+      <textarea id="ftlJsonTextarea" spellcheck="false" autofocus
+        class="w-full h-[52vh] p-3.5 rounded-xl bg-stage-950 border-2 border-red-400/45 focus:border-gold-400 text-emerald-200 font-mono text-xs sm:text-sm leading-relaxed resize-none"></textarea>
+      <div id="ftlJsonErrorMsg" role="alert" class="hidden px-3.5 py-2 rounded-lg bg-red-950/90 border border-red-400 text-red-200 text-xs sm:text-sm font-medium"></div>
+      <div id="ftlJsonSuccessMsg" class="hidden px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="resetFtlJsonBtn" class="px-4 py-2 rounded-lg bg-red-900/75 hover:bg-red-800 border border-red-400/60 text-red-100 font-semibold text-sm cursor-pointer">Reset to Default</button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelFtlJsonBtn" class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">Close</button>
+          <button type="button" id="saveFtlJsonBtn" class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">Save Line Packs</button>
         </div>
       </div>
     </div>
@@ -3498,7 +4069,25 @@
           src.start(now);
         }
 
-        return { unlock, setEnabled, isEnabled, ding, buzzIn, dailyDouble, failHorn, plink, yodelStep, punchPop, buzzer, duplicate, flip, tick, win };
+        function wheelTick() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(1180, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.022);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.032);
+        }
+
+        return { unlock, setEnabled, isEnabled, ding, buzzIn, dailyDouble, failHorn, plink, yodelStep, punchPop, wheelTick, buzzer, duplicate, flip, tick, win };
       })();
 
       /* =========================================================================
@@ -3977,6 +4566,148 @@
 
       const loadedPr = loadPricePacksFromStorage();
 
+      /* =========================================================================
+         4D. DEFAULT WHEEL OF FORTUNE PACKS (8 EVE + 8 DAY DISTINCT PUZZLES)
+         ========================================================================= */
+      const WOF_STORAGE_KEY = 'christmas_wheel_packs_v1';
+
+      const DEFAULT_WHEEL_PACKS = {
+        eve: {
+          id: 'eve',
+          name: 'Christmas Eve Pack (In-Laws)',
+          puzzles: [
+            { category: 'Holiday Movies', phrase: 'HOME ALONE' },
+            { category: 'Christmas Songs', phrase: 'JINGLE BELL ROCK' },
+            { category: 'Holiday Treats', phrase: 'GINGERBREAD HOUSE' },
+            { category: 'Seasonal Phrases', phrase: 'PEACE ON EARTH' },
+            { category: 'Winter Fun', phrase: 'BUILDING A SNOWMAN' },
+            { category: 'Holiday Movies', phrase: "IT'S A WONDERFUL LIFE" },
+            { category: 'Christmas Songs', phrase: 'SILENT NIGHT HOLY NIGHT' },
+            { category: 'Holiday Treats', phrase: 'MILK AND COOKIES FOR SANTA' }
+          ]
+        },
+        day: {
+          id: 'day',
+          name: "Christmas Day Pack (Brother's)",
+          puzzles: [
+            { category: 'Holiday Movies', phrase: 'THE POLAR EXPRESS' },
+            { category: 'Christmas Songs', phrase: 'FELIZ NAVIDAD' },
+            { category: 'Holiday Treats', phrase: 'PEPPERMINT BARK' },
+            { category: 'Seasonal Phrases', phrase: 'DECK THE HALLS' },
+            { category: 'Winter Fun', phrase: 'SLEDDING DOWN THE HILL' },
+            { category: 'Holiday Movies', phrase: 'A CHRISTMAS STORY' },
+            { category: 'Christmas Songs', phrase: 'WINTER WONDERLAND' },
+            { category: 'Holiday Treats', phrase: 'HOT COCOA WITH MARSHMALLOWS' }
+          ]
+        }
+      };
+
+      function validateWheelPacksSchema(obj) {
+        if (!obj || typeof obj !== 'object') return { ok: false, error: 'Root JSON must be an object with "eve" and "day" packs.' };
+        for (const key of ['eve', 'day']) {
+          const p = obj[key];
+          if (!p || !Array.isArray(p.puzzles) || p.puzzles.length < 1) {
+            return { ok: false, error: `Pack "${key}" must have at least 1 puzzle.` };
+          }
+          for (let i = 0; i < p.puzzles.length; i++) {
+            const pz = p.puzzles[i];
+            if (!pz.category || !pz.phrase) return { ok: false, error: `Pack "${key}" puzzle ${i + 1} needs category and phrase.` };
+          }
+        }
+        return { ok: true };
+      }
+
+      function loadWheelPacksFromStorage() {
+        try {
+          const raw = localStorage.getItem(WOF_STORAGE_KEY);
+          if (!raw) return { packs: deepClone(DEFAULT_WHEEL_PACKS), isCustom: false };
+          const parsed = JSON.parse(raw);
+          if (validateWheelPacksSchema(parsed).ok) return { packs: parsed, isCustom: true };
+        } catch (err) {}
+        return { packs: deepClone(DEFAULT_WHEEL_PACKS), isCustom: false };
+      }
+
+      const loadedWof = loadWheelPacksFromStorage();
+
+      /* =========================================================================
+         4E. DEFAULT FINISH THE LINE PACKS (16 EVE + 16 DAY DISTINCT CARDS)
+         ========================================================================= */
+      const FTL_STORAGE_KEY = 'christmas_finish_line_packs_v1';
+
+      const DEFAULT_FINISH_PACKS = {
+        eve: {
+          id: 'eve',
+          name: 'Christmas Eve Pack (In-Laws)',
+          cards: [
+            { type: 'song', title: 'Jingle Bells', prompt: 'Dashing through the snow, in a one-horse open sleigh...', answer: "O'er the fields we go, laughing all the way!" },
+            { type: 'movie', title: 'Elf', prompt: 'The best way to spread Christmas cheer is...', answer: 'Singing loud for all to hear!' },
+            { type: 'song', title: 'Rudolph the Red-Nosed Reindeer', prompt: 'All of the other reindeer used to laugh and call him names...', answer: 'They never let poor Rudolph join in any reindeer games!' },
+            { type: 'movie', title: 'Home Alone', prompt: 'Keep the change...', answer: 'Ya filthy animal!' },
+            { type: 'song', title: 'Frosty the Snowman', prompt: 'Frosty the Snowman was a jolly happy soul, with a corncob pipe and a button nose...', answer: 'And two eyes made out of coal!' },
+            { type: 'movie', title: 'A Christmas Story', prompt: "You'll shoot...", answer: 'Your eye out!' },
+            { type: 'song', title: 'Silent Night', prompt: 'Silent night, holy night, all is calm...', answer: 'All is bright!' },
+            { type: 'movie', title: "It's a Wonderful Life", prompt: 'Every time a bell rings...', answer: 'An angel gets his wings!' },
+            { type: 'song', title: "Santa Claus Is Comin' to Town", prompt: "He's making a list and checking it twice, gonna find out...", answer: "Who's naughty and nice!" },
+            { type: 'movie', title: 'How the Grinch Stole Christmas', prompt: "Maybe Christmas, he thought, doesn't come from a store. Maybe Christmas, perhaps...", answer: 'Means a little bit more!' },
+            { type: 'song', title: 'Deck the Halls', prompt: 'Deck the halls with boughs of holly...', answer: 'Fa la la la la, la la la la!' },
+            { type: 'movie', title: 'The Polar Express', prompt: 'Seeing is believing, but sometimes the most real things in the world are...', answer: "The things we can't see!" },
+            { type: 'song', title: 'All I Want for Christmas Is You', prompt: "I don't want a lot for Christmas, there is just one thing I need...", answer: "I don't care about the presents underneath the Christmas tree!" },
+            { type: 'movie', title: "National Lampoon's Christmas Vacation", prompt: "Clark, that's the gift that keeps on giving...", answer: 'The whole year!' },
+            { type: 'song', title: 'We Wish You a Merry Christmas', prompt: 'We wish you a Merry Christmas, we wish you a Merry Christmas...', answer: 'We wish you a Merry Christmas and a Happy New Year!' },
+            { type: 'movie', title: 'A Charlie Brown Christmas', prompt: 'I never thought it was such a bad little tree. Maybe it just needs...', answer: 'A little love!' }
+          ]
+        },
+        day: {
+          id: 'day',
+          name: "Christmas Day Pack (Brother's)",
+          cards: [
+            { type: 'song', title: 'The Christmas Song', prompt: 'Chestnuts roasting on an open fire...', answer: 'Jack Frost nipping at your nose!' },
+            { type: 'movie', title: 'Elf', prompt: "SANTA! Oh my God! Santa's coming!...", answer: 'I know him! I know him!' },
+            { type: 'song', title: 'Jingle Bell Rock', prompt: 'Jingle bell, jingle bell, jingle bell rock. Jingle bells swing...', answer: 'And jingle bells ring!' },
+            { type: 'movie', title: 'Home Alone', prompt: 'I made my family...', answer: 'Disappear!' },
+            { type: 'song', title: 'White Christmas', prompt: "I'm dreaming of a white Christmas, just like...", answer: 'The ones I used to know!' },
+            { type: 'movie', title: 'The Santa Clause', prompt: "Seeing isn't believing...", answer: 'Believing is seeing!' },
+            { type: 'song', title: "Rockin' Around the Christmas Tree", prompt: "Rockin' around the Christmas tree, at the...", answer: 'Christmas party hop!' },
+            { type: 'movie', title: 'A Christmas Carol', prompt: 'God bless us...', answer: 'Every one!' },
+            { type: 'song', title: 'Feliz Navidad', prompt: 'Feliz Navidad, próspero año...', answer: 'Y felicidad!' },
+            { type: 'movie', title: 'How the Grinch Stole Christmas (2000)', prompt: "Blast this Christmas music! It's joyful and...", answer: 'Triumphant!' },
+            { type: 'song', title: 'Winter Wonderland', prompt: 'Sleigh bells ring, are you listening? In the lane...', answer: 'Snow is glistening!' },
+            { type: 'movie', title: 'Miracle on 34th Street', prompt: 'Faith is believing when...', answer: 'Common sense tells you not to!' },
+            { type: 'song', title: 'Here Comes Santa Claus', prompt: 'Here comes Santa Claus, here comes Santa Claus...', answer: 'Right down Santa Claus Lane!' },
+            { type: 'movie', title: 'A Christmas Story', prompt: 'Fra-gee-lay... it must be...', answer: 'Italian!' },
+            { type: 'song', title: 'Last Christmas', prompt: 'Last Christmas I gave you my heart, but the very next day...', answer: 'You gave it away!' },
+            { type: 'movie', title: 'The Muppet Christmas Carol', prompt: "There's only one more sleep...", answer: "'Til Christmas!" }
+          ]
+        }
+      };
+
+      function validateFinishPacksSchema(obj) {
+        if (!obj || typeof obj !== 'object') return { ok: false, error: 'Root JSON must be an object with "eve" and "day" packs.' };
+        for (const key of ['eve', 'day']) {
+          const p = obj[key];
+          if (!p || !Array.isArray(p.cards) || p.cards.length < 1) {
+            return { ok: false, error: `Pack "${key}" must have at least 1 card.` };
+          }
+          for (let i = 0; i < p.cards.length; i++) {
+            const c = p.cards[i];
+            if (!c.type || !c.prompt || !c.answer) return { ok: false, error: `Pack "${key}" card ${i + 1} needs type, prompt, and answer.` };
+          }
+        }
+        return { ok: true };
+      }
+
+      function loadFinishPacksFromStorage() {
+        try {
+          const raw = localStorage.getItem(FTL_STORAGE_KEY);
+          if (!raw) return { packs: deepClone(DEFAULT_FINISH_PACKS), isCustom: false };
+          const parsed = JSON.parse(raw);
+          if (validateFinishPacksSchema(parsed).ok) return { packs: parsed, isCustom: true };
+        } catch (err) {}
+        return { packs: deepClone(DEFAULT_FINISH_PACKS), isCustom: false };
+      }
+
+      const loadedFtl = loadFinishPacksFromStorage();
+
       function pickTwoDailyDoubles() {
         // Choose 2 distinct clues, preferring rows 1..4 ($200-$500) like classic Jeopardy
         const pool = [];
@@ -4157,6 +4888,45 @@
           scResolved: false,
           scResultText: '',
           scResultTone: ''
+        },
+
+        // Wheel of Fortune: Holiday Edition State
+        wof: {
+          packs: loadedWof.packs,
+          isCustom: loadedWof.isCustom,
+          packId: 'eve',
+          puzzleIdx: 0,
+          activeTeam: 0, // 0 = Red, 1 = Blue
+          totals: [0, 0],
+          banks: [0, 0],
+          calledLetters: new Set(),
+          revealedLetters: new Set(),
+          angle: 0,
+          spinning: false,
+          spinRaf: null,
+          currentWedge: null, // { label, value, type }
+          buyVowelMode: false,
+          solved: false,
+          statusText: 'SPIN THE WHEEL TO BEGIN!'
+        },
+
+        // Finish the Line: Songs & Movies State
+        ftl: {
+          packs: loadedFtl.packs,
+          isCustom: loadedFtl.isCustom,
+          packId: 'eve',
+          filter: 'all', // 'all' | 'song' | 'movie'
+          deck: [],
+          cardIdx: 0,
+          scores: [0, 0],
+          buzzedTeam: null, // null | 0 | 1
+          lastScoredTeam: 0,
+          revealed: false,
+          hintShown: false,
+          bannerText: 'Press R (Red) or B (Blue) to buzz in first!',
+          clockSec: 15,
+          clockRunning: false,
+          clockHandle: null
         }
       };
 
@@ -4175,6 +4945,8 @@
         buzzerScreen: $('buzzerScreen'),
         jeopardyScreen: $('jeopardyScreen'),
         priceScreen: $('priceScreen'),
+        wheelScreen: $('wheelScreen'),
+        finishScreen: $('finishScreen'),
 
         // Hub
         hubTeam1Input: $('hubTeam1Input'),
@@ -4182,6 +4954,8 @@
         launchFeudBtn: $('launchFeudBtn'),
         launchJeopardyBtn: $('launchJeopardyBtn'),
         launchPriceBtn: $('launchPriceBtn'),
+        launchWheelBtn: $('launchWheelBtn'),
+        launchFinishBtn: $('launchFinishBtn'),
         launchBuzzerBtn: $('launchBuzzerBtn'),
 
         // Setup
@@ -4568,6 +5342,101 @@
         resetPrJsonBtn: $('resetPrJsonBtn'),
         savePrJsonBtn: $('savePrJsonBtn'),
 
+        // Wheel of Fortune Elements
+        wofBackHubBtn: $('wofBackHubBtn'),
+        wofPackEveBtn: $('wofPackEveBtn'),
+        wofPackDayBtn: $('wofPackDayBtn'),
+        wofPuzzleCounter: $('wofPuzzleCounter'),
+        wofRevealLetterBtn: $('wofRevealLetterBtn'),
+        wofNextPuzzleBtn: $('wofNextPuzzleBtn'),
+        wofEditJsonBtn: $('wofEditJsonBtn'),
+        wofResetBtn: $('wofResetBtn'),
+        wofTeam1Card: $('wofTeam1Card'),
+        wofTeam2Card: $('wofTeam2Card'),
+        wofSelectRedBtn: $('wofSelectRedBtn'),
+        wofSelectBlueBtn: $('wofSelectBlueBtn'),
+        wofTeam1Name: $('wofTeam1Name'),
+        wofTeam2Name: $('wofTeam2Name'),
+        wofTeam1Total: $('wofTeam1Total'),
+        wofTeam2Total: $('wofTeam2Total'),
+        wofTeam1Bank: $('wofTeam1Bank'),
+        wofTeam2Bank: $('wofTeam2Bank'),
+        wofTeam1MinusBtn: $('wofTeam1MinusBtn'),
+        wofTeam1PlusBtn: $('wofTeam1PlusBtn'),
+        wofTeam2MinusBtn: $('wofTeam2MinusBtn'),
+        wofTeam2PlusBtn: $('wofTeam2PlusBtn'),
+        wofCanvas: $('wofCanvas'),
+        wofSpinBanner: $('wofSpinBanner'),
+        wofSpinBtn: $('wofSpinBtn'),
+        wofBuyVowelBtn: $('wofBuyVowelBtn'),
+        wofBoardGrid: $('wofBoardGrid'),
+        wofCategoryBanner: $('wofCategoryBanner'),
+        wofTurnStatus: $('wofTurnStatus'),
+        wofKeyboard: $('wofKeyboard'),
+        wofSolveForm: $('wofSolveForm'),
+        wofSolveInput: $('wofSolveInput'),
+        wofSolveBtn: $('wofSolveBtn'),
+        wofJsonModal: $('wofJsonModal'),
+        wofJsonTextarea: $('wofJsonTextarea'),
+        wofJsonErrorMsg: $('wofJsonErrorMsg'),
+        wofJsonSuccessMsg: $('wofJsonSuccessMsg'),
+        closeWofJsonModalX: $('closeWofJsonModalX'),
+        cancelWofJsonBtn: $('cancelWofJsonBtn'),
+        resetWofJsonBtn: $('resetWofJsonBtn'),
+        saveWofJsonBtn: $('saveWofJsonBtn'),
+
+        // Finish the Line Elements
+        ftlBackHubBtn: $('ftlBackHubBtn'),
+        ftlPackEveBtn: $('ftlPackEveBtn'),
+        ftlPackDayBtn: $('ftlPackDayBtn'),
+        ftlFilterAllBtn: $('ftlFilterAllBtn'),
+        ftlFilterSongsBtn: $('ftlFilterSongsBtn'),
+        ftlFilterMoviesBtn: $('ftlFilterMoviesBtn'),
+        ftlShuffleBtn: $('ftlShuffleBtn'),
+        ftlEditJsonBtn: $('ftlEditJsonBtn'),
+        ftlResetBtn: $('ftlResetBtn'),
+        ftlTeam1Card: $('ftlTeam1Card'),
+        ftlTeam2Card: $('ftlTeam2Card'),
+        ftlTeam1Name: $('ftlTeam1Name'),
+        ftlTeam2Name: $('ftlTeam2Name'),
+        ftlTeam1Score: $('ftlTeam1Score'),
+        ftlTeam2Score: $('ftlTeam2Score'),
+        ftlTeam1MinusBtn: $('ftlTeam1MinusBtn'),
+        ftlTeam1PlusBtn: $('ftlTeam1PlusBtn'),
+        ftlTeam2MinusBtn: $('ftlTeam2MinusBtn'),
+        ftlTeam2PlusBtn: $('ftlTeam2PlusBtn'),
+        ftlCardCounter: $('ftlCardCounter'),
+        ftlTypeBadge: $('ftlTypeBadge'),
+        ftlHintToggleBtn: $('ftlHintToggleBtn'),
+        ftlClockDisplay: $('ftlClockDisplay'),
+        ftlClockStartBtn: $('ftlClockStartBtn'),
+        ftlClockPauseBtn: $('ftlClockPauseBtn'),
+        ftlClockResetBtn: $('ftlClockResetBtn'),
+        ftlStageCard: $('ftlStageCard'),
+        ftlBigIcon: $('ftlBigIcon'),
+        ftlSourceTitlePill: $('ftlSourceTitlePill'),
+        ftlPromptLine: $('ftlPromptLine'),
+        ftlAnswerBox: $('ftlAnswerBox'),
+        ftlBlankLine: $('ftlBlankLine'),
+        ftlRevealedLine: $('ftlRevealedLine'),
+        ftlBuzzBanner: $('ftlBuzzBanner'),
+        ftlRedBuzzBtn: $('ftlRedBuzzBtn'),
+        ftlBlueBuzzBtn: $('ftlBlueBuzzBtn'),
+        ftlRevealBtn: $('ftlRevealBtn'),
+        ftlRedPlus1Btn: $('ftlRedPlus1Btn'),
+        ftlBluePlus1Btn: $('ftlBluePlus1Btn'),
+        ftlBonusBtn: $('ftlBonusBtn'),
+        ftlWrongStealBtn: $('ftlWrongStealBtn'),
+        ftlNextCardBtn: $('ftlNextCardBtn'),
+        ftlJsonModal: $('ftlJsonModal'),
+        ftlJsonTextarea: $('ftlJsonTextarea'),
+        ftlJsonErrorMsg: $('ftlJsonErrorMsg'),
+        ftlJsonSuccessMsg: $('ftlJsonSuccessMsg'),
+        closeFtlJsonModalX: $('closeFtlJsonModalX'),
+        cancelFtlJsonBtn: $('cancelFtlJsonBtn'),
+        resetFtlJsonBtn: $('resetFtlJsonBtn'),
+        saveFtlJsonBtn: $('saveFtlJsonBtn'),
+
         // JSON Modal
         jsonModal: $('jsonModal'),
         jsonTextarea: $('jsonTextarea'),
@@ -4608,6 +5477,8 @@
         if (state.screen === 'FINAL_FEUD') renderFinalFeud();
         if (state.screen === 'JEOPARDY') renderJeopardy();
         if (state.screen === 'PRICE') renderPriceIsRight();
+        if (state.screen === 'WHEEL') renderWheelOfFortune();
+        if (state.screen === 'FINISH') renderFinishTheLine();
       }
 
       function announce(msg) {
@@ -4672,6 +5543,8 @@
         els.buzzerScreen.classList.toggle('hidden', name !== 'BUZZER');
         els.jeopardyScreen.classList.toggle('hidden', name !== 'JEOPARDY');
         els.priceScreen.classList.toggle('hidden', name !== 'PRICE');
+        els.wheelScreen.classList.toggle('hidden', name !== 'WHEEL');
+        els.finishScreen.classList.toggle('hidden', name !== 'FINISH');
 
         if (name !== 'FINAL_FEUD') stopFFTimer();
         if (name !== 'BUZZER') stopBuzzerClock();
@@ -4680,9 +5553,9 @@
           stopJpFinalTimer();
           if (els.jpClueModal.open) els.jpClueModal.close();
         }
-        if (name !== 'PRICE') {
-          stopPriceAnimations();
-        }
+        if (name !== 'PRICE') stopPriceAnimations();
+        if (name !== 'WHEEL') stopWofSpin();
+        if (name !== 'FINISH') stopFtlClock();
 
         if (name === 'HUB') {
           document.title = 'Christmas Game Night Hub';
@@ -4706,6 +5579,12 @@
         } else if (name === 'PRICE') {
           document.title = 'The Price Is Right: Holiday Edition | Christmas Game Night';
           renderPriceIsRight();
+        } else if (name === 'WHEEL') {
+          document.title = 'Wheel of Fortune: Holiday Edition | Christmas Game Night';
+          renderWheelOfFortune();
+        } else if (name === 'FINISH') {
+          document.title = 'Finish the Line: Songs & Movies | Christmas Game Night';
+          renderFinishTheLine();
         }
       }
 
@@ -8060,6 +8939,754 @@
       }
 
       /* =========================================================================
+         12D. WHEEL OF FORTUNE: HOLIDAY EDITION ENGINE
+         ========================================================================= */
+      const WOF_VOWELS = new Set(['A', 'E', 'I', 'O', 'U']);
+      const WOF_WEDGES = [
+        { label: '$500', value: 500, type: 'cash', color: '#dc2626', text: '#ffffff' },
+        { label: '$300', value: 300, type: 'cash', color: '#2563eb', text: '#ffffff' },
+        { label: '$800', value: 800, type: 'cash', color: '#16a34a', text: '#ffffff' },
+        { label: 'BANKRUPT', value: 0, type: 'bankrupt', color: '#09090b', text: '#f87171' },
+        { label: '$400', value: 400, type: 'cash', color: '#9333ea', text: '#ffffff' },
+        { label: '$650', value: 650, type: 'cash', color: '#d97706', text: '#ffffff' },
+        { label: '$200', value: 200, type: 'cash', color: '#0891b2', text: '#ffffff' },
+        { label: 'LOSE TURN', value: 0, type: 'lose_turn', color: '#f8fafc', text: '#0f172a' },
+        { label: '$1,000', value: 1000, type: 'cash', color: '#eab308', text: '#050d26' },
+        { label: '$300', value: 300, type: 'cash', color: '#e11d48', text: '#ffffff' },
+        { label: '$500', value: 500, type: 'cash', color: '#1d4ed8', text: '#ffffff' },
+        { label: 'FREE PLAY', value: 500, type: 'free_play', color: '#10b981', text: '#050d26' },
+        { label: '$400', value: 400, type: 'cash', color: '#7c3aed', text: '#ffffff' },
+        { label: '$800', value: 800, type: 'cash', color: '#b91c1c', text: '#ffffff' },
+        { label: '$200', value: 200, type: 'cash', color: '#0284c7', text: '#ffffff' },
+        { label: '$650', value: 650, type: 'cash', color: '#15803d', text: '#ffffff' }
+      ];
+
+      function currentWofPack() {
+        return state.wof.packs[state.wof.packId] || state.wof.packs.eve;
+      }
+
+      function currentWofPuzzle() {
+        const list = currentWofPack().puzzles;
+        state.wof.puzzleIdx = Math.max(0, Math.min(list.length - 1, state.wof.puzzleIdx));
+        return list[state.wof.puzzleIdx];
+      }
+
+      function stopWofSpin() {
+        if (state.wof.spinRaf) {
+          cancelAnimationFrame(state.wof.spinRaf);
+          state.wof.spinRaf = null;
+        }
+        state.wof.spinning = false;
+      }
+
+      function initWofPuzzle(idx, resetTotals = false) {
+        stopWofSpin();
+        const list = currentWofPack().puzzles;
+        state.wof.puzzleIdx = ((idx % list.length) + list.length) % list.length;
+        if (resetTotals) state.wof.totals = [0, 0];
+        state.wof.banks = [0, 0];
+        state.wof.calledLetters = new Set();
+        state.wof.revealedLetters = new Set();
+        state.wof.currentWedge = null;
+        state.wof.buyVowelMode = false;
+        state.wof.solved = false;
+        state.wof.statusText = `${getTeamDisplayName(state.wof.activeTeam).toUpperCase()} — SPIN THE WHEEL!`;
+        if (els.wofSolveInput) els.wofSolveInput.value = '';
+      }
+
+      function layoutWofBoard(phrase) {
+        const COLS = 14;
+        const ROWS = 4;
+        const words = String(phrase || '').toUpperCase().trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          if (!cur) cur = w;
+          else if ((cur.length + 1 + w.length) <= COLS) cur += ' ' + w;
+          else {
+            lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+        // Trim or keep within 4 rows, vertically centered
+        const trimmed = lines.slice(0, ROWS);
+        const topPad = Math.floor((ROWS - trimmed.length) / 2);
+        const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(' '));
+        trimmed.forEach((line, i) => {
+          const row = topPad + i;
+          const leftPad = Math.max(0, Math.floor((COLS - line.length) / 2));
+          for (let j = 0; j < Math.min(COLS, line.length); j++) {
+            grid[row][leftPad + j] = line[j];
+          }
+        });
+        return grid;
+      }
+
+      function getWedgeAtAngle(angleRad) {
+        const n = WOF_WEDGES.length;
+        const slice = (Math.PI * 2) / n;
+        // Pointer is at top (-PI/2). Normalize wedge angle relative to top pointer.
+        const norm = (((-Math.PI / 2 - angleRad) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const idx = Math.floor(norm / slice) % n;
+        return { idx, wedge: WOF_WEDGES[idx] };
+      }
+
+      function drawWofWheel() {
+        const canvas = els.wofCanvas;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const r = Math.min(cx, cy) - 18;
+        const n = WOF_WEDGES.length;
+        const slice = (Math.PI * 2) / n;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Outer gold rim glow
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#071333';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#facc15';
+        ctx.stroke();
+
+        // Draw Wedges
+        for (let i = 0; i < n; i++) {
+          const start = state.wof.angle + i * slice;
+          const end = start + slice;
+          const wedge = WOF_WEDGES[i];
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, start, end);
+          ctx.closePath();
+          ctx.fillStyle = wedge.color;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#fde047';
+          ctx.stroke();
+
+          // Label rotated radially
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(start + slice / 2);
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = wedge.text;
+          ctx.font = `700 ${wedge.label.length > 6 ? 10.5 : 13.5}px Oswald, sans-serif`;
+          ctx.fillText(wedge.label, r - 12, 0);
+          ctx.restore();
+
+          // Metallic rim peg
+          const px = cx + Math.cos(start) * (r + 1);
+          const py = cy + Math.sin(start) * (r + 1);
+          ctx.beginPath();
+          ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#fef08a';
+          ctx.fill();
+        }
+
+        // Center Hub Cap
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+        ctx.fillStyle = '#081740';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#facc15';
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.font = '700 11px Oswald, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SPIN', cx, cy);
+
+        // Top Gold Pointer Triangle (12 o'clock)
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r + 8);
+        ctx.lineTo(cx - 11, cy - r - 13);
+        ctx.lineTo(cx + 11, cy - r - 13);
+        ctx.closePath();
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#78350f';
+        ctx.stroke();
+      }
+
+      function spinWofWheel(forcedWedgeIdx = null) {
+        const wof = state.wof;
+        if (wof.spinning || wof.solved) return;
+        AudioFX.unlock();
+        wof.spinning = true;
+        wof.buyVowelMode = false;
+        wof.currentWedge = null;
+        wof.statusText = `${getTeamDisplayName(wof.activeTeam).toUpperCase()} IS SPINNING...`;
+        renderWheelOfFortune();
+
+        const startAngle = wof.angle;
+        const n = WOF_WEDGES.length;
+        const slice = (Math.PI * 2) / n;
+        let totalRot;
+        if (typeof forcedWedgeIdx === 'number' && forcedWedgeIdx >= 0 && forcedWedgeIdx < n) {
+          const targetAngle = -Math.PI / 2 - (forcedWedgeIdx + 0.5) * slice;
+          const delta = (((targetAngle - startAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          totalRot = Math.PI * 2 * 4 + delta;
+        } else {
+          totalRot = Math.PI * 2 * (4 + Math.random() * 2.5) + Math.random() * Math.PI * 2;
+        }
+
+        const duration = 2600;
+        const t0 = performance.now();
+        let lastSegIdx = getWedgeAtAngle(wof.angle).idx;
+
+        const animate = (now) => {
+          const elapsed = now - t0;
+          const p = Math.min(1, elapsed / duration);
+          // Smooth cubic ease-out deceleration
+          const eased = 1 - Math.pow(1 - p, 3);
+          wof.angle = startAngle + totalRot * eased;
+
+          const curSeg = getWedgeAtAngle(wof.angle).idx;
+          if (curSeg !== lastSegIdx) {
+            lastSegIdx = curSeg;
+            AudioFX.wheelTick();
+          }
+
+          drawWofWheel();
+
+          if (p < 1) {
+            wof.spinRaf = requestAnimationFrame(animate);
+          } else {
+            wof.spinning = false;
+            wof.spinRaf = null;
+            resolveWofSpinResult();
+          }
+        };
+        wof.spinRaf = requestAnimationFrame(animate);
+      }
+
+      function resolveWofSpinResult() {
+        const wof = state.wof;
+        const { wedge } = getWedgeAtAngle(wof.angle);
+        const t = wof.activeTeam;
+        const tName = getTeamDisplayName(t).toUpperCase();
+
+        if (wedge.type === 'bankrupt') {
+          wof.banks[t] = 0;
+          wof.currentWedge = null;
+          wof.activeTeam = t === 0 ? 1 : 0;
+          wof.statusText = `📯 BANKRUPT! ${tName}'S ROUND BANK WIPED! TURN PASSES TO ${getTeamDisplayName(wof.activeTeam).toUpperCase()}!`;
+          AudioFX.failHorn();
+          renderWheelOfFortune();
+          return;
+        }
+
+        if (wedge.type === 'lose_turn') {
+          wof.currentWedge = null;
+          wof.activeTeam = t === 0 ? 1 : 0;
+          wof.statusText = `LOSE A TURN! ${getTeamDisplayName(wof.activeTeam).toUpperCase()} IS UP!`;
+          AudioFX.buzzer();
+          renderWheelOfFortune();
+          return;
+        }
+
+        wof.currentWedge = wedge;
+        if (wedge.type === 'free_play') {
+          wof.statusText = `✨ FREE PLAY! ${tName} — PICK ANY LETTER (FREE VOWEL OR $500 CONSONANT, NO PENALTY)!`;
+          AudioFX.dailyDouble();
+        } else {
+          wof.statusText = `${tName} SPUN ${wedge.label}! PICK A CONSONANT!`;
+          AudioFX.ding();
+        }
+        renderWheelOfFortune();
+      }
+
+      function callWofLetter(letter) {
+        const wof = state.wof;
+        if (wof.spinning || wof.solved) return;
+        const ch = String(letter).toUpperCase();
+        if (wof.calledLetters.has(ch)) return;
+
+        const isVowel = WOF_VOWELS.has(ch);
+        const isFreePlay = wof.currentWedge && wof.currentWedge.type === 'free_play';
+        const t = wof.activeTeam;
+        const tName = getTeamDisplayName(t).toUpperCase();
+
+        if (isVowel) {
+          if (!isFreePlay && !wof.buyVowelMode) return;
+          if (!isFreePlay && wof.banks[t] < 250) return;
+          if (!isFreePlay) wof.banks[t] -= 250;
+          wof.buyVowelMode = false;
+        } else {
+          if (!wof.currentWedge) return;
+        }
+
+        AudioFX.unlock();
+        wof.calledLetters.add(ch);
+        const phrase = currentWofPuzzle().phrase.toUpperCase();
+        let count = 0;
+        for (let i = 0; i < phrase.length; i++) {
+          if (phrase[i] === ch) count++;
+        }
+
+        const wedgeVal = wof.currentWedge ? wof.currentWedge.value : 0;
+        wof.currentWedge = null;
+
+        if (count > 0) {
+          wof.revealedLetters.add(ch);
+          if (!isVowel) {
+            const earned = wedgeVal * count;
+            wof.banks[t] += earned;
+            wof.statusText = `✅ ${count} "${ch}"${count === 1 ? '' : "'s"}! +${formatDollars(earned)} TO ${tName}'S BANK! SPIN, BUY VOWEL, OR SOLVE!`;
+          } else {
+            wof.statusText = `✅ ${count} "${ch}"${count === 1 ? '' : "'s"}! ${tName} KEEPS CONTROL!`;
+          }
+          // Chime once per occurrence
+          for (let k = 0; k < Math.min(count, 4); k++) {
+            setTimeout(() => AudioFX.ding(), k * 160);
+          }
+          // Check if every letter in puzzle is now revealed
+          const allLetters = [...new Set(phrase.replace(/[^A-Z]/g, '').split(''))];
+          if (allLetters.every((l) => wof.revealedLetters.has(l))) {
+            completeWofSolve(t);
+            return;
+          }
+        } else {
+          if (isFreePlay) {
+            wof.statusText = `NO "${ch}" — FREE PLAY PROTECTS ${tName}'S TURN! SPIN AGAIN!`;
+            AudioFX.tick();
+          } else {
+            wof.activeTeam = t === 0 ? 1 : 0;
+            wof.statusText = `NO "${ch}"! TURN PASSES TO ${getTeamDisplayName(wof.activeTeam).toUpperCase()}!`;
+            AudioFX.buzzer();
+          }
+        }
+        renderWheelOfFortune();
+      }
+
+      function completeWofSolve(winnerIdx) {
+        const wof = state.wof;
+        const phrase = currentWofPuzzle().phrase.toUpperCase();
+        for (const c of phrase) {
+          if (/[A-Z]/.test(c)) wof.revealedLetters.add(c);
+        }
+        const prize = wof.banks[winnerIdx] > 0 ? wof.banks[winnerIdx] : 500;
+        wof.totals[winnerIdx] += prize;
+        wof.solved = true;
+        wof.currentWedge = null;
+        wof.buyVowelMode = false;
+        wof.statusText = `🎉 SOLVED! ${getTeamDisplayName(winnerIdx).toUpperCase()} WINS +${formatDollars(prize)}! 🎉`;
+        AudioFX.win();
+        launchConfetti();
+        renderWheelOfFortune();
+      }
+
+      function attemptWofSolve(rawGuess) {
+        const wof = state.wof;
+        if (wof.spinning || wof.solved) return;
+        const clean = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        const g = clean(rawGuess);
+        if (!g) return;
+        AudioFX.unlock();
+        const target = clean(currentWofPuzzle().phrase);
+        els.wofSolveInput.value = '';
+        if (g === target) {
+          completeWofSolve(wof.activeTeam);
+        } else {
+          const prev = getTeamDisplayName(wof.activeTeam).toUpperCase();
+          wof.activeTeam = wof.activeTeam === 0 ? 1 : 0;
+          wof.currentWedge = null;
+          wof.buyVowelMode = false;
+          wof.statusText = `NOT QUITE, ${prev}! TURN PASSES TO ${getTeamDisplayName(wof.activeTeam).toUpperCase()}!`;
+          AudioFX.buzzer();
+          renderWheelOfFortune();
+        }
+      }
+
+      function revealOneWofLetter() {
+        const wof = state.wof;
+        if (wof.solved) return;
+        const phrase = currentWofPuzzle().phrase.toUpperCase();
+        const unrevealed = [...new Set(phrase.replace(/[^A-Z]/g, '').split(''))].filter((l) => !wof.revealedLetters.has(l));
+        if (!unrevealed.length) return;
+        const pick = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+        wof.calledLetters.add(pick);
+        wof.revealedLetters.add(pick);
+        AudioFX.ding();
+        wof.statusText = `HOST REVEALED "${pick}"!`;
+        if (unrevealed.length === 1) {
+          wof.solved = true;
+        }
+        renderWheelOfFortune();
+      }
+
+      function renderWheelOfFortune() {
+        const wof = state.wof;
+        const pack = currentWofPack();
+        const puzzle = currentWofPuzzle();
+        const t0 = getTeamDisplayName(0);
+        const t1 = getTeamDisplayName(1);
+
+        // Pack switcher
+        const isEve = wof.packId === 'eve';
+        els.wofPackEveBtn.setAttribute('aria-checked', String(isEve));
+        els.wofPackDayBtn.setAttribute('aria-checked', String(!isEve));
+        els.wofPackEveBtn.className = isEve
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+        els.wofPackDayBtn.className = !isEve
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+
+        els.wofPuzzleCounter.textContent = `PUZZLE ${wof.puzzleIdx + 1} / ${pack.puzzles.length}`;
+
+        // Team cards
+        els.wofTeam1Name.textContent = t0;
+        els.wofTeam2Name.textContent = t1;
+        els.wofTeam1Total.textContent = formatDollars(wof.totals[0]);
+        els.wofTeam2Total.textContent = formatDollars(wof.totals[1]);
+        els.wofTeam1Bank.textContent = formatDollars(wof.banks[0]);
+        els.wofTeam2Bank.textContent = formatDollars(wof.banks[1]);
+        els.wofTeam1Card.classList.toggle('team-red-active', wof.activeTeam === 0);
+        els.wofTeam2Card.classList.toggle('team-blue-active', wof.activeTeam === 1);
+
+        // Category & Status
+        els.wofCategoryBanner.textContent = `CATEGORY: ${puzzle.category.toUpperCase()}`;
+        els.wofTurnStatus.textContent = `${getTeamDisplayName(wof.activeTeam)}'s Turn`;
+        els.wofSpinBanner.textContent = wof.statusText;
+
+        // Spin & Buy Vowel Buttons
+        const canBuyVowel = !wof.spinning && !wof.solved && !wof.currentWedge && wof.banks[wof.activeTeam] >= 250;
+        els.wofSpinBtn.disabled = wof.spinning || wof.solved || wof.currentWedge !== null;
+        els.wofSpinBtn.classList.toggle('opacity-45', els.wofSpinBtn.disabled);
+        els.wofBuyVowelBtn.disabled = !canBuyVowel && !wof.buyVowelMode;
+        els.wofBuyVowelBtn.textContent = wof.buyVowelMode ? 'Cancel Vowel' : 'Buy Vowel ($250)';
+        els.wofBuyVowelBtn.classList.toggle('ring-2', wof.buyVowelMode);
+        els.wofBuyVowelBtn.classList.toggle('ring-gold-300', wof.buyVowelMode);
+
+        // 4-Row Letter Board
+        const grid = layoutWofBoard(puzzle.phrase);
+        els.wofBoardGrid.innerHTML = grid.map((row) => `
+          <div class="grid gap-1" style="grid-template-columns: repeat(14, minmax(0, 1fr));">
+            ${row.map((ch) => {
+              if (ch === ' ') {
+                return `<div class="wof-tile-blank rounded-md" aria-hidden="true"></div>`;
+              }
+              const isLetter = /[A-Z]/.test(ch);
+              const isShown = !isLetter || wof.revealedLetters.has(ch) || wof.solved;
+              if (isShown) {
+                return `<div class="wof-tile-revealed rounded-md flex items-center justify-center font-display font-bold text-xl lg:text-3xl leading-none">${escapeHtml(ch)}</div>`;
+              }
+              return `<div class="wof-tile-hidden rounded-md" aria-label="Hidden letter"></div>`;
+            }).join('')}
+          </div>
+        `).join('');
+
+        // On-Screen A-Z Keyboard
+        const isFreePlay = wof.currentWedge && wof.currentWedge.type === 'free_play';
+        const consonantsOpen = !wof.spinning && !wof.solved && wof.currentWedge !== null && !wof.buyVowelMode;
+        const vowelsOpen = !wof.spinning && !wof.solved && (wof.buyVowelMode || isFreePlay);
+
+        els.wofKeyboard.innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l) => {
+          const used = wof.calledLetters.has(l);
+          const isV = WOF_VOWELS.has(l);
+          const enabled = !used && (isV ? vowelsOpen : consonantsOpen);
+          const style = used
+            ? 'bg-stage-950/60 border-blue-900/40 text-blue-400/25 cursor-not-allowed'
+            : isV && vowelsOpen
+              ? 'bg-gold-400 hover:bg-yellow-300 border-yellow-100 text-stage-950 font-bold shadow cursor-pointer'
+              : enabled
+                ? 'bg-stage-800 hover:bg-purple-600 border-purple-300/60 text-white cursor-pointer'
+                : 'bg-stage-950/80 border-blue-400/20 text-blue-300/45 cursor-not-allowed';
+          return `<button type="button" data-wof-key="${l}" ${enabled ? '' : 'disabled'}
+            class="py-1.5 rounded-lg border font-display font-bold text-sm lg:text-base transition ${style}">${l}</button>`;
+        }).join('');
+
+        els.wofKeyboard.querySelectorAll('[data-wof-key]').forEach((b) => {
+          b.addEventListener('click', () => callWofLetter(b.dataset.wofKey));
+        });
+
+        drawWofWheel();
+      }
+
+      function openWofJsonModal() {
+        els.wofJsonTextarea.value = JSON.stringify(state.wof.packs, null, 2);
+        els.wofJsonErrorMsg.classList.add('hidden');
+        els.wofJsonSuccessMsg.classList.add('hidden');
+        els.wofJsonModal.showModal();
+      }
+
+      function saveCustomWofJson() {
+        els.wofJsonErrorMsg.classList.add('hidden');
+        els.wofJsonSuccessMsg.classList.add('hidden');
+        try {
+          const parsed = JSON.parse(els.wofJsonTextarea.value);
+          const check = validateWheelPacksSchema(parsed);
+          if (!check.ok) {
+            els.wofJsonErrorMsg.textContent = check.error;
+            els.wofJsonErrorMsg.classList.remove('hidden');
+            return;
+          }
+          state.wof.packs = parsed;
+          state.wof.isCustom = true;
+          try { localStorage.setItem(WOF_STORAGE_KEY, JSON.stringify(parsed)); } catch (e) {}
+          els.wofJsonSuccessMsg.textContent = 'Custom Wheel packs saved!';
+          els.wofJsonSuccessMsg.classList.remove('hidden');
+          initWofPuzzle(0, false);
+          renderWheelOfFortune();
+        } catch (err) {
+          els.wofJsonErrorMsg.textContent = `Invalid JSON: ${err.message}`;
+          els.wofJsonErrorMsg.classList.remove('hidden');
+        }
+      }
+
+      function resetDefaultWofJson() {
+        state.wof.packs = deepClone(DEFAULT_WHEEL_PACKS);
+        state.wof.isCustom = false;
+        try { localStorage.removeItem(WOF_STORAGE_KEY); } catch (e) {}
+        els.wofJsonTextarea.value = JSON.stringify(state.wof.packs, null, 2);
+        els.wofJsonErrorMsg.classList.add('hidden');
+        els.wofJsonSuccessMsg.textContent = 'Restored default Wheel packs!';
+        els.wofJsonSuccessMsg.classList.remove('hidden');
+        initWofPuzzle(0, false);
+        renderWheelOfFortune();
+      }
+
+      /* =========================================================================
+         12E. FINISH THE LINE: SONGS & MOVIES (BUZZER BLITZ ENGINE)
+         ========================================================================= */
+      function currentFtlPack() {
+        return state.ftl.packs[state.ftl.packId] || state.ftl.packs.eve;
+      }
+
+      function buildFtlDeck(shuffle = false) {
+        const allCards = currentFtlPack().cards;
+        const filtered = state.ftl.filter === 'all'
+          ? allCards.slice()
+          : allCards.filter((c) => c.type === state.ftl.filter);
+        if (shuffle) {
+          for (let i = filtered.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+          }
+        }
+        state.ftl.deck = filtered.length ? filtered : allCards.slice();
+        state.ftl.cardIdx = 0;
+        resetFtlCardState();
+      }
+
+      function stopFtlClock() {
+        if (state.ftl.clockHandle) {
+          clearInterval(state.ftl.clockHandle);
+          state.ftl.clockHandle = null;
+        }
+        state.ftl.clockRunning = false;
+      }
+
+      function renderFtlClock() {
+        const s = state.ftl.clockSec;
+        els.ftlClockDisplay.textContent = String(s);
+        els.ftlClockDisplay.classList.toggle('text-red-400', s <= 5);
+        els.ftlClockDisplay.classList.toggle('text-gold-300', s > 5);
+      }
+
+      function startFtlClock() {
+        AudioFX.unlock();
+        if (state.ftl.clockRunning || state.ftl.clockSec <= 0) return;
+        state.ftl.clockRunning = true;
+        AudioFX.tick();
+        state.ftl.clockHandle = setInterval(() => {
+          state.ftl.clockSec = Math.max(0, state.ftl.clockSec - 1);
+          renderFtlClock();
+          if (state.ftl.clockSec === 0) {
+            stopFtlClock();
+            AudioFX.buzzer();
+          } else if (state.ftl.clockSec <= 5) {
+            AudioFX.tick();
+          }
+        }, 1000);
+      }
+
+      function resetFtlClock() {
+        stopFtlClock();
+        state.ftl.clockSec = 15;
+        renderFtlClock();
+      }
+
+      function resetFtlCardState() {
+        state.ftl.buzzedTeam = null;
+        state.ftl.revealed = false;
+        state.ftl.hintShown = false;
+        state.ftl.bannerText = 'Press R (Red) or B (Blue) to buzz in first!';
+        resetFtlClock();
+      }
+
+      function ftlBuzzTeam(teamIdx) {
+        AudioFX.unlock();
+        state.ftl.buzzedTeam = teamIdx;
+        state.ftl.lastScoredTeam = teamIdx;
+        AudioFX.buzzIn(teamIdx);
+        triggerScreenBorderFlash(teamIdx);
+        state.ftl.bannerText = `${teamIdx === 0 ? '🔴' : '🔵'} ${getTeamDisplayName(teamIdx).toUpperCase()} BUZZED FIRST! FINISH THE LINE!`;
+        renderFinishTheLine();
+      }
+
+      function ftlWrongOrSteal() {
+        AudioFX.unlock();
+        AudioFX.buzzer();
+        const prev = state.ftl.buzzedTeam;
+        const other = prev === 0 ? 1 : prev === 1 ? 0 : null;
+        state.ftl.buzzedTeam = null;
+        state.ftl.bannerText = other !== null
+          ? `MISSED! CARD STAYS OPEN — ${getTeamDisplayName(other).toUpperCase()} CAN BUZZ IN TO STEAL!`
+          : 'MISSED! CARD STAYS OPEN FOR THE OTHER TEAM TO STEAL!';
+        renderFinishTheLine();
+      }
+
+      function ftlAwardPoint(teamIdx, delta, isBonus = false) {
+        AudioFX.unlock();
+        state.ftl.scores[teamIdx] = Math.max(0, state.ftl.scores[teamIdx] + delta);
+        state.ftl.lastScoredTeam = teamIdx;
+        if (isBonus) {
+          AudioFX.win();
+          state.ftl.bannerText = `🌟 BONUS +1 (SANG / ACTED IT!) FOR ${getTeamDisplayName(teamIdx).toUpperCase()}!`;
+        } else if (delta > 0) {
+          AudioFX.ding();
+          state.ftl.bannerText = `✅ +1 POINT TO ${getTeamDisplayName(teamIdx).toUpperCase()}!`;
+        } else {
+          AudioFX.tick();
+        }
+        renderFinishTheLine();
+      }
+
+      function renderFinishTheLine() {
+        const ftl = state.ftl;
+        if (!ftl.deck.length) buildFtlDeck(false);
+        const card = ftl.deck[ftl.cardIdx] || ftl.deck[0];
+        const t0 = getTeamDisplayName(0);
+        const t1 = getTeamDisplayName(1);
+
+        // Pack Switcher
+        const isEve = ftl.packId === 'eve';
+        els.ftlPackEveBtn.setAttribute('aria-checked', String(isEve));
+        els.ftlPackDayBtn.setAttribute('aria-checked', String(!isEve));
+        els.ftlPackEveBtn.className = isEve
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+        els.ftlPackDayBtn.className = !isEve
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+
+        // Filter Chips
+        [
+          { btn: els.ftlFilterAllBtn, key: 'all' },
+          { btn: els.ftlFilterSongsBtn, key: 'song' },
+          { btn: els.ftlFilterMoviesBtn, key: 'movie' }
+        ].forEach(({ btn, key }) => {
+          const active = ftl.filter === key;
+          btn.setAttribute('aria-checked', String(active));
+          btn.className = active
+            ? 'px-2.5 py-0.5 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer'
+            : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer';
+        });
+
+        // Scorecards & Active Buzzer Glow
+        els.ftlTeam1Name.textContent = t0;
+        els.ftlTeam2Name.textContent = t1;
+        els.ftlTeam1Score.textContent = String(ftl.scores[0]);
+        els.ftlTeam2Score.textContent = String(ftl.scores[1]);
+        els.ftlTeam1Card.classList.toggle('team-red-active', ftl.buzzedTeam === 0);
+        els.ftlTeam2Card.classList.toggle('team-blue-active', ftl.buzzedTeam === 1);
+        els.ftlStageCard.classList.remove('team-red-active', 'team-blue-active');
+        if (ftl.buzzedTeam === 0) els.ftlStageCard.classList.add('team-red-active');
+        else if (ftl.buzzedTeam === 1) els.ftlStageCard.classList.add('team-blue-active');
+        els.finishScreen.classList.toggle('ring-4', ftl.buzzedTeam !== null);
+        els.finishScreen.classList.toggle('ring-inset', ftl.buzzedTeam !== null);
+        els.finishScreen.classList.toggle('ring-red-500/85', ftl.buzzedTeam === 0);
+        els.finishScreen.classList.toggle('ring-blue-500/85', ftl.buzzedTeam === 1);
+
+        // Card Details
+        const isSong = card.type === 'song';
+        els.ftlCardCounter.textContent = `Card ${ftl.cardIdx + 1} of ${ftl.deck.length}`;
+        els.ftlTypeBadge.textContent = isSong ? '🎵 CHRISTMAS SONG' : '🎬 HOLIDAY MOVIE';
+        els.ftlBigIcon.textContent = isSong ? '🎵' : '🎬';
+        els.ftlSourceTitlePill.textContent = `Source: ${card.title}`;
+        els.ftlSourceTitlePill.classList.toggle('hidden', !ftl.hintShown && !ftl.revealed);
+        els.ftlHintToggleBtn.textContent = ftl.hintShown ? 'Hide Source Title' : 'Show Source Title';
+
+        els.ftlPromptLine.textContent = `"${card.prompt}"`;
+        els.ftlBlankLine.classList.toggle('hidden', ftl.revealed);
+        els.ftlRevealedLine.classList.toggle('hidden', !ftl.revealed);
+        els.ftlRevealedLine.textContent = `"${card.answer}"`;
+        els.ftlAnswerBox.classList.toggle('border-solid', ftl.revealed);
+        els.ftlAnswerBox.classList.toggle('bg-gold-400/15', ftl.revealed);
+        els.ftlRevealBtn.textContent = ftl.revealed ? 'Hide Line' : 'Reveal Line';
+
+        els.ftlBuzzBanner.textContent = ftl.bannerText;
+        els.ftlBuzzBanner.className = ftl.buzzedTeam === 0
+          ? 'text-base lg:text-lg font-display uppercase tracking-wider font-bold text-red-300 min-h-[1.5rem]'
+          : ftl.buzzedTeam === 1
+            ? 'text-base lg:text-lg font-display uppercase tracking-wider font-bold text-blue-300 min-h-[1.5rem]'
+            : 'text-sm lg:text-base font-display uppercase tracking-wider font-bold text-gold-300 min-h-[1.5rem]';
+
+        els.ftlRedBuzzBtn.classList.toggle('ring-4', ftl.buzzedTeam === 0);
+        els.ftlRedBuzzBtn.classList.toggle('ring-red-200', ftl.buzzedTeam === 0);
+        els.ftlBlueBuzzBtn.classList.toggle('ring-4', ftl.buzzedTeam === 1);
+        els.ftlBlueBuzzBtn.classList.toggle('ring-blue-200', ftl.buzzedTeam === 1);
+
+        renderFtlClock();
+      }
+
+      function openFtlJsonModal() {
+        els.ftlJsonTextarea.value = JSON.stringify(state.ftl.packs, null, 2);
+        els.ftlJsonErrorMsg.classList.add('hidden');
+        els.ftlJsonSuccessMsg.classList.add('hidden');
+        els.ftlJsonModal.showModal();
+      }
+
+      function saveCustomFtlJson() {
+        els.ftlJsonErrorMsg.classList.add('hidden');
+        els.ftlJsonSuccessMsg.classList.add('hidden');
+        try {
+          const parsed = JSON.parse(els.ftlJsonTextarea.value);
+          const check = validateFinishPacksSchema(parsed);
+          if (!check.ok) {
+            els.ftlJsonErrorMsg.textContent = check.error;
+            els.ftlJsonErrorMsg.classList.remove('hidden');
+            return;
+          }
+          state.ftl.packs = parsed;
+          state.ftl.isCustom = true;
+          try { localStorage.setItem(FTL_STORAGE_KEY, JSON.stringify(parsed)); } catch (e) {}
+          els.ftlJsonSuccessMsg.textContent = 'Custom Finish the Line packs saved!';
+          els.ftlJsonSuccessMsg.classList.remove('hidden');
+          buildFtlDeck(false);
+          renderFinishTheLine();
+        } catch (err) {
+          els.ftlJsonErrorMsg.textContent = `Invalid JSON: ${err.message}`;
+          els.ftlJsonErrorMsg.classList.remove('hidden');
+        }
+      }
+
+      function resetDefaultFtlJson() {
+        state.ftl.packs = deepClone(DEFAULT_FINISH_PACKS);
+        state.ftl.isCustom = false;
+        try { localStorage.removeItem(FTL_STORAGE_KEY); } catch (e) {}
+        els.ftlJsonTextarea.value = JSON.stringify(state.ftl.packs, null, 2);
+        els.ftlJsonErrorMsg.classList.add('hidden');
+        els.ftlJsonSuccessMsg.textContent = 'Restored default Finish the Line packs!';
+        els.ftlJsonSuccessMsg.classList.remove('hidden');
+        buildFtlDeck(false);
+        renderFinishTheLine();
+      }
+
+      /* =========================================================================
          13. EDIT QUESTIONS JSON MODAL (NATIVE <dialog> + SAFARI FALLBACK)
          ========================================================================= */
       function openJsonModal() {
@@ -8120,7 +9747,7 @@
           const r = dialog.getBoundingClientRect();
           return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
         };
-        [els.jsonModal, els.jpJsonModal, els.prJsonModal].forEach((dlg) => {
+        [els.jsonModal, els.jpJsonModal, els.prJsonModal, els.wofJsonModal, els.ftlJsonModal].forEach((dlg) => {
           let pressedOutside = false;
           dlg.addEventListener('pointerdown', (e) => {
             pressedOutside = isOutside(e, dlg);
@@ -8177,6 +9804,16 @@
         AudioFX.unlock();
         AudioFX.tick();
         showScreen('PRICE');
+      });
+      els.launchWheelBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.tick();
+        showScreen('WHEEL');
+      });
+      els.launchFinishBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.tick();
+        showScreen('FINISH');
       });
       els.launchBuzzerBtn.addEventListener('click', () => {
         AudioFX.unlock();
@@ -8576,10 +10213,154 @@
       els.savePrJsonBtn.addEventListener('click', saveCustomPrJson);
       els.resetPrJsonBtn.addEventListener('click', resetDefaultPrJson);
 
-      // Global Hotkeys (Family Feud + Jeopardy Clue Modal + Price Is Right Higher/Lower + Epic Buzzer Scoreboard)
+      // Wheel of Fortune Controls
+      els.wofBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+      els.wofPackEveBtn.addEventListener('click', () => {
+        state.wof.packId = 'eve';
+        initWofPuzzle(0, false);
+        AudioFX.flip();
+        renderWheelOfFortune();
+      });
+      els.wofPackDayBtn.addEventListener('click', () => {
+        state.wof.packId = 'day';
+        initWofPuzzle(0, false);
+        AudioFX.flip();
+        renderWheelOfFortune();
+      });
+      els.wofSelectRedBtn.addEventListener('click', () => {
+        state.wof.activeTeam = 0;
+        AudioFX.tick();
+        renderWheelOfFortune();
+      });
+      els.wofSelectBlueBtn.addEventListener('click', () => {
+        state.wof.activeTeam = 1;
+        AudioFX.tick();
+        renderWheelOfFortune();
+      });
+      els.wofTeam1MinusBtn.addEventListener('click', () => {
+        state.wof.totals[0] = Math.max(0, state.wof.totals[0] - 100);
+        AudioFX.tick();
+        renderWheelOfFortune();
+      });
+      els.wofTeam1PlusBtn.addEventListener('click', () => {
+        state.wof.totals[0] += 100;
+        AudioFX.ding();
+        renderWheelOfFortune();
+      });
+      els.wofTeam2MinusBtn.addEventListener('click', () => {
+        state.wof.totals[1] = Math.max(0, state.wof.totals[1] - 100);
+        AudioFX.tick();
+        renderWheelOfFortune();
+      });
+      els.wofTeam2PlusBtn.addEventListener('click', () => {
+        state.wof.totals[1] += 100;
+        AudioFX.ding();
+        renderWheelOfFortune();
+      });
+      els.wofSpinBtn.addEventListener('click', () => spinWofWheel());
+      els.wofBuyVowelBtn.addEventListener('click', () => {
+        state.wof.buyVowelMode = !state.wof.buyVowelMode;
+        AudioFX.tick();
+        renderWheelOfFortune();
+      });
+      els.wofRevealLetterBtn.addEventListener('click', revealOneWofLetter);
+      els.wofNextPuzzleBtn.addEventListener('click', () => {
+        initWofPuzzle(state.wof.puzzleIdx + 1, false);
+        AudioFX.flip();
+        renderWheelOfFortune();
+      });
+      els.wofResetBtn.addEventListener('click', () => {
+        initWofPuzzle(0, true);
+        AudioFX.flip();
+        renderWheelOfFortune();
+      });
+      els.wofSolveForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        attemptWofSolve(els.wofSolveInput.value);
+      });
+      els.wofEditJsonBtn.addEventListener('click', openWofJsonModal);
+      els.closeWofJsonModalX.addEventListener('click', () => els.wofJsonModal.close());
+      els.cancelWofJsonBtn.addEventListener('click', () => els.wofJsonModal.close());
+      els.saveWofJsonBtn.addEventListener('click', saveCustomWofJson);
+      els.resetWofJsonBtn.addEventListener('click', resetDefaultWofJson);
+
+      // Finish the Line Controls
+      els.ftlBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+      els.ftlPackEveBtn.addEventListener('click', () => {
+        state.ftl.packId = 'eve';
+        buildFtlDeck(false);
+        AudioFX.flip();
+        renderFinishTheLine();
+      });
+      els.ftlPackDayBtn.addEventListener('click', () => {
+        state.ftl.packId = 'day';
+        buildFtlDeck(false);
+        AudioFX.flip();
+        renderFinishTheLine();
+      });
+      [els.ftlFilterAllBtn, els.ftlFilterSongsBtn, els.ftlFilterMoviesBtn].forEach((b) => {
+        b.addEventListener('click', () => {
+          state.ftl.filter = b.dataset.ftlFilter;
+          buildFtlDeck(false);
+          AudioFX.tick();
+          renderFinishTheLine();
+        });
+      });
+      els.ftlShuffleBtn.addEventListener('click', () => {
+        buildFtlDeck(true);
+        AudioFX.flip();
+        renderFinishTheLine();
+      });
+      els.ftlResetBtn.addEventListener('click', () => {
+        state.ftl.scores = [0, 0];
+        buildFtlDeck(false);
+        AudioFX.flip();
+        renderFinishTheLine();
+      });
+      els.ftlTeam1MinusBtn.addEventListener('click', () => ftlAwardPoint(0, -1, false));
+      els.ftlTeam1PlusBtn.addEventListener('click', () => ftlAwardPoint(0, 1, false));
+      els.ftlTeam2MinusBtn.addEventListener('click', () => ftlAwardPoint(1, -1, false));
+      els.ftlTeam2PlusBtn.addEventListener('click', () => ftlAwardPoint(1, 1, false));
+      els.ftlHintToggleBtn.addEventListener('click', () => {
+        state.ftl.hintShown = !state.ftl.hintShown;
+        AudioFX.tick();
+        renderFinishTheLine();
+      });
+      els.ftlClockStartBtn.addEventListener('click', startFtlClock);
+      els.ftlClockPauseBtn.addEventListener('click', stopFtlClock);
+      els.ftlClockResetBtn.addEventListener('click', resetFtlClock);
+      els.ftlRedBuzzBtn.addEventListener('click', () => ftlBuzzTeam(0));
+      els.ftlBlueBuzzBtn.addEventListener('click', () => ftlBuzzTeam(1));
+      els.ftlRevealBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        state.ftl.revealed = !state.ftl.revealed;
+        if (state.ftl.revealed) AudioFX.ding();
+        else AudioFX.flip();
+        renderFinishTheLine();
+      });
+      els.ftlRedPlus1Btn.addEventListener('click', () => ftlAwardPoint(0, 1, false));
+      els.ftlBluePlus1Btn.addEventListener('click', () => ftlAwardPoint(1, 1, false));
+      els.ftlBonusBtn.addEventListener('click', () => {
+        const targetTeam = state.ftl.buzzedTeam !== null ? state.ftl.buzzedTeam : state.ftl.lastScoredTeam;
+        ftlAwardPoint(targetTeam, 1, true);
+      });
+      els.ftlWrongStealBtn.addEventListener('click', ftlWrongOrSteal);
+      els.ftlNextCardBtn.addEventListener('click', () => {
+        state.ftl.cardIdx = (state.ftl.cardIdx + 1) % state.ftl.deck.length;
+        resetFtlCardState();
+        AudioFX.flip();
+        renderFinishTheLine();
+      });
+      els.ftlEditJsonBtn.addEventListener('click', openFtlJsonModal);
+      els.closeFtlJsonModalX.addEventListener('click', () => els.ftlJsonModal.close());
+      els.cancelFtlJsonBtn.addEventListener('click', () => els.ftlJsonModal.close());
+      els.saveFtlJsonBtn.addEventListener('click', saveCustomFtlJson);
+      els.resetFtlJsonBtn.addEventListener('click', resetDefaultFtlJson);
+
+      // Global Hotkeys (All 6 Modes)
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (els.jsonModal.open || els.jpJsonModal.open || els.prJsonModal.open) return;
+        if (els.jsonModal.open || els.jpJsonModal.open || els.prJsonModal.open || els.wofJsonModal.open || els.ftlJsonModal.open) return;
 
         const target = e.target;
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
@@ -8593,6 +10374,29 @@
           } else if (e.key === 'b' || e.key === 'B') {
             e.preventDefault();
             jpBuzzTeam(1);
+          }
+          return;
+        }
+
+        if (state.screen === 'WHEEL' && !state.wof.spinning && !state.wof.solved) {
+          if (/^[a-zA-Z]$/.test(e.key)) {
+            const upper = e.key.toUpperCase();
+            const keyBtn = els.wofKeyboard.querySelector(`[data-wof-key="${upper}"]`);
+            if (keyBtn && !keyBtn.disabled) {
+              e.preventDefault();
+              callWofLetter(upper);
+            }
+          }
+          return;
+        }
+
+        if (state.screen === 'FINISH') {
+          if (e.key === 'r' || e.key === 'R') {
+            e.preventDefault();
+            ftlBuzzTeam(0);
+          } else if (e.key === 'b' || e.key === 'B') {
+            e.preventDefault();
+            ftlBuzzTeam(1);
           }
           return;
         }
@@ -8656,6 +10460,8 @@
       // Initial render (Game Night Launcher Hub)
       resetPlinkoGame();
       resetPunchGame();
+      initWofPuzzle(0, true);
+      buildFtlDeck(false);
       updateSoundButtons();
       showScreen('HUB');
     })();
