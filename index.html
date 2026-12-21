@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christmas Game Night — Family Feud &amp; Epic Buzzer</title>
+  <title>Christmas Game Night — Family Feud, Jeopardy!, Price Is Right &amp; Buzzer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308163a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ccircle cx='22' cy='34' r='11' fill='%23ef4444'/%3E%3Ccircle cx='42' cy='34' r='11' fill='%233b82f6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,7 +345,7 @@
   <main id="app" class="h-dvh h-screen w-screen overflow-hidden flex flex-col">
 
     <!-- ==================== 0. GAME NIGHT LAUNCHER HUB ==================== -->
-    <section id="hubScreen" aria-label="Christmas Game Night Launcher" class="h-full w-full flex flex-col items-center justify-between p-4 lg:p-6 overflow-hidden">
+    <section id="hubScreen" aria-label="Christmas Game Night Launcher" class="h-full w-full flex flex-col items-center justify-between p-3 lg:p-5 overflow-hidden">
       <!-- Top Bar -->
       <header class="w-full max-w-6xl flex items-center justify-between gap-4 shrink-0">
         <div class="flex items-center gap-2.5 text-gold-300/95 text-xs sm:text-sm font-semibold tracking-widest uppercase">
@@ -356,7 +356,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button type="button" data-sound-toggle aria-pressed="true"
-            class="px-3.5 py-2 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-white text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer flex items-center gap-1.5">
+            class="px-3.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/50 text-white text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer flex items-center gap-1.5">
             <span class="sound-icon" aria-hidden="true">🔊</span>
             <span class="sound-label">Sound: ON</span>
           </button>
@@ -364,32 +364,32 @@
       </header>
 
       <!-- Hub Main Content -->
-      <div class="w-full max-w-6xl flex-1 min-h-0 flex flex-col justify-center gap-4 lg:gap-5 py-2">
+      <div class="w-full max-w-6xl flex-1 min-h-0 flex flex-col justify-center gap-2.5 lg:gap-3.5 py-1.5">
         <!-- Marquee Header -->
         <div class="text-center shrink-0">
-          <div class="inline-block px-7 py-2.5 rounded-2xl gold-frame bg-gradient-to-b from-stage-800 via-stage-900 to-stage-950">
-            <div class="marquee-dots h-2 w-full opacity-75 mb-1" aria-hidden="true"></div>
+          <div class="inline-block px-6 py-1.5 rounded-2xl gold-frame bg-gradient-to-b from-stage-800 via-stage-900 to-stage-950">
+            <div class="marquee-dots h-1.5 w-full opacity-75 mb-0.5" aria-hidden="true"></div>
             <h1 class="font-display font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-gold-400 to-amber-500 drop-shadow"
-              style="font-size: clamp(2.1rem, 4.5vw, 3.7rem); line-height: 1.04;">
+              style="font-size: clamp(1.85rem, 3.8vw, 3.1rem); line-height: 1.04;">
               Christmas Game Night
             </h1>
-            <div class="marquee-dots h-2 w-full opacity-75 mt-1" aria-hidden="true"></div>
+            <div class="marquee-dots h-1.5 w-full opacity-75 mt-0.5" aria-hidden="true"></div>
           </div>
-          <p class="text-blue-200/90 text-sm sm:text-base mt-2 font-medium">
+          <p class="text-blue-200/90 text-xs sm:text-sm mt-1 font-medium">
             Red Buzzer vs. Blue Buzzer — Pick Your Show &amp; Customize Team Names Below
           </p>
         </div>
 
         <!-- Shared Red vs. Blue Team Name Bar -->
-        <div class="grid grid-cols-11 gap-3 items-center shrink-0">
+        <div class="grid grid-cols-11 gap-2.5 items-center shrink-0">
           <!-- Red Buzzer Team Input -->
-          <div class="col-span-5 team-red-card rounded-xl p-3 lg:p-3.5">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label for="hubTeam1Input" class="text-xs font-bold uppercase tracking-wider text-red-200">
+          <div class="col-span-5 team-red-card rounded-xl p-2.5">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="hubTeam1Input" class="text-[11px] font-bold uppercase tracking-wider text-red-200">
                 Team 1 Name
               </label>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/35 border border-red-400/75 text-red-100 text-[11px] font-bold uppercase tracking-wider">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600/35 border border-red-400/75 text-red-100 text-[10px] font-bold uppercase tracking-wider">
+                <svg aria-hidden="true" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none">
                   <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
                   <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
                 </svg>
@@ -397,24 +397,24 @@
               </span>
             </div>
             <input id="hubTeam1Input" data-team-input="0" type="text" value="Red Team" maxlength="24" autocomplete="off"
-              class="w-full px-3.5 py-2 rounded-lg bg-stage-950/90 border-2 border-red-500/60 focus:border-red-400 text-white font-display text-xl lg:text-2xl tracking-wide">
+              class="w-full px-3 py-1.5 rounded-lg bg-stage-950/90 border-2 border-red-500/60 focus:border-red-400 text-white font-display text-lg lg:text-xl tracking-wide">
           </div>
 
           <!-- Center VS Badge -->
           <div class="col-span-1 flex items-center justify-center">
-            <div class="w-11 h-11 rounded-full gold-frame bg-stage-950 flex items-center justify-center font-display font-bold text-lg text-gold-300">
+            <div class="w-10 h-10 rounded-full gold-frame bg-stage-950 flex items-center justify-center font-display font-bold text-base text-gold-300">
               VS
             </div>
           </div>
 
           <!-- Blue Buzzer Team Input -->
-          <div class="col-span-5 team-blue-card rounded-xl p-3 lg:p-3.5">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label for="hubTeam2Input" class="text-xs font-bold uppercase tracking-wider text-blue-200">
+          <div class="col-span-5 team-blue-card rounded-xl p-2.5">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="hubTeam2Input" class="text-[11px] font-bold uppercase tracking-wider text-blue-200">
                 Team 2 Name
               </label>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[11px] font-bold uppercase tracking-wider">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[10px] font-bold uppercase tracking-wider">
+                <svg aria-hidden="true" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none">
                   <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
                   <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
                 </svg>
@@ -422,32 +422,32 @@
               </span>
             </div>
             <input id="hubTeam2Input" data-team-input="1" type="text" value="Blue Team" maxlength="24" autocomplete="off"
-              class="w-full px-3.5 py-2 rounded-lg bg-stage-950/90 border-2 border-blue-500/65 focus:border-blue-400 text-white font-display text-xl lg:text-2xl tracking-wide">
+              class="w-full px-3 py-1.5 rounded-lg bg-stage-950/90 border-2 border-blue-500/65 focus:border-blue-400 text-white font-display text-lg lg:text-xl tracking-wide">
           </div>
         </div>
 
-        <!-- Three Mode Launcher Cards (16:9 3-Column Horizontal Grid) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 flex-1 min-h-0 max-h-[280px]">
+        <!-- Four Mode Launcher Cards (Balanced 2x2 Grid, 16:9 No-Scroll Fit) -->
+        <div id="hubCardGrid" class="grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 gap-3 flex-1 min-h-0 max-h-[410px]">
           <!-- Mode 1: Christmas Family Feud -->
           <button type="button" id="launchFeudBtn"
-            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-4 lg:p-5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer">
+            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
                   Full Game Show · 2 Holiday Packs
                 </span>
-                <span class="text-xl" aria-hidden="true">🎄</span>
+                <span class="text-lg" aria-hidden="true">🎄</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-gold-300 group-hover:text-yellow-200"
-                style="font-size: clamp(1.35rem, 2.05vw, 1.9rem); line-height: 1.1;">
+                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
                 Christmas Family Feud
               </h2>
-              <p class="text-blue-100/85 text-xs sm:text-sm mt-2 leading-relaxed">
-                Authentic Face-Off, Play or Pass, 1×/2×/3× multipliers, 3-strike Steal, Sudden Death, Final Feud to 200, and customizable holiday packs.
+              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
+                Authentic Face-Off, Play or Pass, 1×/2×/3× multipliers, 3-strike Steal, Sudden Death &amp; Final Feud to 200.
               </p>
             </div>
-            <div class="pt-3 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+            <div class="pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
                 Open Family Feud →
               </span>
             </div>
@@ -455,35 +455,60 @@
 
           <!-- Mode 2: Christmas Jeopardy! -->
           <button type="button" id="launchJeopardyBtn"
-            class="group rounded-2xl border-2 border-blue-400/80 hover:border-gold-400 bg-gradient-to-b from-blue-900/75 via-stage-900/95 to-stage-950/95 hover:from-blue-800/80 p-4 lg:p-5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_28px_rgba(37,99,235,0.28)]">
+            class="group rounded-2xl border-2 border-blue-400/80 hover:border-gold-400 bg-gradient-to-b from-blue-900/75 via-stage-900/95 to-stage-950/95 hover:from-blue-800/80 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_24px_rgba(37,99,235,0.25)] min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/25 border border-gold-400/75 text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/25 border border-gold-400/75 text-gold-300 text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
                   Buzzer Trivia · 2 Holiday Packs
                 </span>
-                <span class="text-xl" aria-hidden="true">⭐</span>
+                <span class="text-lg" aria-hidden="true">⭐</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300"
-                style="font-size: clamp(1.35rem, 2.05vw, 1.9rem); line-height: 1.1;">
+                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
                 Christmas Jeopardy!
               </h2>
-              <p class="text-blue-100/85 text-xs sm:text-sm mt-2 leading-relaxed">
-                5×5 holiday clue board, Daily Doubles, Double Jeopardy (2×), Final Jeopardy wagers, and Red vs. Blue buzzer spotlight.
+              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
+                5×5 holiday clue board, Daily Doubles, Double Jeopardy (2×), Final Jeopardy wagers &amp; Red vs. Blue buzzers.
               </p>
             </div>
-            <div class="pt-3 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-900 border-2 border-gold-400 text-gold-300 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+            <div class="pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-900 border-2 border-gold-400 text-gold-300 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
                 Open Jeopardy! →
               </span>
             </div>
           </button>
 
-          <!-- Mode 3: Epic Buzzer Scoreboard (Box Trivia Mode) -->
-          <button type="button" id="launchBuzzerBtn"
-            class="group rounded-2xl border-2 border-red-400/70 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-4 lg:p-5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_28px_rgba(239,68,68,0.2)]">
+          <!-- Mode 3: The Price Is Right: Holiday Edition -->
+          <button type="button" id="launchPriceBtn"
+            class="group rounded-2xl border-2 border-emerald-400/80 hover:border-gold-400 bg-gradient-to-b from-emerald-950/80 via-stage-900/95 to-stage-950/95 hover:from-emerald-900/80 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_24px_rgba(16,185,129,0.24)] min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-400/75 text-white text-[11px] font-bold uppercase tracking-wider">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-gold-400/75 text-gold-300 text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
+                  Bidding &amp; Buzzer · 2 Holiday Packs
+                </span>
+                <span class="text-lg" aria-hidden="true">🏷️</span>
+              </div>
+              <h2 class="font-display font-bold uppercase tracking-wide text-emerald-200 group-hover:text-gold-300"
+                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
+                The Price Is Right: Holiday Edition
+              </h2>
+              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
+                One Bid closest without going over, Higher or Lower Red/Blue buzzer duels &amp; 3-item Holiday Showcase Showdown.
+              </p>
+            </div>
+            <div class="pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-emerald-500 via-emerald-600 to-green-800 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+                Open Price Is Right →
+              </span>
+            </div>
+          </button>
+
+          <!-- Mode 4: Epic Buzzer Scoreboard (Box Trivia Mode) -->
+          <button type="button" id="launchBuzzerBtn"
+            class="group rounded-2xl border-2 border-red-400/70 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-3.5 lg:p-4 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_24px_rgba(239,68,68,0.2)] min-h-0">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-400/75 text-white text-[10px] lg:text-[11px] font-bold uppercase tracking-wider">
                   Box Trivia Mode · Physical Cards
                 </span>
                 <span class="inline-flex items-center gap-1" aria-hidden="true">
@@ -492,15 +517,15 @@
                 </span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300"
-                style="font-size: clamp(1.35rem, 2.05vw, 1.9rem); line-height: 1.1;">
+                style="font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.08;">
                 Epic Buzzer Scoreboard
               </h2>
-              <p class="text-blue-100/85 text-xs sm:text-sm mt-2 leading-relaxed">
-                Oversized Red vs. Blue scoreboard built for physical <em>Epic Game Show</em> trivia cards &amp; buzzers — +1/+5/+10/−1 scoring &amp; 15s Shot Clock.
+              <p class="text-blue-100/85 text-xs lg:text-sm mt-1 leading-snug">
+                Oversized Red vs. Blue scoreboard built for physical <em>Epic Game Show</em> trivia cards &amp; buzzers — +1/+5/+10/−1 &amp; 15s Shot Clock.
               </p>
             </div>
-            <div class="pt-3 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-b from-red-500 to-red-700 border border-red-200/70 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
+            <div class="pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-red-500 to-red-700 border border-red-200/70 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base shadow">
                 Open Buzzer Scoreboard →
               </span>
             </div>
@@ -509,7 +534,7 @@
       </div>
 
       <footer class="w-full max-w-6xl text-center text-blue-300/65 text-xs shrink-0">
-        Custom team names &amp; sound settings automatically carry across Family Feud, Jeopardy!, and Epic Buzzer Scoreboard
+        Custom team names &amp; sound settings automatically carry across Family Feud, Jeopardy!, Price Is Right, and Epic Buzzer Scoreboard
       </footer>
     </section>
 
@@ -523,9 +548,10 @@
             ← Back to Hub
           </button>
           <nav aria-label="Game Mode Switcher" class="hidden md:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
-            <button type="button" data-nav-mode="SETUP" class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Feud</button>
-            <button type="button" data-nav-mode="JEOPARDY" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
-            <button type="button" data-nav-mode="BUZZER" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
         </div>
         <div class="flex items-center gap-2">
@@ -717,6 +743,7 @@
           <nav aria-label="Game Mode Switcher" class="hidden xl:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-[11px] font-semibold mr-1">
             <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Feud</button>
             <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <button type="button" id="headerFinalFeudBtn"
@@ -1081,9 +1108,10 @@
             ← Back to Hub
           </button>
           <nav aria-label="Game Mode Switcher" class="hidden md:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
-            <button type="button" data-nav-mode="SETUP" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
-            <button type="button" data-nav-mode="JEOPARDY" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
-            <button type="button" data-nav-mode="BUZZER" class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Scoreboard</button>
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Scoreboard</button>
           </nav>
           <div class="pl-1">
             <h1 class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wider text-gold-300 leading-none">
@@ -1301,9 +1329,10 @@
             ← Back to Hub
           </button>
           <nav aria-label="Game Mode Switcher" class="hidden lg:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
-            <button type="button" data-nav-mode="SETUP" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
-            <button type="button" data-nav-mode="JEOPARDY" class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Jeopardy!</button>
-            <button type="button" data-nav-mode="BUZZER" class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <h1 class="font-display text-lg lg:text-2xl font-bold uppercase tracking-wider text-gold-300 leading-none pl-1">
             Christmas Jeopardy!
@@ -1646,6 +1675,430 @@
       </div>
     </section>
 
+    <!-- ==================== 6. THE PRICE IS RIGHT: HOLIDAY EDITION ==================== -->
+    <section id="priceScreen" aria-label="The Price Is Right Holiday Edition" class="hidden h-full w-full flex flex-col p-3 lg:p-4 gap-2.5 overflow-hidden transition-all">
+      <!-- Top Header -->
+      <header class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="prBackHubBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Back to Hub
+          </button>
+          <nav aria-label="Game Mode Switcher" class="hidden lg:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+          </nav>
+          <h1 class="font-display text-lg lg:text-2xl font-bold uppercase tracking-wider text-emerald-300 leading-none pl-1">
+            Price Is Right
+          </h1>
+        </div>
+
+        <!-- Center Pack + Sub-Mode Switcher -->
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-lg bg-stage-950/90 border border-emerald-400/50 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="Price Is Right Pack">
+            <button type="button" id="prPackEveBtn" data-pr-pack="eve" role="radio" aria-checked="true"
+              class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition">
+              Eve (In-Laws)
+            </button>
+            <button type="button" id="prPackDayBtn" data-pr-pack="day" role="radio" aria-checked="false"
+              class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              Day (Brother's)
+            </button>
+          </div>
+
+          <div class="inline-flex rounded-lg bg-stage-950/90 border border-gold-400/50 p-0.5 text-xs font-semibold" role="tablist" aria-label="Price Is Right Sub-Modes">
+            <button type="button" id="prTabOneBid" data-pr-mode="ONE_BID" role="tab" aria-selected="true"
+              class="px-2.5 py-1 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer transition">
+              1. One Bid
+            </button>
+            <button type="button" id="prTabHigherLower" data-pr-mode="HIGHER_LOWER" role="tab" aria-selected="false"
+              class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              2. Higher / Lower
+            </button>
+            <button type="button" id="prTabShowcase" data-pr-mode="SHOWCASE" role="tab" aria-selected="false"
+              class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              3. Showcase
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="prEditJsonBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs font-semibold cursor-pointer">
+            Edit Price Packs (JSON)
+          </button>
+          <button type="button" id="prResetBtn"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-red-900/75 border border-red-400/45 text-red-200 text-xs font-semibold cursor-pointer">
+            Reset
+          </button>
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label hidden xl:inline">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stage: Red Scorecard | Center Sub-Mode | Blue Scorecard -->
+      <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 items-stretch">
+        <!-- Red Team Scorecard -->
+        <aside id="prTeam1Card" aria-label="Red Team Price Is Right Score"
+          class="col-span-2 rounded-2xl team-red-card p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/35 border border-red-400/75 text-red-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+              </svg>
+              <span>RED BUZZER</span>
+            </div>
+            <h2 id="prTeam1Name" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Red Team
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-red-500/70 py-4 px-2 shadow-inner">
+              <div id="prTeam1Score" class="font-display font-bold text-red-300 tabular-nums leading-none"
+                style="font-size: clamp(2rem, 3.6vw, 3.3rem);">
+                $0
+              </div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-red-200/70 mt-1.5">
+                WINNINGS
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5">
+            <button type="button" id="prTeam1MinusBtn" aria-label="Subtract $100 from Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-950/85 hover:bg-red-900 border border-red-400/45 text-red-100 font-display font-bold text-sm cursor-pointer transition">
+              −$100
+            </button>
+            <button type="button" id="prTeam1PlusBtn" aria-label="Add $100 to Red Team"
+              class="flex-1 py-1.5 rounded-lg bg-red-700/85 hover:bg-red-600 border border-red-300/60 text-white font-display font-bold text-sm cursor-pointer transition">
+              +$100
+            </button>
+          </div>
+        </aside>
+
+        <!-- Center Stage Container -->
+        <div id="prCenterStage" class="col-span-8 flex flex-col gap-2.5 min-h-0">
+
+          <!-- SUB-MODE 1: ONE BID (CLOSEST WITHOUT GOING OVER) -->
+          <div id="prOneBidView" class="flex-1 min-h-0 flex flex-col gap-2.5">
+            <!-- Sub-Header Strip -->
+            <div class="rounded-xl bg-stage-900/95 border border-emerald-400/50 px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-stage-950 font-display font-bold uppercase tracking-wider text-xs">
+                  ONE BID
+                </span>
+                <span id="prObCounter" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-semibold">
+                  ITEM 1 OF 6 • CLOSEST WITHOUT GOING OVER (+$100 / EXACT +$500)
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="prObPrevBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-semibold text-blue-100 cursor-pointer">← Prev</button>
+                <button type="button" id="prObNextBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-xs font-semibold text-gold-300 cursor-pointer">Next →</button>
+              </div>
+            </div>
+
+            <!-- Oversized Product Card + 3D Price Reveal Tag -->
+            <div class="flex-1 min-h-0 gold-frame rounded-2xl bg-gradient-to-b from-emerald-950/50 via-stage-900/95 to-stage-950/95 p-4 lg:p-5 flex items-center gap-4 lg:gap-6">
+              <!-- Product Visual (Emoji or Optional Image URL) -->
+              <div id="prObVisual" class="w-32 h-32 lg:w-40 lg:h-40 rounded-2xl bg-gradient-to-br from-stage-800 via-stage-900 to-stage-950 border-2 border-gold-400/65 flex items-center justify-center shrink-0 shadow-inner overflow-hidden p-2">
+                <span class="text-6xl lg:text-7xl" aria-hidden="true">🏠</span>
+              </div>
+
+              <!-- Product Title & Description -->
+              <div class="flex-1 min-w-0 flex flex-col justify-center gap-1.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Holiday Retail Item</span>
+                <h2 id="prObTitle" class="font-display font-bold uppercase tracking-wide text-white leading-tight"
+                  style="font-size: clamp(1.45rem, 2.5vw, 2.25rem);">
+                  Item Title
+                </h2>
+                <p id="prObDesc" class="text-blue-100/85 text-sm lg:text-base leading-relaxed">
+                  Item description goes here.
+                </p>
+              </div>
+
+              <!-- 3D Flip Actual Price Card -->
+              <div class="tile-scene w-36 h-32 lg:w-44 lg:h-40 shrink-0">
+                <div id="prObPriceCard" class="tile-card">
+                  <div class="tile-face rounded-2xl bg-gradient-to-b from-emerald-700 via-emerald-800 to-green-950 border-2 border-gold-400 flex flex-col items-center justify-center p-2 text-center shadow-lg">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">ACTUAL PRICE</span>
+                    <span class="font-display font-bold text-4xl lg:text-5xl text-gold-300 mt-1">$???</span>
+                  </div>
+                  <div class="tile-face tile-back rounded-2xl gold-points-box border-2 border-yellow-100 flex flex-col items-center justify-center p-2 text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-stage-950/80">ACTUAL PRICE</span>
+                    <span id="prObActualPrice" class="font-display font-bold text-4xl lg:text-5xl text-stage-950 tabular-nums mt-0.5">$100</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Result Banner (Exact Bonus / Winner / Overbid Re-Bid) -->
+            <div id="prObResultBanner" class="hidden rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl shrink-0"></div>
+
+            <!-- Red & Blue Whole-Dollar Bid Inputs -->
+            <div class="grid grid-cols-2 gap-3 shrink-0">
+              <div class="team-red-card rounded-xl p-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="prObRedBid" class="text-xs font-bold uppercase tracking-wider text-red-200">
+                    <span id="prObRedLabel">Red Team</span> Bid ($)
+                  </label>
+                  <button type="button" id="prObRedMaskBtn" class="px-2 py-0.5 rounded bg-red-950/80 hover:bg-red-900 border border-red-400/50 text-[11px] font-semibold text-red-100 cursor-pointer">
+                    Hide Bid
+                  </button>
+                </div>
+                <input id="prObRedBid" type="text" inputmode="numeric" autocomplete="off" placeholder="Whole dollars (e.g. 85)"
+                  class="w-full px-3.5 py-2 rounded-lg bg-stage-950 border-2 border-red-400/60 focus:border-red-300 text-white font-display text-2xl tracking-wider">
+              </div>
+
+              <div class="team-blue-card rounded-xl p-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="prObBlueBid" class="text-xs font-bold uppercase tracking-wider text-blue-200">
+                    <span id="prObBlueLabel">Blue Team</span> Bid ($)
+                  </label>
+                  <button type="button" id="prObBlueMaskBtn" class="px-2 py-0.5 rounded bg-blue-950/80 hover:bg-blue-900 border border-blue-400/50 text-[11px] font-semibold text-blue-100 cursor-pointer">
+                    Hide Bid
+                  </button>
+                </div>
+                <input id="prObBlueBid" type="text" inputmode="numeric" autocomplete="off" placeholder="Whole dollars (e.g. 95)"
+                  class="w-full px-3.5 py-2 rounded-lg bg-stage-950 border-2 border-blue-400/60 focus:border-blue-300 text-white font-display text-2xl tracking-wider">
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-between gap-3 shrink-0">
+              <div id="prObHint" class="text-xs text-blue-200/80">Enter whole-dollar bids for both teams, then reveal!</div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="prObRebidBtn"
+                  class="hidden px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shadow">
+                  ↺ Re-Bid Now
+                </button>
+                <button type="button" id="prObRevealBtn"
+                  class="px-6 py-2 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shadow-lg">
+                  Reveal Actual Price
+                </button>
+                <button type="button" id="prObAdvanceBtn"
+                  class="hidden px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-300 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer">
+                  Next Item →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 2: HIGHER OR LOWER (RED/BLUE BUZZER DUEL) -->
+          <div id="prHigherLowerView" class="hidden flex-1 min-h-0 flex flex-col gap-2.5">
+            <!-- Sub-Header Strip -->
+            <div class="rounded-xl bg-stage-900/95 border border-gold-400/50 px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-400 text-stage-950 font-display font-bold uppercase tracking-wider text-xs">
+                  HIGHER OR LOWER
+                </span>
+                <span id="prHlCounter" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-semibold">
+                  ITEM 1 OF 5 • BUZZ IN TO CALL HIGHER OR LOWER (+$100)
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="prHlPrevBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-semibold text-blue-100 cursor-pointer">← Prev</button>
+                <button type="button" id="prHlNextBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-xs font-semibold text-gold-300 cursor-pointer">Next →</button>
+              </div>
+            </div>
+
+            <!-- Product + Decoy vs True Price Stage -->
+            <div id="prHlStageCard" class="flex-1 min-h-0 gold-frame rounded-2xl bg-gradient-to-b from-stage-800/90 via-stage-900/95 to-stage-950/95 p-4 lg:p-5 flex flex-col justify-between gap-3 transition-all">
+              <div class="flex items-center gap-4">
+                <div id="prHlVisual" class="w-24 h-24 lg:w-28 lg:h-28 rounded-2xl bg-stage-950 border-2 border-gold-400/65 flex items-center justify-center shrink-0 overflow-hidden p-1.5">
+                  <span class="text-5xl lg:text-6xl" aria-hidden="true">🎄</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h2 id="prHlTitle" class="font-display font-bold uppercase tracking-wide text-white leading-tight"
+                    style="font-size: clamp(1.35rem, 2.3vw, 2.05rem);">
+                    Item Title
+                  </h2>
+                  <p id="prHlDesc" class="text-blue-100/85 text-xs lg:text-sm mt-1">
+                    Item description goes here.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Decoy Price vs True Flip Card -->
+              <div class="grid grid-cols-11 gap-3 items-center my-auto">
+                <div class="col-span-5 rounded-2xl bg-stage-950/90 border-2 border-amber-400/80 py-3 px-4 text-center shadow-inner">
+                  <div class="text-xs font-bold uppercase tracking-widest text-amber-300">DECOY PRICE</div>
+                  <div id="prHlDecoyPrice" class="font-display font-bold text-amber-300 tabular-nums leading-none mt-1"
+                    style="font-size: clamp(2.8rem, 5.2vw, 4.4rem);">
+                    $175
+                  </div>
+                </div>
+
+                <div class="col-span-1 text-center font-display font-bold text-gold-300 text-2xl lg:text-3xl" aria-hidden="true">
+                  ▲▼
+                </div>
+
+                <div class="col-span-5 tile-scene h-24 lg:h-28">
+                  <div id="prHlTrueCard" class="tile-card">
+                    <div class="tile-face rounded-2xl bg-gradient-to-b from-emerald-700 via-emerald-800 to-green-950 border-2 border-gold-400 flex flex-col items-center justify-center text-center">
+                      <span class="text-xs font-bold uppercase tracking-widest text-gold-300">TRUE PRICE</span>
+                      <span class="font-display font-bold text-4xl lg:text-5xl text-gold-300">$???</span>
+                    </div>
+                    <div class="tile-face tile-back rounded-2xl gold-points-box border-2 border-yellow-100 flex flex-col items-center justify-center text-center">
+                      <span class="text-xs font-bold uppercase tracking-widest text-stage-950/80">TRUE PRICE</span>
+                      <span id="prHlActualPrice" class="font-display font-bold text-4xl lg:text-5xl text-stage-950 tabular-nums">$249</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="prHlStatusBanner" class="rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-sm lg:text-lg bg-stage-950/80 border border-blue-400/35 text-blue-200">
+                Press R (Red) or B (Blue) to buzz in first!
+              </div>
+            </div>
+
+            <!-- Buzzer Spotlight Row -->
+            <div class="grid grid-cols-2 gap-3 shrink-0">
+              <button type="button" id="prHlRedBuzzBtn"
+                class="py-2.5 px-4 rounded-xl bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 border-2 border-red-200/80 text-white font-display font-bold uppercase tracking-wider text-lg lg:text-xl cursor-pointer flex items-center justify-center gap-2 shadow">
+                <span>RED BUZZED</span>
+                <kbd class="px-1.5 py-0.5 text-xs rounded bg-red-950/75 border border-red-200/50 font-mono">R</kbd>
+              </button>
+              <button type="button" id="prHlBlueBuzzBtn"
+                class="py-2.5 px-4 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-400 hover:to-blue-600 border-2 border-blue-200/80 text-white font-display font-bold uppercase tracking-wider text-lg lg:text-xl cursor-pointer flex items-center justify-center gap-2 shadow">
+                <span>BLUE BUZZED</span>
+                <kbd class="px-1.5 py-0.5 text-xs rounded bg-blue-950/75 border border-blue-200/50 font-mono">B</kbd>
+              </button>
+            </div>
+
+            <!-- HIGHER / LOWER Call Buttons -->
+            <div class="grid grid-cols-2 gap-3 shrink-0">
+              <button type="button" id="prHlHigherBtn" disabled
+                class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed border-2 border-emerald-200/80 text-white font-display font-bold uppercase tracking-widest text-xl lg:text-2xl cursor-pointer shadow transition">
+                ▲ HIGHER
+              </button>
+              <button type="button" id="prHlLowerBtn" disabled
+                class="py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed border-2 border-yellow-200/80 text-white font-display font-bold uppercase tracking-widest text-xl lg:text-2xl cursor-pointer shadow transition">
+                ▼ LOWER
+              </button>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 3: HOLIDAY SHOWCASE SHOWDOWN (3-ITEM BUNDLE FINALE) -->
+          <div id="prShowcaseView" class="hidden flex-1 min-h-0 flex flex-col gap-2.5">
+            <!-- Showcase Title + Running Bundle Total -->
+            <div class="gold-frame rounded-xl bg-stage-900/95 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">HOLIDAY SHOWCASE SHOWDOWN • +$500 GRAND PRIZE</span>
+                <h2 id="prScTitle" class="font-display font-bold uppercase tracking-wide text-gold-300 text-lg lg:text-2xl leading-tight">
+                  Cozy Christmas Movie Night Showcase
+                </h2>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" id="prScRevealAllBtn"
+                  class="hidden px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 border border-blue-300/60 text-white font-display font-bold uppercase tracking-wider text-xs lg:text-sm cursor-pointer">
+                  Reveal All Items
+                </button>
+                <div class="gold-bank-box px-4 py-1 rounded-xl text-center">
+                  <div class="text-[9px] font-bold uppercase tracking-widest text-blue-200">BUNDLE TOTAL</div>
+                  <div id="prScRunningTotal" class="font-display font-bold text-2xl lg:text-3xl text-gold-300 tabular-nums leading-none">
+                    $0
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Showcase Winner Banner -->
+            <div id="prScWinnerBanner" class="hidden rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl shrink-0"></div>
+
+            <!-- 3-Item Prize Bundle Grid -->
+            <div id="prScItemsGrid" class="flex-1 min-h-0 grid grid-cols-3 gap-2.5">
+              <!-- Populated dynamically: 3 clickable prize cards -->
+            </div>
+
+            <!-- Secret Total Bids Row -->
+            <div class="grid grid-cols-12 gap-2.5 items-stretch shrink-0">
+              <div class="col-span-5 team-red-card rounded-xl p-2.5 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <label for="prScRedBid" class="text-xs font-bold uppercase tracking-wider text-red-200">
+                    <span id="prScRedLabel">Red Team</span> Secret Bid ($)
+                  </label>
+                  <button type="button" id="prScRedVisBtn" class="px-2 py-0.5 rounded bg-red-950/80 border border-red-400/50 text-[10px] font-semibold text-red-100 cursor-pointer">Show</button>
+                </div>
+                <input id="prScRedBid" type="password" inputmode="numeric" autocomplete="off" placeholder="Total bundle bid ($)"
+                  class="w-full px-3 py-1.5 rounded-lg bg-stage-950 border-2 border-red-400/60 focus:border-red-300 text-white font-display text-xl tracking-wider">
+              </div>
+
+              <div class="col-span-2 flex flex-col justify-center gap-1.5">
+                <button type="button" id="prScLockBidsBtn"
+                  class="w-full h-full py-2 px-2 rounded-xl bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer shadow">
+                  Lock Bids &amp; Reveal →
+                </button>
+                <button type="button" id="prScResetBtn"
+                  class="hidden w-full h-full py-2 px-2 rounded-xl bg-stage-800 hover:bg-stage-700 border border-gold-400/55 text-gold-300 font-display font-bold uppercase tracking-wider text-sm cursor-pointer">
+                  ↺ Reset Showcase
+                </button>
+              </div>
+
+              <div class="col-span-5 team-blue-card rounded-xl p-2.5 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <label for="prScBlueBid" class="text-xs font-bold uppercase tracking-wider text-blue-200">
+                    <span id="prScBlueLabel">Blue Team</span> Secret Bid ($)
+                  </label>
+                  <button type="button" id="prScBlueVisBtn" class="px-2 py-0.5 rounded bg-blue-950/80 border border-blue-400/50 text-[10px] font-semibold text-blue-100 cursor-pointer">Show</button>
+                </div>
+                <input id="prScBlueBid" type="password" inputmode="numeric" autocomplete="off" placeholder="Total bundle bid ($)"
+                  class="w-full px-3 py-1.5 rounded-lg bg-stage-950 border-2 border-blue-400/60 focus:border-blue-300 text-white font-display text-xl tracking-wider">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Blue Team Scorecard -->
+        <aside id="prTeam2Card" aria-label="Blue Team Price Is Right Score"
+          class="col-span-2 rounded-2xl team-blue-card p-3 flex flex-col justify-between transition-all">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600/40 border border-blue-400/80 text-blue-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M5 14a7 7 0 0 1 14 0v1H5v-1z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.6"/>
+                <rect x="3" y="15" width="18" height="4.5" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+              </svg>
+              <span>BLUE BUZZER</span>
+            </div>
+            <h2 id="prTeam2Name" class="font-display text-xl lg:text-2xl font-bold uppercase tracking-wide text-white break-words leading-tight">
+              Blue Team
+            </h2>
+          </div>
+
+          <div class="my-auto text-center py-2">
+            <div class="rounded-xl bg-stage-950/90 border-2 border-blue-500/75 py-4 px-2 shadow-inner">
+              <div id="prTeam2Score" class="font-display font-bold text-blue-300 tabular-nums leading-none"
+                style="font-size: clamp(2rem, 3.6vw, 3.3rem);">
+                $0
+              </div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-blue-200/70 mt-1.5">
+                WINNINGS
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5">
+            <button type="button" id="prTeam2MinusBtn" aria-label="Subtract $100 from Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-950/85 hover:bg-blue-900 border border-blue-400/45 text-blue-100 font-display font-bold text-sm cursor-pointer transition">
+              −$100
+            </button>
+            <button type="button" id="prTeam2PlusBtn" aria-label="Add $100 to Blue Team"
+              class="flex-1 py-1.5 rounded-lg bg-blue-700/85 hover:bg-blue-600 border border-blue-300/60 text-white font-display font-bold text-sm cursor-pointer transition">
+              +$100
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== FULL-SCREEN RED X STRIKE OVERLAY ==================== -->
@@ -1831,6 +2284,50 @@
           <button type="button" id="saveJpJsonBtn"
             class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
             Save Custom Jeopardy
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE EDIT PRICE PACKS JSON DIALOG ==================== -->
+  <dialog id="prJsonModal" closedby="any" aria-labelledby="prJsonModalTitle">
+    <div class="gold-frame rounded-2xl bg-stage-900 text-white p-5 lg:p-6 flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 id="prJsonModalTitle" class="font-display text-2xl font-bold uppercase tracking-wider text-emerald-300">
+            Edit Price Is Right Packs (JSON)
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-200/80">
+            Swap in your own holiday gifts, gag items, or optional <code class="text-gold-300">imageUrl</code> links. Saved in <code class="text-gold-300">localStorage</code>.
+          </p>
+        </div>
+        <button type="button" id="closePrJsonModalX" aria-label="Close Price Packs JSON modal"
+          class="w-9 h-9 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <label for="prJsonTextarea" class="visually-hidden">Price Is Right Packs JSON</label>
+      <textarea id="prJsonTextarea" spellcheck="false" autofocus
+        class="w-full h-[52vh] p-3.5 rounded-xl bg-stage-950 border-2 border-emerald-400/45 focus:border-gold-400 text-emerald-200 font-mono text-xs sm:text-sm leading-relaxed resize-none"></textarea>
+
+      <div id="prJsonErrorMsg" role="alert" class="hidden px-3.5 py-2 rounded-lg bg-red-950/90 border border-red-400 text-red-200 text-xs sm:text-sm font-medium"></div>
+      <div id="prJsonSuccessMsg" class="hidden px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="resetPrJsonBtn"
+          class="px-4 py-2 rounded-lg bg-red-900/75 hover:bg-red-800 border border-red-400/60 text-red-100 font-semibold text-sm cursor-pointer">
+          Reset to Default
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelPrJsonBtn"
+            class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">
+            Close
+          </button>
+          <button type="button" id="savePrJsonBtn"
+            class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
+            Save Custom Price Packs
           </button>
         </div>
       </div>
@@ -2421,7 +2918,50 @@
           });
         }
 
-        return { unlock, setEnabled, isEnabled, ding, buzzIn, dailyDouble, buzzer, duplicate, flip, tick, win };
+        function failHorn() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          // Classic descending Price Is Right "losing horn": D4 -> C#4 -> C4 -> B3 bend down
+          const notes = [
+            { f: 293.66, t: 0.00, d: 0.24, bend: null },
+            { f: 277.18, t: 0.25, d: 0.24, bend: null },
+            { f: 261.63, t: 0.50, d: 0.24, bend: null },
+            { f: 246.94, t: 0.75, d: 0.72, bend: 215.0 }
+          ];
+          notes.forEach((n) => {
+            const filter = ac.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(760, now + n.t);
+            filter.Q.setValueAtTime(2.4, now + n.t);
+
+            const gain = ac.createGain();
+            gain.gain.setValueAtTime(0.0001, now + n.t);
+            gain.gain.linearRampToValueAtTime(0.24, now + n.t + 0.02);
+            gain.gain.setValueAtTime(0.22, now + n.t + n.d * 0.7);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+            filter.connect(gain);
+            gain.connect(ac.destination);
+
+            ['sawtooth', 'triangle'].forEach((type, idx) => {
+              const osc = ac.createOscillator();
+              osc.type = type;
+              const startFreq = idx === 1 ? n.f * 0.5 : n.f;
+              osc.frequency.setValueAtTime(startFreq, now + n.t);
+              if (n.bend) {
+                const endFreq = idx === 1 ? n.bend * 0.5 : n.bend;
+                osc.frequency.exponentialRampToValueAtTime(endFreq, now + n.t + n.d);
+              }
+              osc.connect(filter);
+              osc.start(now + n.t);
+              osc.stop(now + n.t + n.d + 0.04);
+            });
+          });
+        }
+
+        return { unlock, setEnabled, isEnabled, ding, buzzIn, dailyDouble, failHorn, buzzer, duplicate, flip, tick, win };
       })();
 
       /* =========================================================================
@@ -2762,6 +3302,106 @@
 
       const loadedJp = loadJeopardyFromStorage();
 
+      /* =========================================================================
+         4C. DEFAULT THE PRICE IS RIGHT: HOLIDAY EDITION PACKS (EVE & DAY)
+         ========================================================================= */
+      const PR_STORAGE_KEY = 'christmas_price_is_right_packs_v1';
+
+      const DEFAULT_PRICE_PACKS = {
+        eve: {
+          id: 'eve',
+          name: 'Christmas Eve Pack (In-Laws)',
+          oneBid: [
+            { name: 'LEGO Holiday Gingerbread House Set', description: 'Festive 1,477-piece collectible holiday build with candy-cane columns and light-up fireplace.', price: 100, emoji: '🏠', imageUrl: '' },
+            { name: "2-lb Collector's Tin of Peppermint Bark", description: 'Layered dark and white chocolate topped with crushed hand-spun peppermint candy.', price: 38, emoji: '🍫', imageUrl: '' },
+            { name: 'Keurig Single-Serve Holiday Coffee Maker', description: 'Compact brewer with rapid 1-minute brew and festive cinnamon-spice K-Cup sampler.', price: 90, emoji: '☕', imageUrl: '' },
+            { name: 'Cashmere-Blend Plaid Winter Scarf', description: 'Ultra-soft tartan holiday scarf packaged in a gold-ribboned gift box.', price: 65, emoji: '🧣', imageUrl: '' },
+            { name: 'Luxury Balsam & Cedar 3-Wick Candle', description: '45-hour burn scented pine & cedarwood candle in a gold-rimmed glass jar.', price: 28, emoji: '🕯️', imageUrl: '' },
+            { name: 'Deluxe Wooden 10-in-1 Board Game Chest', description: 'Heirloom mahogany game box with chess, checkers, cribbage, and backgammon.', price: 55, emoji: '🎲', imageUrl: '' }
+          ],
+          higherLower: [
+            { name: '7.5-ft Pre-Lit Artificial Fraser Fir Tree', description: '500 warm-white LED lights with hinged branches and folding steel stand.', decoyPrice: 175, actualPrice: 249, emoji: '🎄', imageUrl: '' },
+            { name: '6-Pack Merino Wool Thermal Socks', description: 'Cushioned crew-length cold-weather socks in classic Nordic patterns.', decoyPrice: 54, actualPrice: 32, emoji: '🧦', imageUrl: '' },
+            { name: '3.5-Gallon Holiday Popcorn Trio Tin', description: 'Butter, cheddar, and caramel gourmet popcorn in a nostalgic snowman tin.', decoyPrice: 22, actualPrice: 39, emoji: '🍿', imageUrl: '' },
+            { name: 'Giant 4-Foot Plush Teddy Bear', description: 'Oversized cuddly holiday bear wearing a red velvet bow.', decoyPrice: 95, actualPrice: 60, emoji: '🧸', imageUrl: '' },
+            { name: 'Cast-Iron Enameled Dutch Oven (6 Qt)', description: 'Heavy-duty holiday roast & stew pot in festive cranberry red.', decoyPrice: 120, actualPrice: 185, emoji: '🍲', imageUrl: '' }
+          ],
+          showcase: {
+            title: 'Cozy Christmas Movie Night Showcase',
+            items: [
+              { name: 'Portable HD Smart Mini Projector', description: '1080p home-theater projector with built-in streaming & speakers.', price: 280, emoji: '📽️', imageUrl: '' },
+              { name: 'Heated Sherpa Fleece Throw Blankets (2-Pack)', description: 'Dual-zone plush electric blankets with 6 cozy warmth levels.', price: 110, emoji: '🛋️', imageUrl: '' },
+              { name: 'Retro Countertop Kettle Popcorn Maker', description: 'Movie-theater style 8-oz stainless kettle popper with holiday kernels.', price: 85, emoji: '🍿', imageUrl: '' }
+            ]
+          }
+        },
+        day: {
+          id: 'day',
+          name: "Christmas Day Pack (Brother's)",
+          oneBid: [
+            { name: 'Wireless Noise-Canceling Headphones', description: '40-hour battery life with spatial audio and travel hardshell case.', price: 199, emoji: '🎧', imageUrl: '' },
+            { name: 'Belgian Flip Waffle Maker', description: 'Rotating non-stick iron for crisp Christmas morning waffles.', price: 45, emoji: '🧇', imageUrl: '' },
+            { name: 'Inflatable 8-Foot Glowing Snowman', description: 'Self-inflating outdoor lawn decoration with internal LED lights.', price: 75, emoji: '⛄', imageUrl: '' },
+            { name: 'Touchscreen Waterproof Ski Gloves', description: 'Insulated winter gloves with windproof cuff and hand-warmer pocket.', price: 42, emoji: '🧤', imageUrl: '' },
+            { name: 'Holiday Cookie Baking Master Kit', description: 'Silicone baking mats, 12 festive cutters, piping tips, and cooling racks.', price: 34, emoji: '🍪', imageUrl: '' },
+            { name: '48-Pack AA & AAA Holiday Battery Box', description: "Every parent's Christmas morning lifesaver in a handy organizer case.", price: 26, emoji: '🔋', imageUrl: '' }
+          ],
+          higherLower: [
+            { name: 'Handheld Retro Arcade Console', description: 'Plug-and-play dual-joystick classic arcade stick with 200 built-in games.', decoyPrice: 115, actualPrice: 70, emoji: '🎮', imageUrl: '' },
+            { name: '2-Person Heavy-Duty Inflatable Snow Tube', description: 'Cold-resistant vinyl sled with oversized grip handles and tow strap.', decoyPrice: 35, actualPrice: 58, emoji: '🛷', imageUrl: '' },
+            { name: 'Outdoor Tabletop Wood-Fired Pizza Oven', description: 'Portable stainless steel oven that bakes stone-crisp pizza in 60 seconds.', decoyPrice: 380, actualPrice: 265, emoji: '🍕', imageUrl: '' },
+            { name: 'Hard-Shell Carry-On Spinner Suitcase', description: 'Lightweight polycarbonate cabin luggage with TSA lock and USB port.', decoyPrice: 89, actualPrice: 135, emoji: '🧳', imageUrl: '' },
+            { name: 'Gourmet Belgian Chocolate Truffle Tower', description: '5-tier gift box packed with 60 assorted hazelnut and ganache truffles.', decoyPrice: 78, actualPrice: 48, emoji: '🍬', imageUrl: '' }
+          ],
+          showcase: {
+            title: 'Winter Wonderland Adventure Showcase',
+            items: [
+              { name: 'All-Mountain Snowshoes & Poles Kit (Pair)', description: 'Lightweight aluminum snowshoes with adjustable bindings and carry tote.', price: 165, emoji: '🎿', imageUrl: '' },
+              { name: 'Smokeless Stainless Tabletop Fire Pit', description: "Portable wood-pellet patio fire pit for backyard holiday s'mores.", price: 215, emoji: '🔥', imageUrl: '' },
+              { name: 'Insulated 30-Can Adventure Cooler', description: 'Rotomolded all-weather cooler that holds ice for up to 4 days.', price: 190, emoji: '🧊', imageUrl: '' }
+            ]
+          }
+        }
+      };
+
+      function validatePricePacksSchema(obj) {
+        if (!obj || typeof obj !== 'object') return { ok: false, error: 'Root JSON must be an object with "eve" and "day" packs.' };
+        for (const key of ['eve', 'day']) {
+          const p = obj[key];
+          if (!p || typeof p !== 'object') return { ok: false, error: `Missing pack "${key}".` };
+          if (!Array.isArray(p.oneBid) || p.oneBid.length < 1) return { ok: false, error: `Pack "${key}" needs at least 1 oneBid item.` };
+          for (let i = 0; i < p.oneBid.length; i++) {
+            const it = p.oneBid[i];
+            if (!it.name || typeof it.price !== 'number') return { ok: false, error: `Pack "${key}" oneBid[${i}] needs name and numeric price.` };
+          }
+          if (!Array.isArray(p.higherLower) || p.higherLower.length < 1) return { ok: false, error: `Pack "${key}" needs at least 1 higherLower item.` };
+          for (let i = 0; i < p.higherLower.length; i++) {
+            const it = p.higherLower[i];
+            if (!it.name || typeof it.decoyPrice !== 'number' || typeof it.actualPrice !== 'number') {
+              return { ok: false, error: `Pack "${key}" higherLower[${i}] needs name, numeric decoyPrice, and numeric actualPrice.` };
+            }
+          }
+          if (!p.showcase || !p.showcase.title || !Array.isArray(p.showcase.items) || p.showcase.items.length !== 3) {
+            return { ok: false, error: `Pack "${key}" showcase needs a title and exactly 3 items.` };
+          }
+        }
+        return { ok: true };
+      }
+
+      function loadPricePacksFromStorage() {
+        try {
+          const raw = localStorage.getItem(PR_STORAGE_KEY);
+          if (!raw) return { packs: deepClone(DEFAULT_PRICE_PACKS), isCustom: false };
+          const parsed = JSON.parse(raw);
+          if (validatePricePacksSchema(parsed).ok) {
+            return { packs: parsed, isCustom: true };
+          }
+        } catch (err) {}
+        return { packs: deepClone(DEFAULT_PRICE_PACKS), isCustom: false };
+      }
+
+      const loadedPr = loadPricePacksFromStorage();
+
       function pickTwoDailyDoubles() {
         // Choose 2 distinct clues, preferring rows 1..4 ($200-$500) like classic Jeopardy
         const pool = [];
@@ -2851,6 +3491,39 @@
           finalTimerRunning: false,
           finalTimerHandle: null,
           finalCelebrated: false
+        },
+
+        // The Price Is Right: Holiday Edition State
+        pr: {
+          packs: loadedPr.packs,
+          isCustom: loadedPr.isCustom,
+          packId: 'eve',
+          subMode: 'ONE_BID', // 'ONE_BID' | 'HIGHER_LOWER' | 'SHOWCASE'
+          scores: [0, 0],
+
+          // One Bid
+          obIndex: 0,
+          obRevealed: false,
+          obOverbid: false,
+          obRedMasked: false,
+          obBlueMasked: false,
+          obResultText: '',
+          obResultTone: '',
+
+          // Higher or Lower
+          hlIndex: 0,
+          hlBuzzedTeam: null, // null | 0 | 1
+          hlRevealed: false,
+          hlResultText: '',
+          hlResultTone: '',
+
+          // Holiday Showcase
+          scBidsLocked: false,
+          scBids: [0, 0],
+          scRevealed: [false, false, false],
+          scResolved: false,
+          scResultText: '',
+          scResultTone: ''
         }
       };
 
@@ -2868,12 +3541,14 @@
         finalFeudScreen: $('finalFeudScreen'),
         buzzerScreen: $('buzzerScreen'),
         jeopardyScreen: $('jeopardyScreen'),
+        priceScreen: $('priceScreen'),
 
         // Hub
         hubTeam1Input: $('hubTeam1Input'),
         hubTeam2Input: $('hubTeam2Input'),
         launchFeudBtn: $('launchFeudBtn'),
         launchJeopardyBtn: $('launchJeopardyBtn'),
+        launchPriceBtn: $('launchPriceBtn'),
         launchBuzzerBtn: $('launchBuzzerBtn'),
 
         // Setup
@@ -3098,6 +3773,84 @@
         resetJpJsonBtn: $('resetJpJsonBtn'),
         saveJpJsonBtn: $('saveJpJsonBtn'),
 
+        // Price Is Right Elements
+        prBackHubBtn: $('prBackHubBtn'),
+        prPackEveBtn: $('prPackEveBtn'),
+        prPackDayBtn: $('prPackDayBtn'),
+        prTabOneBid: $('prTabOneBid'),
+        prTabHigherLower: $('prTabHigherLower'),
+        prTabShowcase: $('prTabShowcase'),
+        prEditJsonBtn: $('prEditJsonBtn'),
+        prResetBtn: $('prResetBtn'),
+        prTeam1Card: $('prTeam1Card'),
+        prTeam2Card: $('prTeam2Card'),
+        prTeam1Name: $('prTeam1Name'),
+        prTeam2Name: $('prTeam2Name'),
+        prTeam1Score: $('prTeam1Score'),
+        prTeam2Score: $('prTeam2Score'),
+        prTeam1MinusBtn: $('prTeam1MinusBtn'),
+        prTeam1PlusBtn: $('prTeam1PlusBtn'),
+        prTeam2MinusBtn: $('prTeam2MinusBtn'),
+        prTeam2PlusBtn: $('prTeam2PlusBtn'),
+        prOneBidView: $('prOneBidView'),
+        prObCounter: $('prObCounter'),
+        prObPrevBtn: $('prObPrevBtn'),
+        prObNextBtn: $('prObNextBtn'),
+        prObVisual: $('prObVisual'),
+        prObTitle: $('prObTitle'),
+        prObDesc: $('prObDesc'),
+        prObPriceCard: $('prObPriceCard'),
+        prObActualPrice: $('prObActualPrice'),
+        prObResultBanner: $('prObResultBanner'),
+        prObRedLabel: $('prObRedLabel'),
+        prObBlueLabel: $('prObBlueLabel'),
+        prObRedBid: $('prObRedBid'),
+        prObBlueBid: $('prObBlueBid'),
+        prObRedMaskBtn: $('prObRedMaskBtn'),
+        prObBlueMaskBtn: $('prObBlueMaskBtn'),
+        prObHint: $('prObHint'),
+        prObRebidBtn: $('prObRebidBtn'),
+        prObRevealBtn: $('prObRevealBtn'),
+        prObAdvanceBtn: $('prObAdvanceBtn'),
+        prHigherLowerView: $('prHigherLowerView'),
+        prHlCounter: $('prHlCounter'),
+        prHlPrevBtn: $('prHlPrevBtn'),
+        prHlNextBtn: $('prHlNextBtn'),
+        prHlStageCard: $('prHlStageCard'),
+        prHlVisual: $('prHlVisual'),
+        prHlTitle: $('prHlTitle'),
+        prHlDesc: $('prHlDesc'),
+        prHlDecoyPrice: $('prHlDecoyPrice'),
+        prHlTrueCard: $('prHlTrueCard'),
+        prHlActualPrice: $('prHlActualPrice'),
+        prHlStatusBanner: $('prHlStatusBanner'),
+        prHlRedBuzzBtn: $('prHlRedBuzzBtn'),
+        prHlBlueBuzzBtn: $('prHlBlueBuzzBtn'),
+        prHlHigherBtn: $('prHlHigherBtn'),
+        prHlLowerBtn: $('prHlLowerBtn'),
+        prShowcaseView: $('prShowcaseView'),
+        prScTitle: $('prScTitle'),
+        prScRevealAllBtn: $('prScRevealAllBtn'),
+        prScRunningTotal: $('prScRunningTotal'),
+        prScWinnerBanner: $('prScWinnerBanner'),
+        prScItemsGrid: $('prScItemsGrid'),
+        prScRedLabel: $('prScRedLabel'),
+        prScBlueLabel: $('prScBlueLabel'),
+        prScRedBid: $('prScRedBid'),
+        prScBlueBid: $('prScBlueBid'),
+        prScRedVisBtn: $('prScRedVisBtn'),
+        prScBlueVisBtn: $('prScBlueVisBtn'),
+        prScLockBidsBtn: $('prScLockBidsBtn'),
+        prScResetBtn: $('prScResetBtn'),
+        prJsonModal: $('prJsonModal'),
+        prJsonTextarea: $('prJsonTextarea'),
+        prJsonErrorMsg: $('prJsonErrorMsg'),
+        prJsonSuccessMsg: $('prJsonSuccessMsg'),
+        closePrJsonModalX: $('closePrJsonModalX'),
+        cancelPrJsonBtn: $('cancelPrJsonBtn'),
+        resetPrJsonBtn: $('resetPrJsonBtn'),
+        savePrJsonBtn: $('savePrJsonBtn'),
+
         // JSON Modal
         jsonModal: $('jsonModal'),
         jsonTextarea: $('jsonTextarea'),
@@ -3137,6 +3890,7 @@
         if (state.screen === 'BUZZER') renderBuzzerScoreboard();
         if (state.screen === 'FINAL_FEUD') renderFinalFeud();
         if (state.screen === 'JEOPARDY') renderJeopardy();
+        if (state.screen === 'PRICE') renderPriceIsRight();
       }
 
       function announce(msg) {
@@ -3200,6 +3954,7 @@
         els.finalFeudScreen.classList.toggle('hidden', name !== 'FINAL_FEUD');
         els.buzzerScreen.classList.toggle('hidden', name !== 'BUZZER');
         els.jeopardyScreen.classList.toggle('hidden', name !== 'JEOPARDY');
+        els.priceScreen.classList.toggle('hidden', name !== 'PRICE');
 
         if (name !== 'FINAL_FEUD') stopFFTimer();
         if (name !== 'BUZZER') stopBuzzerClock();
@@ -3228,6 +3983,9 @@
         } else if (name === 'JEOPARDY') {
           document.title = 'Christmas Jeopardy! | Christmas Game Night';
           renderJeopardy();
+        } else if (name === 'PRICE') {
+          document.title = 'The Price Is Right: Holiday Edition | Christmas Game Night';
+          renderPriceIsRight();
         }
       }
 
@@ -5106,6 +5864,546 @@
       }
 
       /* =========================================================================
+         12C. THE PRICE IS RIGHT: HOLIDAY EDITION ENGINE
+         ========================================================================= */
+      function currentPrPack() {
+        return state.pr.packs[state.pr.packId] || state.pr.packs.eve;
+      }
+
+      function renderProductVisual(container, item, emojiSizeClass = 'text-6xl lg:text-7xl') {
+        const url = item && typeof item.imageUrl === 'string' ? item.imageUrl.trim() : '';
+        if (url) {
+          container.innerHTML = `<img src="${escapeHtml(url)}" alt="${escapeHtml(item.name || 'Holiday Item')}" class="w-full h-full object-contain rounded-xl">`;
+        } else {
+          container.innerHTML = `<span class="${emojiSizeClass}" aria-hidden="true">${escapeHtml(item.emoji || '🎁')}</span>`;
+        }
+      }
+
+      function resetOneBidRound(clearInputs = true) {
+        state.pr.obRevealed = false;
+        state.pr.obOverbid = false;
+        state.pr.obResultText = '';
+        state.pr.obResultTone = '';
+        if (clearInputs) {
+          els.prObRedBid.value = '';
+          els.prObBlueBid.value = '';
+        }
+      }
+
+      function resetHigherLowerRound() {
+        state.pr.hlBuzzedTeam = null;
+        state.pr.hlRevealed = false;
+        state.pr.hlResultText = '';
+        state.pr.hlResultTone = '';
+      }
+
+      function resetShowcaseRound() {
+        state.pr.scBidsLocked = false;
+        state.pr.scBids = [0, 0];
+        state.pr.scRevealed = [false, false, false];
+        state.pr.scResolved = false;
+        state.pr.scResultText = '';
+        state.pr.scResultTone = '';
+        els.prScRedBid.value = '';
+        els.prScBlueBid.value = '';
+        els.prScRedBid.disabled = false;
+        els.prScBlueBid.disabled = false;
+        els.prScRedBid.type = 'password';
+        els.prScBlueBid.type = 'password';
+        els.prScRedVisBtn.textContent = 'Show';
+        els.prScBlueVisBtn.textContent = 'Show';
+      }
+
+      function resetPriceIsRight(keepScores = false) {
+        if (!keepScores) state.pr.scores = [0, 0];
+        state.pr.obIndex = 0;
+        state.pr.hlIndex = 0;
+        resetOneBidRound(true);
+        resetHigherLowerRound();
+        resetShowcaseRound();
+        renderPriceIsRight();
+      }
+
+      function switchPrPack(packId) {
+        state.pr.packId = packId;
+        resetPriceIsRight(false);
+        AudioFX.flip();
+      }
+
+      function switchPrSubMode(mode) {
+        state.pr.subMode = mode;
+        AudioFX.tick();
+        renderPriceIsRight();
+      }
+
+      function adjustPrScore(teamIdx, delta) {
+        AudioFX.unlock();
+        state.pr.scores[teamIdx] = Math.max(0, state.pr.scores[teamIdx] + delta);
+        if (delta > 0) AudioFX.ding();
+        else AudioFX.tick();
+        renderPriceIsRight();
+      }
+
+      /* ---------- One Bid Logic ---------- */
+      function revealOneBidPrice() {
+        AudioFX.unlock();
+        const pack = currentPrPack();
+        const item = pack.oneBid[state.pr.obIndex];
+        if (!item) return;
+
+        const rVal = parseInt(els.prObRedBid.value.replace(/[^0-9]/g, ''), 10);
+        const bVal = parseInt(els.prObBlueBid.value.replace(/[^0-9]/g, ''), 10);
+        if (!Number.isFinite(rVal) || !Number.isFinite(bVal)) {
+          state.pr.obResultText = 'Please enter whole-dollar bids for both teams first!';
+          state.pr.obResultTone = 'warn';
+          AudioFX.buzzer();
+          renderPriceIsRight();
+          return;
+        }
+
+        const price = Math.round(item.price);
+        const t0 = getTeamDisplayName(0);
+        const t1 = getTeamDisplayName(1);
+
+        // Both over -> classic descending fail horn + Re-Bid (keep actual price hidden!)
+        if (rVal > price && bVal > price) {
+          state.pr.obRevealed = false;
+          state.pr.obOverbid = true;
+          state.pr.obResultText = `📯 OVERBID! BOTH ${t0.toUpperCase()} ($${rVal}) AND ${t1.toUpperCase()} ($${bVal}) WENT OVER — RE-BID LOWER!`;
+          state.pr.obResultTone = 'overbid';
+          AudioFX.failHorn();
+          renderPriceIsRight();
+          announce('Overbid! Both teams went over. Please re-bid!');
+          return;
+        }
+
+        // Valid winner! Reveal actual price card!
+        state.pr.obRevealed = true;
+        state.pr.obOverbid = false;
+        AudioFX.flip();
+
+        const rValid = rVal <= price;
+        const bValid = bVal <= price;
+        const rExact = rVal === price;
+        const bExact = bVal === price;
+
+        if (rExact && bExact) {
+          state.pr.scores[0] += 500;
+          state.pr.scores[1] += 500;
+          state.pr.obResultText = `🎉 DOUBLE EXACT BID ($${price})! BOTH TEAMS WIN +$500 BONUS! 🎉`;
+          state.pr.obResultTone = 'exact';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 180);
+        } else if (rExact) {
+          state.pr.scores[0] += 500;
+          state.pr.obResultText = `🎉 EXACT BID! ${t0.toUpperCase()} NAILED $${price} — +$500 BONUS! 🎉`;
+          state.pr.obResultTone = 'exact';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 180);
+        } else if (bExact) {
+          state.pr.scores[1] += 500;
+          state.pr.obResultText = `🎉 EXACT BID! ${t1.toUpperCase()} NAILED $${price} — +$500 BONUS! 🎉`;
+          state.pr.obResultTone = 'exact';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 180);
+        } else if (rValid && (!bValid || rVal > bVal)) {
+          state.pr.scores[0] += 100;
+          state.pr.obResultText = `🎉 ${t0.toUpperCase()} WINS ONE BID (+$100)! Bid $${rVal} vs Actual $${price} (off by $${price - rVal})`;
+          state.pr.obResultTone = 'red';
+          setTimeout(() => AudioFX.ding(), 180);
+        } else if (bValid && (!rValid || bVal > rVal)) {
+          state.pr.scores[1] += 100;
+          state.pr.obResultText = `🎉 ${t1.toUpperCase()} WINS ONE BID (+$100)! Bid $${bVal} vs Actual $${price} (off by $${price - bVal})`;
+          state.pr.obResultTone = 'blue';
+          setTimeout(() => AudioFX.ding(), 180);
+        } else {
+          // Exact tie under price
+          state.pr.scores[0] += 100;
+          state.pr.scores[1] += 100;
+          state.pr.obResultText = `🤝 TIE UNDER PRICE ($${rVal} vs Actual $${price})! BOTH TEAMS EARN +$100!`;
+          state.pr.obResultTone = 'exact';
+          setTimeout(() => AudioFX.ding(), 180);
+        }
+
+        renderPriceIsRight();
+      }
+
+      /* ---------- Higher or Lower Logic ---------- */
+      function prHlBuzzTeam(teamIdx) {
+        if (state.pr.hlRevealed) return;
+        AudioFX.unlock();
+        state.pr.hlBuzzedTeam = teamIdx;
+        AudioFX.buzzIn(teamIdx);
+        triggerScreenBorderFlash(teamIdx);
+        renderPriceIsRight();
+        announce(`${getTeamDisplayName(teamIdx)} buzzed in to call Higher or Lower!`);
+      }
+
+      function prHlMakeCall(direction) {
+        if (state.pr.hlRevealed || state.pr.hlBuzzedTeam === null) return;
+        AudioFX.unlock();
+        const pack = currentPrPack();
+        const item = pack.higherLower[state.pr.hlIndex];
+        if (!item) return;
+
+        const caller = state.pr.hlBuzzedTeam;
+        const other = caller === 0 ? 1 : 0;
+        const isHigher = item.actualPrice > item.decoyPrice;
+        const isCorrect = (direction === 'HIGHER' && isHigher) || (direction === 'LOWER' && !isHigher);
+
+        state.pr.hlRevealed = true;
+        AudioFX.flip();
+
+        if (isCorrect) {
+          state.pr.scores[caller] += 100;
+          state.pr.hlResultText = `✅ CORRECT! ${getTeamDisplayName(caller).toUpperCase()} CALLED ${direction} — ACTUAL PRICE $${item.actualPrice} (+$100)!`;
+          state.pr.hlResultTone = caller === 0 ? 'red' : 'blue';
+          setTimeout(() => AudioFX.ding(), 180);
+        } else {
+          state.pr.scores[other] += 100;
+          state.pr.hlResultText = `📯 WRONG! ACTUAL PRICE IS $${item.actualPrice} — ${getTeamDisplayName(other).toUpperCase()} STEALS +$100!`;
+          state.pr.hlResultTone = 'overbid';
+          setTimeout(() => AudioFX.failHorn(), 180);
+        }
+        renderPriceIsRight();
+      }
+
+      /* ---------- Showcase Showdown Logic ---------- */
+      function lockShowcaseBids() {
+        AudioFX.unlock();
+        const rVal = parseInt(els.prScRedBid.value.replace(/[^0-9]/g, ''), 10);
+        const bVal = parseInt(els.prScBlueBid.value.replace(/[^0-9]/g, ''), 10);
+        if (!Number.isFinite(rVal) || !Number.isFinite(bVal)) {
+          state.pr.scResultText = 'Enter secret total bids for both teams before locking in!';
+          state.pr.scResultTone = 'warn';
+          AudioFX.buzzer();
+          renderPriceIsRight();
+          return;
+        }
+        state.pr.scBids = [rVal, bVal];
+        state.pr.scBidsLocked = true;
+        state.pr.scResultText = '';
+        els.prScRedBid.disabled = true;
+        els.prScBlueBid.disabled = true;
+        AudioFX.flip();
+        renderPriceIsRight();
+      }
+
+      function revealShowcaseItem(idx) {
+        if (!state.pr.scBidsLocked) {
+          AudioFX.buzzer();
+          state.pr.scResultText = 'Lock both teams\' secret total bids first, then click each prize to reveal its price!';
+          state.pr.scResultTone = 'warn';
+          renderPriceIsRight();
+          return;
+        }
+        if (state.pr.scRevealed[idx]) return;
+        AudioFX.unlock();
+        state.pr.scRevealed[idx] = true;
+        AudioFX.flip();
+        setTimeout(() => AudioFX.ding(), 120);
+        checkShowcaseResolution();
+        renderPriceIsRight();
+      }
+
+      function revealAllShowcaseItems() {
+        if (!state.pr.scBidsLocked) return;
+        AudioFX.unlock();
+        state.pr.scRevealed = [true, true, true];
+        AudioFX.flip();
+        checkShowcaseResolution();
+        renderPriceIsRight();
+      }
+
+      function checkShowcaseResolution() {
+        if (state.pr.scResolved || !state.pr.scRevealed.every(Boolean)) return;
+        state.pr.scResolved = true;
+        const sc = currentPrPack().showcase;
+        const total = sc.items.reduce((acc, it) => acc + Math.round(it.price), 0);
+        const [rBid, bBid] = state.pr.scBids;
+        const t0 = getTeamDisplayName(0);
+        const t1 = getTeamDisplayName(1);
+
+        // Reveal the bids cleanly in the inputs
+        els.prScRedBid.type = 'text';
+        els.prScBlueBid.type = 'text';
+        els.prScRedVisBtn.textContent = 'Hide';
+        els.prScBlueVisBtn.textContent = 'Hide';
+
+        if (rBid > total && bBid > total) {
+          state.pr.scResultText = `📯 DOUBLE OVERBID! Showcase Total: $${total} (${t0}: $${rBid}, ${t1}: $${bBid})`;
+          state.pr.scResultTone = 'overbid';
+          setTimeout(() => AudioFX.failHorn(), 220);
+          return;
+        }
+
+        const rValid = rBid <= total;
+        const bValid = bBid <= total;
+        const rExact = rBid === total;
+        const bExact = bBid === total;
+
+        if (rExact && !bExact) {
+          state.pr.scores[0] += 1000;
+          state.pr.scResultText = `🎉 EXACT SHOWCASE BID ($${total})! ${t0.toUpperCase()} WINS +$1,000 GRAND BONUS! 🎉`;
+          state.pr.scResultTone = 'exact';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 220);
+        } else if (bExact && !rExact) {
+          state.pr.scores[1] += 1000;
+          state.pr.scResultText = `🎉 EXACT SHOWCASE BID ($${total})! ${t1.toUpperCase()} WINS +$1,000 GRAND BONUS! 🎉`;
+          state.pr.scResultTone = 'exact';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 220);
+        } else if (rValid && (!bValid || rBid > bBid)) {
+          state.pr.scores[0] += 500;
+          state.pr.scResultText = `🎉 ${t0.toUpperCase()} WINS THE HOLIDAY SHOWCASE (+$500)! Bid $${rBid} vs Total $${total} (Off by $${total - rBid})`;
+          state.pr.scResultTone = 'red';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 220);
+        } else if (bValid && (!rValid || bBid > rBid)) {
+          state.pr.scores[1] += 500;
+          state.pr.scResultText = `🎉 ${t1.toUpperCase()} WINS THE HOLIDAY SHOWCASE (+$500)! Bid $${bBid} vs Total $${total} (Off by $${total - bBid})`;
+          state.pr.scResultTone = 'blue';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 220);
+        } else {
+          state.pr.scores[0] += 500;
+          state.pr.scores[1] += 500;
+          state.pr.scResultText = `🤝 SHOWCASE TIE ($${rBid} vs Total $${total})! BOTH TEAMS WIN +$500!`;
+          state.pr.scResultTone = 'exact';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 220);
+        }
+      }
+
+      function renderPriceIsRight() {
+        const pack = currentPrPack();
+        const t0 = getTeamDisplayName(0);
+        const t1 = getTeamDisplayName(1);
+        const mode = state.pr.subMode;
+
+        // Pack Switcher styling
+        const isEve = state.pr.packId === 'eve';
+        els.prPackEveBtn.setAttribute('aria-checked', String(isEve));
+        els.prPackDayBtn.setAttribute('aria-checked', String(!isEve));
+        els.prPackEveBtn.className = isEve
+          ? 'px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+        els.prPackDayBtn.className = !isEve
+          ? 'px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+
+        // Sub-Mode Tabs
+        [
+          { btn: els.prTabOneBid, key: 'ONE_BID' },
+          { btn: els.prTabHigherLower, key: 'HIGHER_LOWER' },
+          { btn: els.prTabShowcase, key: 'SHOWCASE' }
+        ].forEach(({ btn, key }) => {
+          const active = mode === key;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'px-2.5 py-1 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer transition'
+            : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+        });
+
+        // Scorecards
+        els.prTeam1Name.textContent = t0;
+        els.prTeam2Name.textContent = t1;
+        els.prTeam1Score.textContent = formatDollars(state.pr.scores[0]);
+        els.prTeam2Score.textContent = formatDollars(state.pr.scores[1]);
+
+        // Highlight active team during Higher/Lower buzz
+        const hlBuzz = mode === 'HIGHER_LOWER' ? state.pr.hlBuzzedTeam : null;
+        els.prTeam1Card.classList.toggle('team-red-active', hlBuzz === 0);
+        els.prTeam2Card.classList.toggle('team-blue-active', hlBuzz === 1);
+        els.priceScreen.classList.toggle('ring-4', hlBuzz !== null);
+        els.priceScreen.classList.toggle('ring-inset', hlBuzz !== null);
+        els.priceScreen.classList.toggle('ring-red-500/85', hlBuzz === 0);
+        els.priceScreen.classList.toggle('ring-blue-500/85', hlBuzz === 1);
+
+        // Toggle Sub-Views
+        els.prOneBidView.classList.toggle('hidden', mode !== 'ONE_BID');
+        els.prHigherLowerView.classList.toggle('hidden', mode !== 'HIGHER_LOWER');
+        els.prShowcaseView.classList.toggle('hidden', mode !== 'SHOWCASE');
+
+        if (mode === 'ONE_BID') {
+          const list = pack.oneBid;
+          state.pr.obIndex = Math.max(0, Math.min(list.length - 1, state.pr.obIndex));
+          const item = list[state.pr.obIndex];
+          els.prObCounter.textContent = `ITEM ${state.pr.obIndex + 1} OF ${list.length} • CLOSEST WITHOUT GOING OVER (+$100 / EXACT +$500)`;
+          renderProductVisual(els.prObVisual, item, 'text-6xl lg:text-7xl');
+          els.prObTitle.textContent = item.name;
+          els.prObDesc.textContent = item.description || '';
+          els.prObActualPrice.textContent = formatDollars(item.price);
+          els.prObPriceCard.classList.toggle('is-flipped', state.pr.obRevealed);
+
+          els.prObRedLabel.textContent = t0;
+          els.prObBlueLabel.textContent = t1;
+          els.prObRedBid.type = state.pr.obRedMasked ? 'password' : 'text';
+          els.prObBlueBid.type = state.pr.obBlueMasked ? 'password' : 'text';
+          els.prObRedMaskBtn.textContent = state.pr.obRedMasked ? 'Show Bid' : 'Hide Bid';
+          els.prObBlueMaskBtn.textContent = state.pr.obBlueMasked ? 'Show Bid' : 'Hide Bid';
+
+          const toneMap = {
+            exact: 'bg-gradient-to-r from-amber-500 via-gold-300 to-amber-500 text-stage-950 shadow-[0_0_28px_rgba(250,204,21,0.65)] win-pulse',
+            red: 'bg-gradient-to-r from-red-800 via-red-600 to-red-800 border-2 border-red-200 text-white',
+            blue: 'bg-gradient-to-r from-blue-800 via-blue-600 to-blue-800 border-2 border-blue-200 text-white',
+            overbid: 'bg-red-950 border-2 border-red-400 text-red-200',
+            warn: 'bg-amber-950 border border-amber-400 text-amber-200'
+          };
+          if (state.pr.obResultText) {
+            els.prObResultBanner.classList.remove('hidden');
+            els.prObResultBanner.className = `rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl shrink-0 ${toneMap[state.pr.obResultTone] || toneMap.warn}`;
+            els.prObResultBanner.textContent = state.pr.obResultText;
+          } else {
+            els.prObResultBanner.classList.add('hidden');
+          }
+
+          els.prObRebidBtn.classList.toggle('hidden', !state.pr.obOverbid);
+          els.prObRevealBtn.classList.toggle('hidden', state.pr.obRevealed || state.pr.obOverbid);
+          els.prObAdvanceBtn.classList.toggle('hidden', !state.pr.obRevealed);
+          els.prObAdvanceBtn.textContent = state.pr.obIndex < list.length - 1 ? 'Next Item →' : 'Go to Higher / Lower →';
+          return;
+        }
+
+        if (mode === 'HIGHER_LOWER') {
+          const list = pack.higherLower;
+          state.pr.hlIndex = Math.max(0, Math.min(list.length - 1, state.pr.hlIndex));
+          const item = list[state.pr.hlIndex];
+          els.prHlCounter.textContent = `ITEM ${state.pr.hlIndex + 1} OF ${list.length} • BUZZ IN TO CALL HIGHER OR LOWER (+$100)`;
+          renderProductVisual(els.prHlVisual, item, 'text-5xl lg:text-6xl');
+          els.prHlTitle.textContent = item.name;
+          els.prHlDesc.textContent = item.description || '';
+          els.prHlDecoyPrice.textContent = formatDollars(item.decoyPrice);
+          els.prHlActualPrice.textContent = formatDollars(item.actualPrice);
+          els.prHlTrueCard.classList.toggle('is-flipped', state.pr.hlRevealed);
+
+          els.prHlStageCard.classList.remove('team-red-active', 'team-blue-active');
+          if (state.pr.hlBuzzedTeam === 0) els.prHlStageCard.classList.add('team-red-active');
+          else if (state.pr.hlBuzzedTeam === 1) els.prHlStageCard.classList.add('team-blue-active');
+
+          els.prHlRedBuzzBtn.classList.toggle('ring-4', state.pr.hlBuzzedTeam === 0);
+          els.prHlRedBuzzBtn.classList.toggle('ring-red-200', state.pr.hlBuzzedTeam === 0);
+          els.prHlBlueBuzzBtn.classList.toggle('ring-4', state.pr.hlBuzzedTeam === 1);
+          els.prHlBlueBuzzBtn.classList.toggle('ring-blue-200', state.pr.hlBuzzedTeam === 1);
+
+          const canCall = state.pr.hlBuzzedTeam !== null && !state.pr.hlRevealed;
+          els.prHlHigherBtn.disabled = !canCall;
+          els.prHlLowerBtn.disabled = !canCall;
+
+          if (state.pr.hlRevealed && state.pr.hlResultText) {
+            const hlTone = state.pr.hlResultTone === 'red'
+              ? 'bg-red-700 border-red-200 text-white'
+              : state.pr.hlResultTone === 'blue'
+                ? 'bg-blue-700 border-blue-200 text-white'
+                : 'bg-red-950 border-red-400 text-red-200';
+            els.prHlStatusBanner.className = `rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-sm lg:text-lg border-2 ${hlTone}`;
+            els.prHlStatusBanner.textContent = state.pr.hlResultText;
+          } else if (state.pr.hlBuzzedTeam === 0) {
+            els.prHlStatusBanner.className = 'rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-sm lg:text-lg bg-red-700/80 border-2 border-red-200 text-white';
+            els.prHlStatusBanner.textContent = `🔴 ${t0.toUpperCase()} BUZZED FIRST! CALL HIGHER ▲ OR LOWER ▼!`;
+          } else if (state.pr.hlBuzzedTeam === 1) {
+            els.prHlStatusBanner.className = 'rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-sm lg:text-lg bg-blue-700/80 border-2 border-blue-200 text-white';
+            els.prHlStatusBanner.textContent = `🔵 ${t1.toUpperCase()} BUZZED FIRST! CALL HIGHER ▲ OR LOWER ▼!`;
+          } else {
+            els.prHlStatusBanner.className = 'rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-sm lg:text-lg bg-stage-950/80 border border-blue-400/35 text-blue-200';
+            els.prHlStatusBanner.textContent = 'Press R (Red) or B (Blue) to buzz in first!';
+          }
+          return;
+        }
+
+        // SHOWCASE
+        const sc = pack.showcase;
+        els.prScTitle.textContent = sc.title;
+        els.prScRedLabel.textContent = t0;
+        els.prScBlueLabel.textContent = t1;
+
+        let revealedSum = 0;
+        els.prScItemsGrid.innerHTML = sc.items.map((it, idx) => {
+          const rev = state.pr.scRevealed[idx];
+          if (rev) revealedSum += Math.round(it.price);
+          const visHtml = it.imageUrl && it.imageUrl.trim()
+            ? `<img src="${escapeHtml(it.imageUrl.trim())}" alt="${escapeHtml(it.name)}" class="w-16 h-16 object-contain rounded-lg mx-auto">`
+            : `<div class="text-4xl lg:text-5xl text-center" aria-hidden="true">${escapeHtml(it.emoji || '🎁')}</div>`;
+          return `
+            <div class="rounded-2xl bg-stage-900/90 border-2 ${rev ? 'border-gold-400' : 'border-blue-400/40'} p-3 flex flex-col justify-between gap-2 text-center">
+              <div>
+                ${visHtml}
+                <h3 class="font-display font-bold uppercase text-white text-sm lg:text-base leading-tight mt-1.5">${escapeHtml(it.name)}</h3>
+                <p class="text-[11px] lg:text-xs text-blue-200/80 mt-1 line-clamp-2 leading-snug">${escapeHtml(it.description || '')}</p>
+              </div>
+              <button type="button" data-sc-rev="${idx}"
+                class="w-full py-2 rounded-xl font-display font-bold uppercase tracking-wider text-base lg:text-xl cursor-pointer transition border-2 ${rev ? 'gold-points-box border-yellow-100' : 'bg-emerald-700/85 hover:bg-emerald-600 border-emerald-300/70 text-white'}">
+                ${rev ? formatDollars(it.price) : 'Click to Reveal'}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        els.prScItemsGrid.querySelectorAll('[data-sc-rev]').forEach((btn) => {
+          btn.addEventListener('click', () => revealShowcaseItem(parseInt(btn.dataset.scRev, 10)));
+        });
+
+        els.prScRunningTotal.textContent = formatDollars(revealedSum);
+        els.prScRevealAllBtn.classList.toggle('hidden', !state.pr.scBidsLocked || state.pr.scRevealed.every(Boolean));
+        els.prScLockBidsBtn.classList.toggle('hidden', state.pr.scBidsLocked);
+        els.prScResetBtn.classList.toggle('hidden', !state.pr.scBidsLocked);
+
+        if (state.pr.scResultText) {
+          const scToneMap = {
+            exact: 'bg-gradient-to-r from-amber-500 via-gold-300 to-amber-500 text-stage-950 win-pulse',
+            red: 'bg-gradient-to-r from-red-800 via-red-600 to-red-800 border-2 border-red-200 text-white win-pulse',
+            blue: 'bg-gradient-to-r from-blue-800 via-blue-600 to-blue-800 border-2 border-blue-200 text-white win-pulse',
+            overbid: 'bg-red-950 border-2 border-red-400 text-red-200',
+            warn: 'bg-amber-950 border border-amber-400 text-amber-200'
+          };
+          els.prScWinnerBanner.classList.remove('hidden');
+          els.prScWinnerBanner.className = `rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl shrink-0 ${scToneMap[state.pr.scResultTone] || scToneMap.warn}`;
+          els.prScWinnerBanner.textContent = state.pr.scResultText;
+        } else {
+          els.prScWinnerBanner.classList.add('hidden');
+        }
+      }
+
+      /* ---------- Edit Price Packs JSON Modal ---------- */
+      function openPrJsonModal() {
+        els.prJsonTextarea.value = JSON.stringify(state.pr.packs, null, 2);
+        els.prJsonErrorMsg.classList.add('hidden');
+        els.prJsonSuccessMsg.classList.add('hidden');
+        els.prJsonModal.showModal();
+      }
+
+      function saveCustomPrJson() {
+        els.prJsonErrorMsg.classList.add('hidden');
+        els.prJsonSuccessMsg.classList.add('hidden');
+        try {
+          const parsed = JSON.parse(els.prJsonTextarea.value);
+          const check = validatePricePacksSchema(parsed);
+          if (!check.ok) {
+            els.prJsonErrorMsg.textContent = check.error;
+            els.prJsonErrorMsg.classList.remove('hidden');
+            return;
+          }
+          state.pr.packs = parsed;
+          state.pr.isCustom = true;
+          try {
+            localStorage.setItem(PR_STORAGE_KEY, JSON.stringify(parsed));
+          } catch (e) {}
+          els.prJsonSuccessMsg.textContent = 'Custom Price Is Right packs saved!';
+          els.prJsonSuccessMsg.classList.remove('hidden');
+          resetPriceIsRight(false);
+        } catch (err) {
+          els.prJsonErrorMsg.textContent = `Invalid JSON: ${err.message}`;
+          els.prJsonErrorMsg.classList.remove('hidden');
+        }
+      }
+
+      function resetDefaultPrJson() {
+        state.pr.packs = deepClone(DEFAULT_PRICE_PACKS);
+        state.pr.isCustom = false;
+        try {
+          localStorage.removeItem(PR_STORAGE_KEY);
+        } catch (e) {}
+        els.prJsonTextarea.value = JSON.stringify(state.pr.packs, null, 2);
+        els.prJsonErrorMsg.classList.add('hidden');
+        els.prJsonSuccessMsg.textContent = 'Restored default Price Is Right packs!';
+        els.prJsonSuccessMsg.classList.remove('hidden');
+        resetPriceIsRight(false);
+      }
+
+      /* =========================================================================
          13. EDIT QUESTIONS JSON MODAL (NATIVE <dialog> + SAFARI FALLBACK)
          ========================================================================= */
       function openJsonModal() {
@@ -5166,7 +6464,7 @@
           const r = dialog.getBoundingClientRect();
           return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
         };
-        [els.jsonModal, els.jpJsonModal].forEach((dlg) => {
+        [els.jsonModal, els.jpJsonModal, els.prJsonModal].forEach((dlg) => {
           let pressedOutside = false;
           dlg.addEventListener('pointerdown', (e) => {
             pressedOutside = isOutside(e, dlg);
@@ -5218,6 +6516,11 @@
         AudioFX.unlock();
         AudioFX.tick();
         showScreen('JEOPARDY');
+      });
+      els.launchPriceBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.tick();
+        showScreen('PRICE');
       });
       els.launchBuzzerBtn.addEventListener('click', () => {
         AudioFX.unlock();
@@ -5426,10 +6729,116 @@
       els.saveJpJsonBtn.addEventListener('click', saveCustomJpJson);
       els.resetJpJsonBtn.addEventListener('click', resetDefaultJpJson);
 
-      // Global Hotkeys (Family Feud + Jeopardy Clue Modal + Epic Buzzer Scoreboard)
+      // The Price Is Right Controls
+      els.prBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+      els.prPackEveBtn.addEventListener('click', () => switchPrPack('eve'));
+      els.prPackDayBtn.addEventListener('click', () => switchPrPack('day'));
+      els.prTabOneBid.addEventListener('click', () => switchPrSubMode('ONE_BID'));
+      els.prTabHigherLower.addEventListener('click', () => switchPrSubMode('HIGHER_LOWER'));
+      els.prTabShowcase.addEventListener('click', () => switchPrSubMode('SHOWCASE'));
+      els.prEditJsonBtn.addEventListener('click', openPrJsonModal);
+      els.prResetBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.flip();
+        resetPriceIsRight(false);
+      });
+
+      els.prTeam1MinusBtn.addEventListener('click', () => adjustPrScore(0, -100));
+      els.prTeam1PlusBtn.addEventListener('click', () => adjustPrScore(0, 100));
+      els.prTeam2MinusBtn.addEventListener('click', () => adjustPrScore(1, -100));
+      els.prTeam2PlusBtn.addEventListener('click', () => adjustPrScore(1, 100));
+
+      // One Bid Controls
+      els.prObPrevBtn.addEventListener('click', () => {
+        const len = currentPrPack().oneBid.length;
+        state.pr.obIndex = (state.pr.obIndex - 1 + len) % len;
+        resetOneBidRound(true);
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+      els.prObNextBtn.addEventListener('click', () => {
+        const len = currentPrPack().oneBid.length;
+        state.pr.obIndex = (state.pr.obIndex + 1) % len;
+        resetOneBidRound(true);
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+      els.prObRedMaskBtn.addEventListener('click', () => {
+        state.pr.obRedMasked = !state.pr.obRedMasked;
+        renderPriceIsRight();
+      });
+      els.prObBlueMaskBtn.addEventListener('click', () => {
+        state.pr.obBlueMasked = !state.pr.obBlueMasked;
+        renderPriceIsRight();
+      });
+      els.prObRevealBtn.addEventListener('click', revealOneBidPrice);
+      els.prObRebidBtn.addEventListener('click', () => {
+        resetOneBidRound(true);
+        AudioFX.tick();
+        renderPriceIsRight();
+        els.prObRedBid.focus();
+      });
+      els.prObAdvanceBtn.addEventListener('click', () => {
+        const len = currentPrPack().oneBid.length;
+        if (state.pr.obIndex < len - 1) {
+          state.pr.obIndex++;
+          resetOneBidRound(true);
+          AudioFX.tick();
+          renderPriceIsRight();
+        } else {
+          switchPrSubMode('HIGHER_LOWER');
+        }
+      });
+
+      // Higher or Lower Controls
+      els.prHlPrevBtn.addEventListener('click', () => {
+        const len = currentPrPack().higherLower.length;
+        state.pr.hlIndex = (state.pr.hlIndex - 1 + len) % len;
+        resetHigherLowerRound();
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+      els.prHlNextBtn.addEventListener('click', () => {
+        const len = currentPrPack().higherLower.length;
+        state.pr.hlIndex = (state.pr.hlIndex + 1) % len;
+        resetHigherLowerRound();
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+      els.prHlRedBuzzBtn.addEventListener('click', () => prHlBuzzTeam(0));
+      els.prHlBlueBuzzBtn.addEventListener('click', () => prHlBuzzTeam(1));
+      els.prHlHigherBtn.addEventListener('click', () => prHlMakeCall('HIGHER'));
+      els.prHlLowerBtn.addEventListener('click', () => prHlMakeCall('LOWER'));
+
+      // Showcase Controls
+      els.prScRedVisBtn.addEventListener('click', () => {
+        const isPwd = els.prScRedBid.type === 'password';
+        els.prScRedBid.type = isPwd ? 'text' : 'password';
+        els.prScRedVisBtn.textContent = isPwd ? 'Hide' : 'Show';
+      });
+      els.prScBlueVisBtn.addEventListener('click', () => {
+        const isPwd = els.prScBlueBid.type === 'password';
+        els.prScBlueBid.type = isPwd ? 'text' : 'password';
+        els.prScBlueVisBtn.textContent = isPwd ? 'Hide' : 'Show';
+      });
+      els.prScLockBidsBtn.addEventListener('click', lockShowcaseBids);
+      els.prScRevealAllBtn.addEventListener('click', revealAllShowcaseItems);
+      els.prScResetBtn.addEventListener('click', () => {
+        resetShowcaseRound();
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+
+      // Price Packs JSON Modal Controls
+      els.closePrJsonModalX.addEventListener('click', () => els.prJsonModal.close());
+      els.cancelPrJsonBtn.addEventListener('click', () => els.prJsonModal.close());
+      els.savePrJsonBtn.addEventListener('click', saveCustomPrJson);
+      els.resetPrJsonBtn.addEventListener('click', resetDefaultPrJson);
+
+      // Global Hotkeys (Family Feud + Jeopardy Clue Modal + Price Is Right Higher/Lower + Epic Buzzer Scoreboard)
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (els.jsonModal.open || els.jpJsonModal.open) return;
+        if (els.jsonModal.open || els.jpJsonModal.open || els.prJsonModal.open) return;
 
         const target = e.target;
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
@@ -5443,6 +6852,17 @@
           } else if (e.key === 'b' || e.key === 'B') {
             e.preventDefault();
             jpBuzzTeam(1);
+          }
+          return;
+        }
+
+        if (state.screen === 'PRICE' && state.pr.subMode === 'HIGHER_LOWER' && !state.pr.hlRevealed) {
+          if (e.key === 'r' || e.key === 'R') {
+            e.preventDefault();
+            prHlBuzzTeam(0);
+          } else if (e.key === 'b' || e.key === 'B') {
+            e.preventDefault();
+            prHlBuzzTeam(1);
           }
           return;
         }
