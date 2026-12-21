@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christmas Game Night — 6-in-1 Projector Edition</title>
+  <title>Christmas Game Night — 7-in-1 Projector Edition</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308163a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ccircle cx='22' cy='34' r='11' fill='%23ef4444'/%3E%3Ccircle cx='42' cy='34' r='11' fill='%233b82f6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -353,6 +353,25 @@
       animation: wofPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* White Elephant Chaos Card Pop & Locked Badge */
+    @keyframes weChaosPop {
+      0% { transform: scale(0.76); opacity: 0; }
+      65% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .we-chaos-pop {
+      animation: weChaosPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .we-locked-badge {
+      background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+      color: #050d26;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.65);
+    }
+    .we-gift-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(250, 204, 21, 0.45) rgba(4, 10, 29, 0.5);
+    }
+
     dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
@@ -486,28 +505,28 @@
           </div>
         </div>
 
-        <!-- Six Mode Launcher Cards (Balanced 3x2 Grid, 16:9 No-Scroll Fit) -->
-        <div id="hubCardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-2.5 lg:gap-3 flex-1 min-h-0 max-h-[430px]">
+        <!-- Seven Mode Launcher Cards (Balanced 4 + 3 12-Col Grid, 16:9 No-Scroll Fit) -->
+        <div id="hubCardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 gap-2 lg:gap-2.5 flex-1 min-h-0 max-h-[438px]">
           <!-- Mode 1: Christmas Family Feud -->
           <button type="button" id="launchFeudBtn"
-            class="group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer min-h-0">
+            class="lg:col-span-3 group gold-frame rounded-2xl bg-gradient-to-b from-stage-800/95 via-stage-900/95 to-stage-950/95 hover:from-stage-700/95 p-2.5 lg:p-3 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
-                  Full Game Show · 2 Holiday Packs
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[9.5px] font-bold uppercase tracking-wider truncate">
+                  Full Game Show · 2 Packs
                 </span>
-                <span class="text-base shrink-0" aria-hidden="true">🎄</span>
+                <span class="text-sm shrink-0" aria-hidden="true">🎄</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-gold-300 group-hover:text-yellow-200 leading-tight"
-                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
+                style="font-size: clamp(1rem, 1.32vw, 1.3rem);">
                 Christmas Family Feud
               </h2>
-              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
-                Face-Off, Play or Pass, 1×–3× multipliers, 3-strike Steal, Sudden Death &amp; Final Feud to 200.
+              <p class="text-blue-100/85 text-[11px] mt-1 leading-snug line-clamp-2">
+                Face-Off, Play or Pass, 1×–3× multipliers, 3-strike Steal, Sudden Death &amp; Final Feud.
               </p>
             </div>
-            <div class="pt-2">
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+            <div class="pt-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 text-stage-950 font-display font-bold uppercase tracking-wider text-xs shadow">
                 Open Family Feud →
               </span>
             </div>
@@ -515,24 +534,24 @@
 
           <!-- Mode 2: Christmas Jeopardy! -->
           <button type="button" id="launchJeopardyBtn"
-            class="group rounded-2xl border-2 border-blue-400/80 hover:border-gold-400 bg-gradient-to-b from-blue-900/75 via-stage-900/95 to-stage-950/95 hover:from-blue-800/80 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.22)] min-h-0">
+            class="lg:col-span-3 group rounded-2xl border-2 border-blue-400/80 hover:border-gold-400 bg-gradient-to-b from-blue-900/75 via-stage-900/95 to-stage-950/95 hover:from-blue-800/80 p-2.5 lg:p-3 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.22)] min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-blue-500/25 border border-gold-400/75 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
-                  Buzzer Trivia · 2 Holiday Packs
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-blue-500/25 border border-gold-400/75 text-gold-300 text-[9.5px] font-bold uppercase tracking-wider truncate">
+                  Buzzer Trivia · 2 Packs
                 </span>
-                <span class="text-base shrink-0" aria-hidden="true">⭐</span>
+                <span class="text-sm shrink-0" aria-hidden="true">⭐</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300 leading-tight"
-                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
+                style="font-size: clamp(1rem, 1.32vw, 1.3rem);">
                 Christmas Jeopardy!
               </h2>
-              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
-                5×5 holiday clue board, Daily Doubles, Double Jeopardy (2×), Final Jeopardy wagers &amp; Red/Blue buzzers.
+              <p class="text-blue-100/85 text-[11px] mt-1 leading-snug line-clamp-2">
+                5×5 holiday clue board, Daily Doubles, Double Jeopardy (2×), Final wagers &amp; buzzers.
               </p>
             </div>
-            <div class="pt-2">
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-900 border-2 border-gold-400 text-gold-300 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+            <div class="pt-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-900 border-2 border-gold-400 text-gold-300 font-display font-bold uppercase tracking-wider text-xs shadow">
                 Open Jeopardy! →
               </span>
             </div>
@@ -540,24 +559,24 @@
 
           <!-- Mode 3: The Price Is Right: Holiday Edition -->
           <button type="button" id="launchPriceBtn"
-            class="group rounded-2xl border-2 border-emerald-400/80 hover:border-gold-400 bg-gradient-to-b from-emerald-950/80 via-stage-900/95 to-stage-950/95 hover:from-emerald-900/80 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.22)] min-h-0">
+            class="lg:col-span-3 group rounded-2xl border-2 border-emerald-400/80 hover:border-gold-400 bg-gradient-to-b from-emerald-950/80 via-stage-900/95 to-stage-950/95 hover:from-emerald-900/80 p-2.5 lg:p-3 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.22)] min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-gold-400/75 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
-                  Bidding &amp; Buzzer · 7 Classic Games
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-gold-400/75 text-gold-300 text-[9.5px] font-bold uppercase tracking-wider truncate">
+                  Bidding · 7 Classic Games
                 </span>
-                <span class="text-base shrink-0" aria-hidden="true">🏷️</span>
+                <span class="text-sm shrink-0" aria-hidden="true">🏷️</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-emerald-200 group-hover:text-gold-300 leading-tight"
-                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
-                The Price Is Right: Holiday Edition
+                style="font-size: clamp(1rem, 1.32vw, 1.3rem);">
+                The Price Is Right
               </h2>
-              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
-                One Bid, Higher/Lower, Plinko!, Cliff Hangers, Punch-a-Bunch, Range Game &amp; Holiday Showcase.
+              <p class="text-blue-100/85 text-[11px] mt-1 leading-snug line-clamp-2">
+                One Bid, Higher/Lower, Plinko!, Cliff Hangers, Punch-a-Bunch, Range Game &amp; Showcase.
               </p>
             </div>
-            <div class="pt-2">
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-emerald-500 via-emerald-600 to-green-800 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+            <div class="pt-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-b from-emerald-500 via-emerald-600 to-green-800 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-xs shadow">
                 Open Price Is Right →
               </span>
             </div>
@@ -565,24 +584,24 @@
 
           <!-- Mode 4: Wheel of Fortune: Holiday Edition -->
           <button type="button" id="launchWheelBtn"
-            class="group rounded-2xl border-2 border-purple-400/80 hover:border-gold-400 bg-gradient-to-b from-purple-950/80 via-stage-900/95 to-stage-950/95 hover:from-purple-900/80 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.24)] min-h-0">
+            class="lg:col-span-3 group rounded-2xl border-2 border-purple-400/80 hover:border-gold-400 bg-gradient-to-b from-purple-950/80 via-stage-900/95 to-stage-950/95 hover:from-purple-900/80 p-2.5 lg:p-3 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.24)] min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-purple-500/25 border border-gold-400/75 text-gold-300 text-[10px] font-bold uppercase tracking-wider truncate">
-                  Spin &amp; Solve · 2 Holiday Packs
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-purple-500/25 border border-gold-400/75 text-gold-300 text-[9.5px] font-bold uppercase tracking-wider truncate">
+                  Spin &amp; Solve · 2 Packs
                 </span>
-                <span class="text-base shrink-0" aria-hidden="true">🎡</span>
+                <span class="text-sm shrink-0" aria-hidden="true">🎡</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-purple-200 group-hover:text-gold-300 leading-tight"
-                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
-                Wheel of Fortune: Holiday Edition
+                style="font-size: clamp(1rem, 1.32vw, 1.3rem);">
+                Wheel of Fortune
               </h2>
-              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
-                Spinning holiday wheel, 4-row letter board, Buy a Vowel ($250), Bankrupt, Free Play &amp; Solve Puzzle.
+              <p class="text-blue-100/85 text-[11px] mt-1 leading-snug line-clamp-2">
+                Spinning holiday wheel, 4-row board, Buy Vowel ($250), Bankrupt, Free Play &amp; Solve.
               </p>
             </div>
-            <div class="pt-2">
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-purple-500 via-purple-700 to-indigo-900 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+            <div class="pt-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-b from-purple-500 via-purple-700 to-indigo-900 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-xs shadow">
                 Open Wheel →
               </span>
             </div>
@@ -590,35 +609,60 @@
 
           <!-- Mode 5: Finish the Line: Songs & Movies -->
           <button type="button" id="launchFinishBtn"
-            class="group rounded-2xl border-2 border-red-400/80 hover:border-gold-400 bg-gradient-to-br from-red-950/70 via-stage-900/95 to-emerald-950/75 hover:from-red-900/70 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(239,68,68,0.22)] min-h-0">
+            class="lg:col-span-4 group rounded-2xl border-2 border-red-400/80 hover:border-gold-400 bg-gradient-to-br from-red-950/70 via-stage-900/95 to-emerald-950/75 hover:from-red-900/70 p-2.5 lg:p-3 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(239,68,68,0.22)] min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-red-600/30 border border-emerald-400/80 text-emerald-200 text-[10px] font-bold uppercase tracking-wider truncate">
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-red-600/30 border border-emerald-400/80 text-emerald-200 text-[9.5px] font-bold uppercase tracking-wider truncate">
                   Buzzer Blitz · 2 Holiday Packs
                 </span>
-                <span class="text-base shrink-0" aria-hidden="true">🎵</span>
+                <span class="text-sm shrink-0" aria-hidden="true">🎵</span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-red-100 group-hover:text-gold-300 leading-tight"
-                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
+                style="font-size: clamp(1.05rem, 1.42vw, 1.38rem);">
                 Finish the Line: Songs &amp; Movies
               </h2>
-              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+              <p class="text-blue-100/85 text-[11px] mt-1 leading-snug line-clamp-2">
                 Classic holiday lyrics &amp; movie quotes for Red/Blue buzzers, 15s shot clock, steals &amp; Sang/Acted +1 bonus.
               </p>
             </div>
-            <div class="pt-2">
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 border-2 border-gold-300/90 text-white font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+            <div class="pt-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 border-2 border-gold-300/90 text-white font-display font-bold uppercase tracking-wider text-xs shadow">
                 Open Finish the Line →
               </span>
             </div>
           </button>
 
-          <!-- Mode 6: Epic Buzzer Scoreboard (Box Trivia Mode) -->
-          <button type="button" id="launchBuzzerBtn"
-            class="group rounded-2xl border-2 border-red-400/65 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-3 lg:p-3.5 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(59,130,246,0.2)] min-h-0">
+          <!-- Mode 6: White Elephant Spinner (NEW) -->
+          <button type="button" id="launchWhiteElephantBtn"
+            class="lg:col-span-4 group rounded-2xl border-2 border-rose-500/85 hover:border-gold-300 bg-gradient-to-b from-rose-950/85 via-stage-900/95 to-amber-950/45 hover:from-rose-900/80 p-2.5 lg:p-3 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_24px_rgba(225,29,72,0.28)] min-h-0">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-red-500/25 border border-blue-400/75 text-white text-[10px] font-bold uppercase tracking-wider truncate">
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-rose-600/35 border border-gold-400/85 text-gold-300 text-[9.5px] font-bold uppercase tracking-wider truncate">
+                  Gift Exchange · Dual Wheels
+                </span>
+                <span class="text-sm shrink-0" aria-hidden="true">🎁</span>
+              </div>
+              <h2 class="font-display font-bold uppercase tracking-wide text-rose-100 group-hover:text-gold-300 leading-tight"
+                style="font-size: clamp(1.05rem, 1.42vw, 1.38rem);">
+                White Elephant Spinner
+              </h2>
+              <p class="text-blue-100/85 text-[11px] mt-1 leading-snug line-clamp-2">
+                Animated Turn Spinner &amp; Chaos Twist Wheel, Spin Both!, auto-remove roster &amp; live 3-steal Gift Lock tracker.
+              </p>
+            </div>
+            <div class="pt-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-b from-rose-600 via-red-700 to-rose-900 border-2 border-gold-400 text-gold-200 font-display font-bold uppercase tracking-wider text-xs shadow">
+                Open White Elephant →
+              </span>
+            </div>
+          </button>
+
+          <!-- Mode 7: Epic Buzzer Scoreboard (Box Trivia Mode) -->
+          <button type="button" id="launchBuzzerBtn"
+            class="lg:col-span-4 group rounded-2xl border-2 border-red-400/65 hover:border-gold-400 bg-gradient-to-br from-red-950/55 via-stage-900/95 to-blue-950/65 p-2.5 lg:p-3 text-left flex flex-col justify-between transition transform hover:-translate-y-0.5 cursor-pointer shadow-[0_0_20px_rgba(59,130,246,0.2)] min-h-0">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-red-500/25 border border-blue-400/75 text-white text-[9.5px] font-bold uppercase tracking-wider truncate">
                   Box Trivia Mode · Physical Cards
                 </span>
                 <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
@@ -627,15 +671,15 @@
                 </span>
               </div>
               <h2 class="font-display font-bold uppercase tracking-wide text-white group-hover:text-gold-300 leading-tight"
-                style="font-size: clamp(1.1rem, 1.55vw, 1.48rem);">
+                style="font-size: clamp(1.05rem, 1.42vw, 1.38rem);">
                 Epic Buzzer Scoreboard
               </h2>
-              <p class="text-blue-100/85 text-[11px] lg:text-xs mt-1 leading-snug line-clamp-2">
+              <p class="text-blue-100/85 text-[11px] mt-1 leading-snug line-clamp-2">
                 Oversized Red vs. Blue scoreboard for physical <em>Epic Game Show</em> cards — +1/+5/+10/−1 &amp; 15s Shot Clock.
               </p>
             </div>
-            <div class="pt-2">
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-b from-red-500 to-red-700 border border-red-200/70 text-white font-display font-bold uppercase tracking-wider text-xs lg:text-sm shadow">
+            <div class="pt-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-b from-red-500 to-red-700 border border-red-200/70 text-white font-display font-bold uppercase tracking-wider text-xs shadow">
                 Open Buzzer Scoreboard →
               </span>
             </div>
@@ -644,7 +688,7 @@
       </div>
 
       <footer class="w-full max-w-6xl text-center text-blue-300/65 text-xs shrink-0">
-        Custom team names &amp; sound settings automatically carry across Family Feud, Jeopardy!, Price Is Right, Wheel of Fortune, Finish the Line, and Epic Buzzer Scoreboard
+        Custom team names &amp; sound settings automatically carry across Family Feud, Jeopardy!, Price Is Right, Wheel of Fortune, Finish the Line, White Elephant, and Epic Buzzer Scoreboard
       </footer>
     </section>
 
@@ -663,6 +707,7 @@
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
             <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
             <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Elephant</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
         </div>
@@ -858,6 +903,7 @@
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
             <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
             <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Elephant</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <button type="button" id="headerFinalFeudBtn"
@@ -1227,6 +1273,7 @@
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
             <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
             <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Elephant</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer">Scoreboard</button>
           </nav>
           <div class="pl-1">
@@ -1450,6 +1497,7 @@
             <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
             <button type="button" data-nav-mode="WHEEL" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
             <button type="button" data-nav-mode="FINISH" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Elephant</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <h1 class="font-display text-lg lg:text-2xl font-bold uppercase tracking-wider text-gold-300 leading-none pl-1">
@@ -1808,6 +1856,7 @@
             <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer">Price</button>
             <button type="button" data-nav-mode="WHEEL" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
             <button type="button" data-nav-mode="FINISH" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Elephant</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-emerald-300 leading-none pl-1">
@@ -2660,6 +2709,7 @@
             <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
             <button type="button" data-nav-mode="WHEEL" class="px-2 py-0.5 rounded-md bg-purple-500 text-white font-bold cursor-pointer">Wheel</button>
             <button type="button" data-nav-mode="FINISH" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Elephant</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-purple-200 leading-none pl-1">
@@ -2826,6 +2876,7 @@
             <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
             <button type="button" data-nav-mode="WHEEL" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
             <button type="button" data-nav-mode="FINISH" class="px-2 py-0.5 rounded-md bg-red-600 text-white font-bold cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Elephant</button>
             <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
           <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-red-200 leading-none pl-1">
@@ -3067,6 +3118,225 @@
           </div>
         </aside>
       </div>
+    </section>
+
+    <!-- ==================== 9. WHITE ELEPHANT: TURN SPINNER & CHAOS WHEEL ==================== -->
+    <section id="whiteElephantScreen" aria-label="White Elephant Turn Spinner and Chaos Wheel" class="hidden h-full w-full flex flex-col p-2.5 lg:p-3 gap-2 overflow-hidden">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="weBackHubBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Hub
+          </button>
+          <nav aria-label="Game Mode Switcher" class="hidden lg:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-[11px] font-semibold">
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="WHEEL" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Wheel</button>
+            <button type="button" data-nav-mode="FINISH" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Finish</button>
+            <button type="button" data-nav-mode="WHITE_ELEPHANT" class="px-2 py-0.5 rounded-md bg-rose-600 text-white font-bold cursor-pointer">Elephant</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+          </nav>
+          <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-rose-200 leading-none pl-1">
+            White Elephant
+          </h1>
+        </div>
+
+        <!-- Center Presets & Setup Drawers -->
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-lg bg-stage-950/90 border border-rose-400/55 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="White Elephant Party Preset">
+            <button type="button" id="wePackEveBtn" role="radio" aria-checked="true"
+              class="px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition">
+              Eve (In-Laws)
+            </button>
+            <button type="button" id="wePackDayBtn" role="radio" aria-checked="false"
+              class="px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              Day (Brother's)
+            </button>
+          </div>
+          <button type="button" id="weManagePlayersBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/55 text-gold-300 text-xs font-semibold cursor-pointer">
+            👥 Manage Players
+          </button>
+          <button type="button" id="weEditWedgesBtn"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-rose-400/55 text-rose-200 text-xs font-semibold cursor-pointer">
+            ⚙️ Edit Wedges
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-sound-toggle aria-pressed="true"
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label hidden xl:inline">Sound: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stage: Side-by-Side Dual Animated Canvas Wheels -->
+      <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 items-stretch">
+        <!-- LEFT WHEEL: ANIMATED TURN SPINNER -->
+        <div class="col-span-6 gold-frame rounded-2xl bg-stage-900/95 p-2.5 flex flex-col gap-1.5 min-h-0">
+          <!-- Left Sub-Header -->
+          <div class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+            <div class="flex items-center gap-2">
+              <h2 class="font-display font-bold uppercase tracking-wider text-gold-300 text-base lg:text-lg leading-none">
+                🎯 Turn Spinner
+              </h2>
+              <span id="wePlayersRemainingBadge" class="px-2 py-0.5 rounded-full bg-gold-400/20 border border-gold-400/70 text-gold-300 text-[11px] font-bold">
+                8 / 8 Left
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <label class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-stage-950/90 border border-blue-400/35 text-[11px] font-semibold text-blue-100 cursor-pointer">
+                <input id="weAutoRemoveToggle" type="checkbox" checked class="accent-gold-400 w-3.5 h-3.5 cursor-pointer">
+                <span>Auto-remove</span>
+              </label>
+              <button type="button" id="weRemovePickedBtn" disabled
+                class="px-2 py-0.5 rounded-lg bg-red-950/85 hover:bg-red-900 disabled:opacity-40 disabled:cursor-not-allowed border border-red-400/50 text-red-200 text-[11px] font-semibold cursor-pointer">
+                Remove
+              </button>
+              <button type="button" id="weResetPlayersBtn"
+                class="px-2 py-0.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 text-[11px] font-semibold cursor-pointer">
+                Reset All Names
+              </button>
+            </div>
+          </div>
+
+          <!-- Turn Wheel Canvas -->
+          <div class="flex-1 min-h-0 flex items-center justify-center relative overflow-hidden">
+            <canvas id="weTurnCanvas" width="360" height="360" class="max-h-full max-w-full aspect-square block"></canvas>
+          </div>
+
+          <!-- Turn Spotlight Banner -->
+          <div id="weTurnBanner" class="shrink-0 rounded-xl bg-stage-950/95 border-2 border-gold-400/60 px-3 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl text-gold-300 truncate transition-all">
+            READY — SPIN TO PICK WHO GOES NEXT!
+          </div>
+
+          <!-- Turn Actions: Spin Turn + Spin Both! -->
+          <div class="shrink-0 grid grid-cols-12 gap-2">
+            <button type="button" id="weSpinTurnBtn"
+              class="col-span-6 py-2 rounded-xl bg-gradient-to-b from-blue-500 via-blue-600 to-indigo-800 hover:from-blue-400 hover:to-indigo-700 disabled:opacity-45 disabled:cursor-not-allowed border-2 border-blue-300/75 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shadow">
+              🎡 Spin Turn
+            </button>
+            <button type="button" id="weSpinBothBtn"
+              class="col-span-6 py-2 rounded-xl bg-gradient-to-b from-gold-300 via-gold-400 to-amber-500 hover:from-yellow-200 hover:to-amber-400 disabled:opacity-45 disabled:cursor-not-allowed border-2 border-yellow-100 text-stage-950 font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shadow-lg">
+              ⚡ Spin Both!
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT WHEEL: CHAOS / TWIST WHEEL -->
+        <div class="col-span-6 rounded-2xl border-2 border-rose-400/85 bg-stage-900/95 p-2.5 flex flex-col gap-1.5 min-h-0 shadow-[0_0_24px_rgba(225,29,72,0.22)]">
+          <!-- Right Sub-Header -->
+          <div class="flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2">
+              <h2 class="font-display font-bold uppercase tracking-wider text-rose-200 text-base lg:text-lg leading-none">
+                ⚡ Chaos / Twist Wheel
+              </h2>
+              <span id="weWedgeCountBadge" class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/75 text-rose-100 text-[11px] font-bold">
+                8 Twists
+              </span>
+            </div>
+            <button type="button" id="weToggleChaosCardBtn" class="hidden px-2.5 py-0.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-gold-300 text-[11px] font-semibold cursor-pointer">
+              Show Wheel
+            </button>
+          </div>
+
+          <!-- Chaos Wheel Canvas + Oversized Chaos Card Spotlight Overlay -->
+          <div class="flex-1 min-h-0 flex items-center justify-center relative overflow-hidden">
+            <canvas id="weChaosCanvas" width="360" height="360" class="max-h-full max-w-full aspect-square block"></canvas>
+
+            <!-- Oversized Chaos Card (Flashes on Land for Living-Room Readability) -->
+            <div id="weChaosSpotlightCard" role="status" aria-live="polite"
+              class="hidden absolute inset-2 z-10 rounded-2xl gold-frame bg-gradient-to-b from-rose-950/95 via-stage-900/98 to-stage-950/98 p-4 flex flex-col items-center justify-center text-center gap-2 cursor-pointer">
+              <div class="px-3 py-0.5 rounded-full bg-gold-400 text-stage-950 font-display font-bold uppercase tracking-widest text-xs">
+                CHAOS TWIST ACTIVATED!
+              </div>
+              <div id="weChaosCardIcon" class="text-5xl lg:text-6xl leading-none" aria-hidden="true">🎁</div>
+              <h3 id="weChaosCardTitle" class="font-display font-bold uppercase tracking-wider text-gold-300 leading-none"
+                style="font-size: clamp(1.85rem, 3.2vw, 2.75rem);">
+                PICK NEW
+              </h3>
+              <p id="weChaosCardRule" class="text-white font-semibold text-base lg:text-xl leading-snug max-w-md">
+                Unwrap a brand-new gift from the pile.
+              </p>
+              <span class="text-[11px] text-blue-200/70 mt-1">Click card to view wheel • Spin again anytime</span>
+            </div>
+          </div>
+
+          <!-- Persistent Chaos Rule Bar -->
+          <div id="weChaosBanner" class="shrink-0 rounded-xl bg-stage-950/95 border-2 border-rose-400/55 px-3 py-1.5 text-center font-display uppercase tracking-wide font-bold text-sm lg:text-base text-rose-100 truncate">
+            SPIN FOR A HOLIDAY GIFT TWIST!
+          </div>
+
+          <!-- Chaos Action Button -->
+          <div class="shrink-0">
+            <button type="button" id="weSpinChaosBtn"
+              class="w-full py-2 rounded-xl bg-gradient-to-b from-rose-500 via-red-600 to-rose-800 hover:from-rose-400 hover:to-rose-700 disabled:opacity-45 disabled:cursor-not-allowed border-2 border-gold-300/85 text-white font-display font-bold uppercase tracking-wider text-base lg:text-lg cursor-pointer shadow-lg">
+              ⚡ Spin Chaos!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Live Gift & 3-Steal Tracker (Collapsible Bottom Strip) -->
+      <section id="weTrackerSection" aria-label="Live Gift and Steal Tracker"
+        class="shrink-0 rounded-2xl bg-stage-900/95 border border-gold-400/50 px-3 py-2 flex flex-col gap-1.5">
+        <!-- Strip Top Bar: Title + Quick Add Gift Form + Max Steals + Clear + Collapse -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-display font-bold uppercase tracking-wider text-gold-300 text-xs lg:text-sm">
+              🎁 Gift Tracker
+            </span>
+            <span id="weGiftStatsBadge" class="px-2 py-0.5 rounded-full bg-stage-950 border border-gold-400/40 text-blue-200 text-[11px] font-semibold">
+              0 Gifts • 0 Locked
+            </span>
+            <div class="inline-flex items-center rounded-lg bg-stage-950 border border-blue-400/35 p-0.5 text-[11px] font-semibold" role="radiogroup" aria-label="Max Steals Before Lock">
+              <span class="px-1.5 text-blue-200/75">Lock @</span>
+              <button type="button" id="weMaxSteals2Btn" role="radio" aria-checked="false"
+                class="px-2 py-0.5 rounded text-blue-200 hover:text-white cursor-pointer">2</button>
+              <button type="button" id="weMaxSteals3Btn" role="radio" aria-checked="true"
+                class="px-2 py-0.5 rounded bg-gold-400 text-stage-950 font-bold cursor-pointer">3</button>
+            </div>
+          </div>
+
+          <!-- Quick Log Opened Gift Form -->
+          <form id="weAddGiftForm" class="flex items-center gap-1.5 flex-1 min-w-[280px] max-w-xl">
+            <label for="weGiftNameInput" class="visually-hidden">Opened Gift Name</label>
+            <input id="weGiftNameInput" type="text" maxlength="40" autocomplete="off" placeholder="Opened gift (e.g. Air Fryer)..."
+              class="flex-1 min-w-[120px] px-2.5 py-1 rounded-lg bg-stage-950 border border-gold-400/45 focus:border-gold-300 text-white text-xs placeholder:text-blue-300/45">
+            <label for="weGiftOwnerInput" class="visually-hidden">Current Gift Owner</label>
+            <input id="weGiftOwnerInput" type="text" maxlength="28" list="wePlayerDatalist" autocomplete="off" placeholder="Owner"
+              class="w-32 lg:w-36 px-2.5 py-1 rounded-lg bg-stage-950 border border-blue-400/45 focus:border-gold-300 text-white text-xs placeholder:text-blue-300/45">
+            <button type="submit" id="weAddGiftBtn"
+              class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 border border-emerald-300/70 text-white font-display font-bold uppercase tracking-wider text-xs cursor-pointer shrink-0">
+              + Log Gift
+            </button>
+          </form>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="weClearGiftsBtn"
+              class="px-2.5 py-1 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-400/45 text-red-200 text-[11px] font-semibold cursor-pointer">
+              Clear Board
+            </button>
+            <button type="button" id="weTrackerToggleBtn" aria-expanded="true"
+              class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-[11px] font-semibold cursor-pointer">
+              ▼ Collapse
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Scrollable Gift Cards Strip -->
+        <div id="weTrackerBody" class="h-[74px] overflow-x-auto overflow-y-hidden we-gift-scroll flex items-center gap-2">
+          <!-- Gift cards populated by JS -->
+        </div>
+      </section>
+
+      <datalist id="wePlayerDatalist"></datalist>
     </section>
 
   </main>
@@ -3363,6 +3633,70 @@
         <div class="flex items-center gap-2.5">
           <button type="button" id="cancelFtlJsonBtn" class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">Close</button>
           <button type="button" id="saveFtlJsonBtn" class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">Save Line Packs</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE WHITE ELEPHANT MANAGE PLAYERS DIALOG ==================== -->
+  <dialog id="wePlayersModal" closedby="any" aria-labelledby="wePlayersModalTitle">
+    <div class="gold-frame rounded-2xl bg-stage-900 text-white p-5 lg:p-6 flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 id="wePlayersModalTitle" class="font-display text-2xl font-bold uppercase tracking-wider text-gold-300">
+            Manage White Elephant Players
+          </h1>
+          <p id="wePlayersModalSub" class="text-xs sm:text-sm text-blue-200/80">
+            Paste or type player names separated by commas or new lines. Saved per party preset in <code class="text-gold-300">localStorage</code>.
+          </p>
+        </div>
+        <button type="button" id="closeWePlayersModalX" aria-label="Close Manage Players modal"
+          class="w-9 h-9 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <label for="wePlayersTextarea" class="visually-hidden">Player Names List</label>
+      <textarea id="wePlayersTextarea" rows="10" spellcheck="false" autofocus placeholder="Mom&#10;Dad&#10;Ricardo&#10;Sarah..."
+        class="w-full h-[38vh] p-3.5 rounded-xl bg-stage-950 border-2 border-gold-400/45 focus:border-gold-300 text-white font-sans text-base leading-relaxed resize-none"></textarea>
+      <div id="wePlayersErrorMsg" role="alert" class="hidden px-3.5 py-2 rounded-lg bg-red-950/90 border border-red-400 text-red-200 text-xs sm:text-sm font-medium"></div>
+      <div id="wePlayersSuccessMsg" class="hidden px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="resetWePlayersDefaultBtn" class="px-4 py-2 rounded-lg bg-red-900/75 hover:bg-red-800 border border-red-400/60 text-red-100 font-semibold text-sm cursor-pointer">Reset Preset Roster</button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelWePlayersBtn" class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">Close</button>
+          <button type="button" id="saveWePlayersBtn" class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">Save &amp; Load Wheel</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE WHITE ELEPHANT EDIT WEDGES DIALOG ==================== -->
+  <dialog id="weWedgesModal" closedby="any" aria-labelledby="weWedgesModalTitle">
+    <div class="gold-frame rounded-2xl bg-stage-900 text-white p-5 lg:p-6 flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 id="weWedgesModalTitle" class="font-display text-2xl font-bold uppercase tracking-wider text-rose-200">
+            Edit Chaos Wheel Wedges (JSON)
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-200/80">
+            Customize wedge <code class="text-gold-300">icon</code>, <code class="text-gold-300">label</code>, <code class="text-gold-300">rule</code>, and <code class="text-gold-300">color</code>. Saved locally in <code class="text-gold-300">localStorage</code>.
+          </p>
+        </div>
+        <button type="button" id="closeWeWedgesModalX" aria-label="Close Edit Wedges modal"
+          class="w-9 h-9 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-white font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <label for="weWedgesTextarea" class="visually-hidden">Chaos Wheel Wedges JSON</label>
+      <textarea id="weWedgesTextarea" spellcheck="false" autofocus
+        class="w-full h-[48vh] p-3.5 rounded-xl bg-stage-950 border-2 border-rose-400/45 focus:border-gold-400 text-emerald-200 font-mono text-xs sm:text-sm leading-relaxed resize-none"></textarea>
+      <div id="weWedgesErrorMsg" role="alert" class="hidden px-3.5 py-2 rounded-lg bg-red-950/90 border border-red-400 text-red-200 text-xs sm:text-sm font-medium"></div>
+      <div id="weWedgesSuccessMsg" class="hidden px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="resetWeWedgesBtn" class="px-4 py-2 rounded-lg bg-red-900/75 hover:bg-red-800 border border-red-400/60 text-red-100 font-semibold text-sm cursor-pointer">Reset to Default</button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelWeWedgesBtn" class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-blue-100 font-semibold text-sm cursor-pointer">Close</button>
+          <button type="button" id="saveWeWedgesBtn" class="px-5 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-base cursor-pointer">Save Chaos Wedges</button>
         </div>
       </div>
     </div>
@@ -4708,6 +5042,83 @@
 
       const loadedFtl = loadFinishPacksFromStorage();
 
+      /* =========================================================================
+         4F. WHITE ELEPHANT: DEFAULT PRESETS, CHAOS WEDGES & LOCALSTORAGE
+         ========================================================================= */
+      const WE_STORAGE_KEY = 'christmas_white_elephant_v1';
+
+      const DEFAULT_WE_PLAYERS = {
+        eve: ['Mom', 'Dad', 'Ricardo', 'Sarah', 'Aunt Lisa', 'Uncle Joe', 'Grandma', 'Grandpa'],
+        day: ['Ricardo', 'Brother', 'Sister-in-Law', 'Mom', 'Dad', 'Cousin Sam', 'Cousin Mia', 'Niece Lily']
+      };
+
+      const DEFAULT_WE_WEDGES = [
+        { id: 'pick_new', icon: '🎁', label: 'PICK NEW', rule: 'Unwrap a brand-new gift from the pile.', color: '#16a34a' },
+        { id: 'steal_any', icon: '🦝', label: 'STEAL ANY!', rule: 'Steal any unlocked opened gift.', color: '#dc2626' },
+        { id: 'swap_left', icon: '⬅️', label: 'SWAP LEFT', rule: 'Trade gifts with the person on your left.', color: '#2563eb' },
+        { id: 'swap_right', icon: '➡️', label: 'SWAP RIGHT', rule: 'Trade gifts with the person on your right.', color: '#7c3aed' },
+        { id: 'blind_trade', icon: '🙈', label: 'BLIND TRADE', rule: 'Swap with someone holding an unopened gift.', color: '#d97706' },
+        { id: 'shield', icon: '🔒', label: 'SHIELD 🔒', rule: 'Protect your gift from being stolen for 1 turn.', color: '#0891b2' },
+        { id: 'pass_left', icon: '🔄', label: 'PASS LEFT!', rule: 'Everyone passes their gift one spot to the left.', color: '#be185d' },
+        { id: 'pick_lock', icon: '👑', label: 'PICK & LOCK', rule: 'Pick a new gift (or keep yours) and lock it permanently!', color: '#ca8a04' }
+      ];
+
+      const WE_PLAYER_COLORS = [
+        '#dc2626', '#2563eb', '#16a34a', '#9333ea',
+        '#d97706', '#0891b2', '#be185d', '#4f46e5',
+        '#15803d', '#b91c1c', '#0284c7', '#ca8a04'
+      ];
+
+      function validateWeWedgesSchema(arr) {
+        if (!Array.isArray(arr) || arr.length < 2) {
+          return { ok: false, error: 'Chaos Wheel JSON must be an array with at least 2 wedges.' };
+        }
+        for (let i = 0; i < arr.length; i++) {
+          const w = arr[i];
+          if (!w || typeof w !== 'object' || !w.label || !w.rule) {
+            return { ok: false, error: `Wedge ${i + 1} must have a "label" and a "rule".` };
+          }
+        }
+        return { ok: true };
+      }
+
+      function loadWeFromStorage() {
+        const fallback = {
+          presets: deepClone(DEFAULT_WE_PLAYERS),
+          remaining: deepClone(DEFAULT_WE_PLAYERS),
+          wedges: deepClone(DEFAULT_WE_WEDGES),
+          autoRemove: true,
+          maxSteals: 3,
+          gifts: { eve: [], day: [] }
+        };
+        try {
+          const raw = localStorage.getItem(WE_STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return fallback;
+          const presets = {
+            eve: Array.isArray(parsed.presets?.eve) && parsed.presets.eve.length ? parsed.presets.eve : fallback.presets.eve,
+            day: Array.isArray(parsed.presets?.day) && parsed.presets.day.length ? parsed.presets.day : fallback.presets.day
+          };
+          const remaining = {
+            eve: Array.isArray(parsed.remaining?.eve) ? parsed.remaining.eve : presets.eve.slice(),
+            day: Array.isArray(parsed.remaining?.day) ? parsed.remaining.day : presets.day.slice()
+          };
+          const wedges = validateWeWedgesSchema(parsed.wedges).ok ? parsed.wedges : fallback.wedges;
+          const autoRemove = typeof parsed.autoRemove === 'boolean' ? parsed.autoRemove : true;
+          const maxSteals = parsed.maxSteals === 2 ? 2 : 3;
+          const gifts = {
+            eve: Array.isArray(parsed.gifts?.eve) ? parsed.gifts.eve : [],
+            day: Array.isArray(parsed.gifts?.day) ? parsed.gifts.day : []
+          };
+          return { presets, remaining, wedges, autoRemove, maxSteals, gifts };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      const loadedWe = loadWeFromStorage();
+
       function pickTwoDailyDoubles() {
         // Choose 2 distinct clues, preferring rows 1..4 ($200-$500) like classic Jeopardy
         const pool = [];
@@ -4927,6 +5338,30 @@
           clockSec: 15,
           clockRunning: false,
           clockHandle: null
+        },
+
+        // White Elephant: Turn Spinner & Chaos Wheel State
+        we: {
+          packId: 'eve', // 'eve' | 'day'
+          presets: loadedWe.presets,
+          remaining: loadedWe.remaining,
+          wedges: loadedWe.wedges,
+          autoRemove: loadedWe.autoRemove,
+          maxSteals: loadedWe.maxSteals,
+          gifts: loadedWe.gifts,
+          turnAngle: 0,
+          chaosAngle: 0,
+          turnSpinning: false,
+          chaosSpinning: false,
+          turnRaf: null,
+          chaosRaf: null,
+          chainTimeout: null,
+          lastPicked: '',
+          turnBanner: 'READY — SPIN TO PICK WHO GOES NEXT!',
+          lastChaos: null,
+          chaosCardVisible: false,
+          chaosBanner: 'SPIN FOR A HOLIDAY GIFT TWIST!',
+          trackerCollapsed: false
         }
       };
 
@@ -4947,6 +5382,7 @@
         priceScreen: $('priceScreen'),
         wheelScreen: $('wheelScreen'),
         finishScreen: $('finishScreen'),
+        whiteElephantScreen: $('whiteElephantScreen'),
 
         // Hub
         hubTeam1Input: $('hubTeam1Input'),
@@ -4956,6 +5392,7 @@
         launchPriceBtn: $('launchPriceBtn'),
         launchWheelBtn: $('launchWheelBtn'),
         launchFinishBtn: $('launchFinishBtn'),
+        launchWhiteElephantBtn: $('launchWhiteElephantBtn'),
         launchBuzzerBtn: $('launchBuzzerBtn'),
 
         // Setup
@@ -5437,6 +5874,57 @@
         resetFtlJsonBtn: $('resetFtlJsonBtn'),
         saveFtlJsonBtn: $('saveFtlJsonBtn'),
 
+        // White Elephant Elements
+        weBackHubBtn: $('weBackHubBtn'),
+        wePackEveBtn: $('wePackEveBtn'),
+        wePackDayBtn: $('wePackDayBtn'),
+        weManagePlayersBtn: $('weManagePlayersBtn'),
+        weEditWedgesBtn: $('weEditWedgesBtn'),
+        wePlayersRemainingBadge: $('wePlayersRemainingBadge'),
+        weAutoRemoveToggle: $('weAutoRemoveToggle'),
+        weRemovePickedBtn: $('weRemovePickedBtn'),
+        weResetPlayersBtn: $('weResetPlayersBtn'),
+        weTurnCanvas: $('weTurnCanvas'),
+        weTurnBanner: $('weTurnBanner'),
+        weSpinTurnBtn: $('weSpinTurnBtn'),
+        weSpinBothBtn: $('weSpinBothBtn'),
+        weWedgeCountBadge: $('weWedgeCountBadge'),
+        weToggleChaosCardBtn: $('weToggleChaosCardBtn'),
+        weChaosCanvas: $('weChaosCanvas'),
+        weChaosSpotlightCard: $('weChaosSpotlightCard'),
+        weChaosCardIcon: $('weChaosCardIcon'),
+        weChaosCardTitle: $('weChaosCardTitle'),
+        weChaosCardRule: $('weChaosCardRule'),
+        weChaosBanner: $('weChaosBanner'),
+        weSpinChaosBtn: $('weSpinChaosBtn'),
+        weGiftStatsBadge: $('weGiftStatsBadge'),
+        weMaxSteals2Btn: $('weMaxSteals2Btn'),
+        weMaxSteals3Btn: $('weMaxSteals3Btn'),
+        weAddGiftForm: $('weAddGiftForm'),
+        weGiftNameInput: $('weGiftNameInput'),
+        weGiftOwnerInput: $('weGiftOwnerInput'),
+        weClearGiftsBtn: $('weClearGiftsBtn'),
+        weTrackerToggleBtn: $('weTrackerToggleBtn'),
+        weTrackerBody: $('weTrackerBody'),
+        wePlayerDatalist: $('wePlayerDatalist'),
+        wePlayersModal: $('wePlayersModal'),
+        wePlayersModalSub: $('wePlayersModalSub'),
+        wePlayersTextarea: $('wePlayersTextarea'),
+        wePlayersErrorMsg: $('wePlayersErrorMsg'),
+        wePlayersSuccessMsg: $('wePlayersSuccessMsg'),
+        closeWePlayersModalX: $('closeWePlayersModalX'),
+        cancelWePlayersBtn: $('cancelWePlayersBtn'),
+        resetWePlayersDefaultBtn: $('resetWePlayersDefaultBtn'),
+        saveWePlayersBtn: $('saveWePlayersBtn'),
+        weWedgesModal: $('weWedgesModal'),
+        weWedgesTextarea: $('weWedgesTextarea'),
+        weWedgesErrorMsg: $('weWedgesErrorMsg'),
+        weWedgesSuccessMsg: $('weWedgesSuccessMsg'),
+        closeWeWedgesModalX: $('closeWeWedgesModalX'),
+        cancelWeWedgesBtn: $('cancelWeWedgesBtn'),
+        resetWeWedgesBtn: $('resetWeWedgesBtn'),
+        saveWeWedgesBtn: $('saveWeWedgesBtn'),
+
         // JSON Modal
         jsonModal: $('jsonModal'),
         jsonTextarea: $('jsonTextarea'),
@@ -5545,6 +6033,7 @@
         els.priceScreen.classList.toggle('hidden', name !== 'PRICE');
         els.wheelScreen.classList.toggle('hidden', name !== 'WHEEL');
         els.finishScreen.classList.toggle('hidden', name !== 'FINISH');
+        els.whiteElephantScreen.classList.toggle('hidden', name !== 'WHITE_ELEPHANT');
 
         if (name !== 'FINAL_FEUD') stopFFTimer();
         if (name !== 'BUZZER') stopBuzzerClock();
@@ -5556,6 +6045,7 @@
         if (name !== 'PRICE') stopPriceAnimations();
         if (name !== 'WHEEL') stopWofSpin();
         if (name !== 'FINISH') stopFtlClock();
+        if (name !== 'WHITE_ELEPHANT') stopWeAnimations();
 
         if (name === 'HUB') {
           document.title = 'Christmas Game Night Hub';
@@ -5585,6 +6075,9 @@
         } else if (name === 'FINISH') {
           document.title = 'Finish the Line: Songs & Movies | Christmas Game Night';
           renderFinishTheLine();
+        } else if (name === 'WHITE_ELEPHANT') {
+          document.title = 'White Elephant Spinner & Chaos Wheel | Christmas Game Night';
+          renderWhiteElephant();
         }
       }
 
@@ -9687,6 +10180,785 @@
       }
 
       /* =========================================================================
+         12F. WHITE ELEPHANT: TURN SPINNER, CHAOS WHEEL & 3-STEAL GIFT TRACKER
+         ========================================================================= */
+      function saveWeToStorage() {
+        try {
+          const we = state.we;
+          localStorage.setItem(WE_STORAGE_KEY, JSON.stringify({
+            presets: we.presets,
+            remaining: we.remaining,
+            wedges: we.wedges,
+            autoRemove: we.autoRemove,
+            maxSteals: we.maxSteals,
+            gifts: we.gifts
+          }));
+        } catch (err) {}
+      }
+
+      function currentWeRoster() {
+        return state.we.presets[state.we.packId] || [];
+      }
+
+      function currentWeRemaining() {
+        return state.we.remaining[state.we.packId] || [];
+      }
+
+      function currentWeGifts() {
+        return state.we.gifts[state.we.packId] || [];
+      }
+
+      function stopWeAnimations() {
+        const we = state.we;
+        if (we.turnRaf) {
+          cancelAnimationFrame(we.turnRaf);
+          we.turnRaf = null;
+        }
+        if (we.chaosRaf) {
+          cancelAnimationFrame(we.chaosRaf);
+          we.chaosRaf = null;
+        }
+        if (we.chainTimeout) {
+          clearTimeout(we.chainTimeout);
+          we.chainTimeout = null;
+        }
+        we.turnSpinning = false;
+        we.chaosSpinning = false;
+      }
+
+      function getWeSliceIndexAtAngle(angle, count) {
+        if (count <= 1) return 0;
+        const slice = (Math.PI * 2) / count;
+        const rel = (((-Math.PI / 2 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        return Math.floor(rel / slice) % count;
+      }
+
+      function drawWeTopPointer(ctx, cx, cy, r) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r + 10);
+        ctx.lineTo(cx - 13, cy - r - 15);
+        ctx.lineTo(cx + 13, cy - r - 15);
+        ctx.closePath();
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#78350f';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawWeTurnWheel() {
+        const canvas = els.weTurnCanvas;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const cx = W / 2;
+        const cy = H / 2 + 4;
+        const r = Math.min(W, H) / 2 - 22;
+        const players = currentWeRemaining();
+        const n = players.length;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Outer metallic gold bezel
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#071333';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#facc15';
+        ctx.stroke();
+
+        if (n === 0) {
+          // Graceful empty state
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = '#0b1c47';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+          ctx.stroke();
+
+          ctx.fillStyle = '#fde047';
+          ctx.font = '700 22px Oswald, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('ALL PLAYERS PICKED!', cx, cy - 12);
+          ctx.fillStyle = '#bfdbfe';
+          ctx.font = '600 13px Inter, sans-serif';
+          ctx.fillText('Click "Reset All Names" to replay', cx, cy + 16);
+          drawWeTopPointer(ctx, cx, cy, r);
+          return;
+        }
+
+        if (n === 1) {
+          // Graceful single-player wheel with 12 animated rim pegs
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          const grad = ctx.createRadialGradient(cx, cy, 24, cx, cy, r);
+          grad.addColorStop(0, '#1e3a8a');
+          grad.addColorStop(0.55, '#b91c1c');
+          grad.addColorStop(1, '#7f1d1d');
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#fde047';
+          ctx.stroke();
+
+          // Decorative spokes & 12 pegs rotating with turnAngle
+          const pegCount = 12;
+          for (let i = 0; i < pegCount; i++) {
+            const a = state.we.turnAngle + (i * Math.PI * 2) / pegCount;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a) * (r - 16), cy + Math.sin(a) * (r - 16));
+            ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            ctx.strokeStyle = 'rgba(254, 240, 138, 0.5)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(a) * (r - 3), cy + Math.sin(a) * (r - 3), 3.6, 0, Math.PI * 2);
+            ctx.fillStyle = '#fef08a';
+            ctx.fill();
+          }
+
+          // Player name banner rotating slightly or upright for readability
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 28px Oswald, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const label = players[0].length > 16 ? players[0].slice(0, 15) + '…' : players[0];
+          ctx.fillText(label.toUpperCase(), 0, -56);
+          ctx.fillStyle = '#fde047';
+          ctx.font = '700 13px Inter, sans-serif';
+          ctx.fillText('FINAL PLAYER!', 0, 58);
+          ctx.restore();
+        } else {
+          const slice = (Math.PI * 2) / n;
+          for (let i = 0; i < n; i++) {
+            const a0 = state.we.turnAngle + i * slice;
+            const a1 = a0 + slice;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, a0, a1);
+            ctx.closePath();
+            ctx.fillStyle = WE_PLAYER_COLORS[i % WE_PLAYER_COLORS.length];
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#fef08a';
+            ctx.stroke();
+
+            // Name label
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(a0 + slice / 2);
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = 'rgba(0,0,0,0.65)';
+            ctx.shadowBlur = 4;
+            const rawName = players[i];
+            const cleanName = rawName.length > 14 ? rawName.slice(0, 13) + '…' : rawName;
+            const fontSize = n <= 6 ? 19 : n <= 10 ? 16 : n <= 16 ? 13 : 11;
+            ctx.font = `700 ${fontSize}px Oswald, sans-serif`;
+            ctx.fillText(cleanName.toUpperCase(), r - 16, 0);
+            ctx.restore();
+
+            // Rim peg
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(a0) * (r - 3), cy + Math.sin(a0) * (r - 3), 3.4, 0, Math.PI * 2);
+            ctx.fillStyle = '#fef08a';
+            ctx.fill();
+          }
+        }
+
+        // Center hub medallion
+        ctx.beginPath();
+        ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+        ctx.fillStyle = '#071333';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#facc15';
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.font = '700 12px Oswald, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('TURN', cx, cy);
+
+        drawWeTopPointer(ctx, cx, cy, r);
+      }
+
+      function drawWeChaosWheel() {
+        const canvas = els.weChaosCanvas;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const cx = W / 2;
+        const cy = H / 2 + 4;
+        const r = Math.min(W, H) / 2 - 22;
+        const wedges = state.we.wedges;
+        const n = wedges.length;
+        const slice = (Math.PI * 2) / n;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Outer crimson-gold bezel
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#2d0714';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#facc15';
+        ctx.stroke();
+
+        for (let i = 0; i < n; i++) {
+          const w = wedges[i];
+          const a0 = state.we.chaosAngle + i * slice;
+          const a1 = a0 + slice;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, a0, a1);
+          ctx.closePath();
+          ctx.fillStyle = w.color || WE_PLAYER_COLORS[i % WE_PLAYER_COLORS.length];
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#fef08a';
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(a0 + slice / 2);
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = 'rgba(0,0,0,0.7)';
+          ctx.shadowBlur = 4;
+          const rawLabel = String(w.label).toUpperCase();
+          const labelTxt = w.icon && !rawLabel.includes(w.icon) ? `${w.icon} ${rawLabel}` : rawLabel;
+          const fontSize = n <= 8 ? 15 : n <= 12 ? 13 : 11;
+          ctx.font = `700 ${fontSize}px Oswald, sans-serif`;
+          ctx.fillText(labelTxt.slice(0, 16), r - 15, 0);
+          ctx.restore();
+
+          // Rim peg
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(a0) * (r - 3), cy + Math.sin(a0) * (r - 3), 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = '#fef08a';
+          ctx.fill();
+        }
+
+        // Center hub medallion
+        ctx.beginPath();
+        ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+        ctx.fillStyle = '#4c0519';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#facc15';
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.font = '700 11px Oswald, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('CHAOS', cx, cy);
+
+        drawWeTopPointer(ctx, cx, cy, r);
+      }
+
+      function spinWeTurnWheel(onComplete = null) {
+        const we = state.we;
+        const players = currentWeRemaining();
+        if (we.turnSpinning || players.length === 0) return;
+
+        AudioFX.unlock();
+        if (we.chainTimeout) {
+          clearTimeout(we.chainTimeout);
+          we.chainTimeout = null;
+        }
+        we.turnSpinning = true;
+        we.turnBanner = 'SPINNING FOR NEXT TURN...';
+        renderWhiteElephant();
+
+        const startAngle = we.turnAngle;
+        const totalRot = Math.PI * 2 * (4 + Math.random() * 2.5) + Math.random() * Math.PI * 2;
+        const duration = 2200;
+        const t0 = performance.now();
+        const tickDivisions = players.length === 1 ? 12 : players.length;
+        let lastSeg = getWeSliceIndexAtAngle(we.turnAngle, tickDivisions);
+
+        const animate = (now) => {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          we.turnAngle = startAngle + totalRot * eased;
+
+          const curSeg = getWeSliceIndexAtAngle(we.turnAngle, tickDivisions);
+          if (curSeg !== lastSeg) {
+            lastSeg = curSeg;
+            AudioFX.wheelTick();
+          }
+
+          drawWeTurnWheel();
+
+          if (p < 1) {
+            we.turnRaf = requestAnimationFrame(animate);
+          } else {
+            we.turnRaf = null;
+            we.turnSpinning = false;
+            const livePlayers = currentWeRemaining();
+            const pickedIdx = getWeSliceIndexAtAngle(we.turnAngle, livePlayers.length);
+            const pickedName = livePlayers[pickedIdx] || '';
+
+            if (pickedName) {
+              we.lastPicked = pickedName;
+              const wasLast = livePlayers.length === 1;
+              if (we.autoRemove) {
+                livePlayers.splice(pickedIdx, 1);
+                saveWeToStorage();
+              }
+              we.turnBanner = wasLast
+                ? `🎉 UP NEXT: ${pickedName.toUpperCase()}! (FINAL PLAYER!) 🎉`
+                : `🎉 UP NEXT: ${pickedName.toUpperCase()}! 🎉`;
+              AudioFX.dailyDouble();
+              announce(`Up next: ${pickedName}`);
+
+              // Conveniently pre-fill Gift Tracker Owner input if not currently editing it
+              if (document.activeElement !== els.weGiftOwnerInput) {
+                els.weGiftOwnerInput.value = pickedName;
+              }
+            }
+            renderWhiteElephant();
+            if (typeof onComplete === 'function') onComplete(pickedName);
+          }
+        };
+
+        we.turnRaf = requestAnimationFrame(animate);
+      }
+
+      function spinWeChaosWheel() {
+        const we = state.we;
+        if (we.chaosSpinning || we.wedges.length < 2) return;
+
+        AudioFX.unlock();
+        we.chaosSpinning = true;
+        we.chaosCardVisible = false;
+        we.chaosBanner = 'SPINNING THE CHAOS WHEEL...';
+        renderWhiteElephant();
+
+        const startAngle = we.chaosAngle;
+        const totalRot = Math.PI * 2 * (4 + Math.random() * 2.5) + Math.random() * Math.PI * 2;
+        const duration = 2200;
+        const t0 = performance.now();
+        const n = we.wedges.length;
+        let lastSeg = getWeSliceIndexAtAngle(we.chaosAngle, n);
+
+        const animate = (now) => {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          we.chaosAngle = startAngle + totalRot * eased;
+
+          const curSeg = getWeSliceIndexAtAngle(we.chaosAngle, n);
+          if (curSeg !== lastSeg) {
+            lastSeg = curSeg;
+            AudioFX.wheelTick();
+          }
+
+          drawWeChaosWheel();
+
+          if (p < 1) {
+            we.chaosRaf = requestAnimationFrame(animate);
+          } else {
+            we.chaosRaf = null;
+            we.chaosSpinning = false;
+            const idx = getWeSliceIndexAtAngle(we.chaosAngle, we.wedges.length);
+            const landed = we.wedges[idx];
+            we.lastChaos = landed;
+            we.chaosCardVisible = true;
+            const chaosPrefix = landed.icon && !landed.label.includes(landed.icon) ? `${landed.icon} ` : '';
+            we.chaosBanner = `${chaosPrefix}${landed.label.toUpperCase()} — ${landed.rule}`;
+
+            if (landed.id === 'pick_lock') {
+              AudioFX.win();
+              launchConfetti();
+            } else if (landed.id === 'steal_any' || landed.id === 'pass_left') {
+              AudioFX.dailyDouble();
+            } else {
+              AudioFX.ding();
+            }
+
+            announce(`Chaos twist: ${landed.label}. ${landed.rule}`);
+            renderWhiteElephant();
+
+            // Re-trigger pop animation cleanly
+            els.weChaosSpotlightCard.classList.remove('we-chaos-pop');
+            void els.weChaosSpotlightCard.offsetWidth;
+            els.weChaosSpotlightCard.classList.add('we-chaos-pop');
+          }
+        };
+
+        we.chaosRaf = requestAnimationFrame(animate);
+      }
+
+      function spinWeBoth() {
+        const we = state.we;
+        if (we.turnSpinning || we.chaosSpinning || currentWeRemaining().length === 0) return;
+        we.chaosCardVisible = false;
+        spinWeTurnWheel(() => {
+          we.chainTimeout = setTimeout(() => {
+            we.chainTimeout = null;
+            if (state.screen === 'WHITE_ELEPHANT') {
+              spinWeChaosWheel();
+            }
+          }, 650);
+        });
+      }
+
+      function removePickedWePlayerManually() {
+        const we = state.we;
+        if (!we.lastPicked) return;
+        const rem = currentWeRemaining();
+        const idx = rem.indexOf(we.lastPicked);
+        if (idx >= 0) {
+          rem.splice(idx, 1);
+          saveWeToStorage();
+          AudioFX.tick();
+          we.turnBanner = `REMOVED ${we.lastPicked.toUpperCase()} • ${rem.length} LEFT ON WHEEL`;
+          renderWhiteElephant();
+        }
+      }
+
+      function resetAllWePlayers() {
+        stopWeAnimations();
+        const we = state.we;
+        we.remaining[we.packId] = currentWeRoster().slice();
+        we.lastPicked = '';
+        we.turnBanner = `ALL ${we.remaining[we.packId].length} PLAYERS RESTORED — READY TO SPIN!`;
+        saveWeToStorage();
+        AudioFX.flip();
+        renderWhiteElephant();
+      }
+
+      function addWeGift(rawName, rawOwner) {
+        const name = String(rawName || '').trim();
+        if (!name) return;
+        const owner = String(rawOwner || '').trim() || state.we.lastPicked || 'Unassigned';
+        AudioFX.unlock();
+        const gifts = currentWeGifts();
+        gifts.unshift({
+          id: `g_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+          name,
+          owner,
+          steals: 0,
+          manualLock: false
+        });
+        saveWeToStorage();
+        AudioFX.ding();
+        els.weGiftNameInput.value = '';
+        renderWeTracker();
+      }
+
+      function stealWeGift(giftId) {
+        const we = state.we;
+        const gifts = currentWeGifts();
+        const g = gifts.find((item) => item.id === giftId);
+        if (!g) return;
+        if (g.manualLock || g.steals >= we.maxSteals) return;
+        AudioFX.unlock();
+        g.steals += 1;
+        if (we.lastPicked && we.lastPicked !== g.owner) {
+          g.owner = we.lastPicked;
+        }
+        saveWeToStorage();
+        if (g.steals >= we.maxSteals) {
+          AudioFX.win();
+          announce(`${g.name} hit ${we.maxSteals} steals and is now LOCKED with ${g.owner}!`);
+        } else {
+          AudioFX.ding();
+          announce(`${g.name} stolen (${g.steals} of ${we.maxSteals})`);
+        }
+        renderWeTracker();
+      }
+
+      function toggleWeGiftManualLock(giftId) {
+        const g = currentWeGifts().find((item) => item.id === giftId);
+        if (!g) return;
+        AudioFX.unlock();
+        g.manualLock = !g.manualLock;
+        saveWeToStorage();
+        AudioFX.flip();
+        renderWeTracker();
+      }
+
+      function deleteWeGift(giftId) {
+        const gifts = currentWeGifts();
+        const idx = gifts.findIndex((item) => item.id === giftId);
+        if (idx >= 0) {
+          gifts.splice(idx, 1);
+          saveWeToStorage();
+          AudioFX.tick();
+          renderWeTracker();
+        }
+      }
+
+      function renderWeDatalist() {
+        const roster = currentWeRoster();
+        els.wePlayerDatalist.innerHTML = roster.map((name) => `<option value="${escapeHtml(name)}"></option>`).join('');
+      }
+
+      function renderWeTracker() {
+        const we = state.we;
+        const gifts = currentWeGifts();
+        const lockedCount = gifts.filter((g) => g.manualLock || g.steals >= we.maxSteals).length;
+
+        els.weGiftStatsBadge.textContent = `${gifts.length} Gift${gifts.length === 1 ? '' : 's'} • ${lockedCount} Locked`;
+
+        // Max steals buttons (2 or 3)
+        const isTwo = we.maxSteals === 2;
+        els.weMaxSteals2Btn.setAttribute('aria-checked', String(isTwo));
+        els.weMaxSteals3Btn.setAttribute('aria-checked', String(!isTwo));
+        els.weMaxSteals2Btn.className = isTwo
+          ? 'px-2 py-0.5 rounded bg-gold-400 text-stage-950 font-bold cursor-pointer'
+          : 'px-2 py-0.5 rounded text-blue-200 hover:text-white cursor-pointer';
+        els.weMaxSteals3Btn.className = !isTwo
+          ? 'px-2 py-0.5 rounded bg-gold-400 text-stage-950 font-bold cursor-pointer'
+          : 'px-2 py-0.5 rounded text-blue-200 hover:text-white cursor-pointer';
+
+        // Collapse state
+        els.weTrackerBody.classList.toggle('hidden', we.trackerCollapsed);
+        els.weTrackerToggleBtn.setAttribute('aria-expanded', String(!we.trackerCollapsed));
+        els.weTrackerToggleBtn.textContent = we.trackerCollapsed ? '▲ Expand' : '▼ Collapse';
+
+        if (!gifts.length) {
+          els.weTrackerBody.innerHTML = `
+            <div class="w-full text-center text-xs text-blue-200/70 italic">
+              No gifts logged yet — type an opened gift &amp; owner above to track steals and auto-lock at ${we.maxSteals} steals.
+            </div>
+          `;
+          return;
+        }
+
+        els.weTrackerBody.innerHTML = gifts.map((g) => {
+          const isLocked = g.manualLock || g.steals >= we.maxSteals;
+          const cardClass = isLocked
+            ? 'border-gold-400 bg-gradient-to-b from-amber-950/75 to-stage-950/95 shadow-[0_0_12px_rgba(250,204,21,0.3)]'
+            : 'border-blue-400/45 bg-stage-950/90';
+          return `
+            <div class="shrink-0 w-[238px] rounded-xl border ${cardClass} px-2.5 py-1.5 flex flex-col justify-between gap-1" data-we-gift-card="${g.id}">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-display font-bold text-sm text-white truncate" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  ${isLocked
+                    ? `<span class="we-locked-badge px-1.5 py-0.5 rounded text-[10px] font-display font-bold uppercase tracking-wider">LOCKED 🔒</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/40 text-gold-300 font-display text-[11px] font-bold tabular-nums">${g.steals}/${we.maxSteals}</span>`
+                  }
+                  <button type="button" data-we-lock="${g.id}" title="${g.manualLock ? 'Unlock gift' : 'Lock gift permanently'}"
+                    class="w-5 h-5 rounded bg-stage-800 hover:bg-stage-700 text-[10px] text-gold-300 cursor-pointer flex items-center justify-center">
+                    ${isLocked ? '🔒' : '🔓'}
+                  </button>
+                  <button type="button" data-we-del="${g.id}" aria-label="Remove ${escapeHtml(g.name)}"
+                    class="w-5 h-5 rounded bg-stage-800 hover:bg-red-800 text-[10px] text-red-200 cursor-pointer flex items-center justify-center">
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-1.5">
+                <input type="text" data-we-owner="${g.id}" list="wePlayerDatalist" value="${escapeHtml(g.owner)}" aria-label="Owner of ${escapeHtml(g.name)}"
+                  class="flex-1 min-w-0 px-2 py-0.5 rounded bg-stage-900/95 border border-blue-400/35 focus:border-gold-400 text-blue-100 text-xs font-medium">
+                <button type="button" data-we-steal="${g.id}" ${isLocked ? 'disabled' : ''}
+                  class="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-500 disabled:opacity-35 disabled:cursor-not-allowed border border-rose-300/70 text-white font-display font-bold uppercase text-[11px] tracking-wide cursor-pointer shrink-0">
+                  + Steal
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        els.weTrackerBody.querySelectorAll('[data-we-steal]').forEach((btn) => {
+          btn.addEventListener('click', () => stealWeGift(btn.dataset.weSteal));
+        });
+        els.weTrackerBody.querySelectorAll('[data-we-lock]').forEach((btn) => {
+          btn.addEventListener('click', () => toggleWeGiftManualLock(btn.dataset.weLock));
+        });
+        els.weTrackerBody.querySelectorAll('[data-we-del]').forEach((btn) => {
+          btn.addEventListener('click', () => deleteWeGift(btn.dataset.weDel));
+        });
+        els.weTrackerBody.querySelectorAll('[data-we-owner]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const g = currentWeGifts().find((item) => item.id === inp.dataset.weOwner);
+            if (g) {
+              g.owner = inp.value;
+              saveWeToStorage();
+            }
+          });
+        });
+      }
+
+      function renderWhiteElephant() {
+        const we = state.we;
+        const isEve = we.packId === 'eve';
+        const roster = currentWeRoster();
+        const remaining = currentWeRemaining();
+
+        // Preset buttons
+        els.wePackEveBtn.setAttribute('aria-checked', String(isEve));
+        els.wePackDayBtn.setAttribute('aria-checked', String(!isEve));
+        els.wePackEveBtn.className = isEve
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+        els.wePackDayBtn.className = !isEve
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+
+        // Left Turn Spinner UI
+        els.wePlayersRemainingBadge.textContent = `${remaining.length} / ${roster.length} Left`;
+        els.weAutoRemoveToggle.checked = we.autoRemove;
+        const canManualRemove = Boolean(we.lastPicked && remaining.includes(we.lastPicked) && !we.turnSpinning);
+        els.weRemovePickedBtn.disabled = !canManualRemove;
+        els.weRemovePickedBtn.textContent = canManualRemove ? `Remove ${we.lastPicked.slice(0, 10)}` : 'Remove';
+
+        els.weTurnBanner.textContent = we.turnBanner;
+        els.weTurnBanner.className = we.lastPicked && !we.turnSpinning
+          ? 'shrink-0 rounded-xl bg-gradient-to-r from-rose-900/90 via-amber-500/30 to-rose-900/90 border-2 border-gold-300 px-3 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl text-yellow-200 truncate shadow-[0_0_20px_rgba(250,204,21,0.35)] transition-all'
+          : 'shrink-0 rounded-xl bg-stage-950/95 border-2 border-gold-400/60 px-3 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl text-gold-300 truncate transition-all';
+
+        const noPlayers = remaining.length === 0;
+        els.weSpinTurnBtn.disabled = we.turnSpinning || noPlayers;
+        els.weSpinBothBtn.disabled = we.turnSpinning || we.chaosSpinning || noPlayers;
+
+        // Right Chaos Wheel UI
+        els.weWedgeCountBadge.textContent = `${we.wedges.length} Twists`;
+        els.weSpinChaosBtn.disabled = we.chaosSpinning;
+        els.weChaosBanner.textContent = we.chaosBanner;
+
+        if (we.lastChaos) {
+          els.weChaosCardIcon.textContent = we.lastChaos.icon || '⚡';
+          els.weChaosCardTitle.textContent = we.lastChaos.label;
+          els.weChaosCardRule.textContent = we.lastChaos.rule;
+          els.weToggleChaosCardBtn.classList.remove('hidden');
+          els.weToggleChaosCardBtn.textContent = we.chaosCardVisible ? 'Show Wheel' : 'Show Chaos Card';
+        } else {
+          els.weToggleChaosCardBtn.classList.add('hidden');
+        }
+        els.weChaosSpotlightCard.classList.toggle('hidden', !we.chaosCardVisible || !we.lastChaos);
+
+        renderWeDatalist();
+        renderWeTracker();
+        drawWeTurnWheel();
+        drawWeChaosWheel();
+      }
+
+      function openWePlayersModal() {
+        const label = state.we.packId === 'eve' ? 'Christmas Eve (In-Laws)' : "Christmas Day (Brother's)";
+        els.wePlayersModalSub.innerHTML = `Editing <strong class="text-gold-300">${escapeHtml(label)}</strong> roster. Paste or type names separated by commas or new lines.`;
+        els.wePlayersTextarea.value = currentWeRoster().join('\n');
+        els.wePlayersErrorMsg.classList.add('hidden');
+        els.wePlayersSuccessMsg.classList.add('hidden');
+        els.wePlayersModal.showModal();
+      }
+
+      function saveWePlayersFromModal() {
+        els.wePlayersErrorMsg.classList.add('hidden');
+        els.wePlayersSuccessMsg.classList.add('hidden');
+        const raw = els.wePlayersTextarea.value || '';
+        const parts = raw.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+        const seen = new Set();
+        const unique = [];
+        for (const p of parts) {
+          const key = p.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            unique.push(p);
+          }
+        }
+        if (unique.length < 1) {
+          els.wePlayersErrorMsg.textContent = 'Please enter at least 1 player name.';
+          els.wePlayersErrorMsg.classList.remove('hidden');
+          return;
+        }
+        stopWeAnimations();
+        state.we.presets[state.we.packId] = unique;
+        state.we.remaining[state.we.packId] = unique.slice();
+        state.we.lastPicked = '';
+        state.we.turnBanner = `LOADED ${unique.length} PLAYER${unique.length === 1 ? '' : 'S'} — READY TO SPIN!`;
+        saveWeToStorage();
+        els.wePlayersSuccessMsg.textContent = `Saved ${unique.length} player${unique.length === 1 ? '' : 's'} to this preset!`;
+        els.wePlayersSuccessMsg.classList.remove('hidden');
+        renderWhiteElephant();
+      }
+
+      function resetWePlayersPresetToDefault() {
+        stopWeAnimations();
+        const def = DEFAULT_WE_PLAYERS[state.we.packId].slice();
+        state.we.presets[state.we.packId] = def;
+        state.we.remaining[state.we.packId] = def.slice();
+        state.we.lastPicked = '';
+        state.we.turnBanner = `RESTORED ${def.length} DEFAULT PLAYERS!`;
+        saveWeToStorage();
+        els.wePlayersTextarea.value = def.join('\n');
+        els.wePlayersErrorMsg.classList.add('hidden');
+        els.wePlayersSuccessMsg.textContent = 'Restored default party roster!';
+        els.wePlayersSuccessMsg.classList.remove('hidden');
+        renderWhiteElephant();
+      }
+
+      function openWeWedgesModal() {
+        els.weWedgesTextarea.value = JSON.stringify(state.we.wedges, null, 2);
+        els.weWedgesErrorMsg.classList.add('hidden');
+        els.weWedgesSuccessMsg.classList.add('hidden');
+        els.weWedgesModal.showModal();
+      }
+
+      function saveWeWedgesFromModal() {
+        els.weWedgesErrorMsg.classList.add('hidden');
+        els.weWedgesSuccessMsg.classList.add('hidden');
+        try {
+          const parsed = JSON.parse(els.weWedgesTextarea.value);
+          const check = validateWeWedgesSchema(parsed);
+          if (!check.ok) {
+            els.weWedgesErrorMsg.textContent = check.error;
+            els.weWedgesErrorMsg.classList.remove('hidden');
+            return;
+          }
+          stopWeAnimations();
+          state.we.wedges = parsed.map((w, i) => ({
+            id: w.id || `custom_${i}`,
+            icon: w.icon || '🎁',
+            label: String(w.label).trim(),
+            rule: String(w.rule).trim(),
+            color: w.color || WE_PLAYER_COLORS[i % WE_PLAYER_COLORS.length]
+          }));
+          state.we.lastChaos = null;
+          state.we.chaosCardVisible = false;
+          saveWeToStorage();
+          els.weWedgesSuccessMsg.textContent = `Saved ${state.we.wedges.length} custom Chaos Wheel wedges!`;
+          els.weWedgesSuccessMsg.classList.remove('hidden');
+          renderWhiteElephant();
+        } catch (err) {
+          els.weWedgesErrorMsg.textContent = `Invalid JSON: ${err.message}`;
+          els.weWedgesErrorMsg.classList.remove('hidden');
+        }
+      }
+
+      function resetWeWedgesToDefault() {
+        stopWeAnimations();
+        state.we.wedges = deepClone(DEFAULT_WE_WEDGES);
+        state.we.lastChaos = null;
+        state.we.chaosCardVisible = false;
+        saveWeToStorage();
+        els.weWedgesTextarea.value = JSON.stringify(state.we.wedges, null, 2);
+        els.weWedgesErrorMsg.classList.add('hidden');
+        els.weWedgesSuccessMsg.textContent = 'Restored default 8 Chaos Wheel wedges!';
+        els.weWedgesSuccessMsg.classList.remove('hidden');
+        renderWhiteElephant();
+      }
+
+      /* =========================================================================
          13. EDIT QUESTIONS JSON MODAL (NATIVE <dialog> + SAFARI FALLBACK)
          ========================================================================= */
       function openJsonModal() {
@@ -9747,7 +11019,7 @@
           const r = dialog.getBoundingClientRect();
           return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
         };
-        [els.jsonModal, els.jpJsonModal, els.prJsonModal, els.wofJsonModal, els.ftlJsonModal].forEach((dlg) => {
+        [els.jsonModal, els.jpJsonModal, els.prJsonModal, els.wofJsonModal, els.ftlJsonModal, els.wePlayersModal, els.weWedgesModal].forEach((dlg) => {
           let pressedOutside = false;
           dlg.addEventListener('pointerdown', (e) => {
             pressedOutside = isOutside(e, dlg);
@@ -9814,6 +11086,11 @@
         AudioFX.unlock();
         AudioFX.tick();
         showScreen('FINISH');
+      });
+      els.launchWhiteElephantBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.tick();
+        showScreen('WHITE_ELEPHANT');
       });
       els.launchBuzzerBtn.addEventListener('click', () => {
         AudioFX.unlock();
@@ -10357,10 +11634,93 @@
       els.saveFtlJsonBtn.addEventListener('click', saveCustomFtlJson);
       els.resetFtlJsonBtn.addEventListener('click', resetDefaultFtlJson);
 
-      // Global Hotkeys (All 6 Modes)
+      // White Elephant Controls
+      els.weBackHubBtn.addEventListener('click', () => showScreen('HUB'));
+      els.wePackEveBtn.addEventListener('click', () => {
+        stopWeAnimations();
+        state.we.packId = 'eve';
+        state.we.lastPicked = '';
+        state.we.turnBanner = 'CHRISTMAS EVE ROSTER LOADED — READY TO SPIN!';
+        AudioFX.flip();
+        renderWhiteElephant();
+      });
+      els.wePackDayBtn.addEventListener('click', () => {
+        stopWeAnimations();
+        state.we.packId = 'day';
+        state.we.lastPicked = '';
+        state.we.turnBanner = "CHRISTMAS DAY ROSTER LOADED — READY TO SPIN!";
+        AudioFX.flip();
+        renderWhiteElephant();
+      });
+      els.weManagePlayersBtn.addEventListener('click', openWePlayersModal);
+      els.closeWePlayersModalX.addEventListener('click', () => els.wePlayersModal.close());
+      els.cancelWePlayersBtn.addEventListener('click', () => els.wePlayersModal.close());
+      els.saveWePlayersBtn.addEventListener('click', saveWePlayersFromModal);
+      els.resetWePlayersDefaultBtn.addEventListener('click', resetWePlayersPresetToDefault);
+
+      els.weEditWedgesBtn.addEventListener('click', openWeWedgesModal);
+      els.closeWeWedgesModalX.addEventListener('click', () => els.weWedgesModal.close());
+      els.cancelWeWedgesBtn.addEventListener('click', () => els.weWedgesModal.close());
+      els.saveWeWedgesBtn.addEventListener('click', saveWeWedgesFromModal);
+      els.resetWeWedgesBtn.addEventListener('click', resetWeWedgesToDefault);
+
+      els.weAutoRemoveToggle.addEventListener('change', () => {
+        state.we.autoRemove = els.weAutoRemoveToggle.checked;
+        saveWeToStorage();
+        AudioFX.tick();
+        renderWhiteElephant();
+      });
+      els.weRemovePickedBtn.addEventListener('click', removePickedWePlayerManually);
+      els.weResetPlayersBtn.addEventListener('click', resetAllWePlayers);
+      els.weSpinTurnBtn.addEventListener('click', () => spinWeTurnWheel());
+      els.weSpinChaosBtn.addEventListener('click', () => spinWeChaosWheel());
+      els.weSpinBothBtn.addEventListener('click', spinWeBoth);
+      els.weChaosSpotlightCard.addEventListener('click', () => {
+        state.we.chaosCardVisible = false;
+        renderWhiteElephant();
+      });
+      els.weToggleChaosCardBtn.addEventListener('click', () => {
+        state.we.chaosCardVisible = !state.we.chaosCardVisible;
+        AudioFX.tick();
+        renderWhiteElephant();
+      });
+      els.weMaxSteals2Btn.addEventListener('click', () => {
+        state.we.maxSteals = 2;
+        saveWeToStorage();
+        AudioFX.tick();
+        renderWeTracker();
+      });
+      els.weMaxSteals3Btn.addEventListener('click', () => {
+        state.we.maxSteals = 3;
+        saveWeToStorage();
+        AudioFX.tick();
+        renderWeTracker();
+      });
+      els.weAddGiftForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        addWeGift(els.weGiftNameInput.value, els.weGiftOwnerInput.value);
+      });
+      [els.weGiftNameInput, els.weGiftOwnerInput].forEach((inp) => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault();
+        });
+      });
+      els.weClearGiftsBtn.addEventListener('click', () => {
+        state.we.gifts[state.we.packId] = [];
+        saveWeToStorage();
+        AudioFX.flip();
+        renderWeTracker();
+      });
+      els.weTrackerToggleBtn.addEventListener('click', () => {
+        state.we.trackerCollapsed = !state.we.trackerCollapsed;
+        AudioFX.tick();
+        renderWeTracker();
+      });
+
+      // Global Hotkeys (All 7 Modes)
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (els.jsonModal.open || els.jpJsonModal.open || els.prJsonModal.open || els.wofJsonModal.open || els.ftlJsonModal.open) return;
+        if (els.jsonModal.open || els.jpJsonModal.open || els.prJsonModal.open || els.wofJsonModal.open || els.ftlJsonModal.open || els.wePlayersModal.open || els.weWedgesModal.open) return;
 
         const target = e.target;
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
