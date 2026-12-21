@@ -293,6 +293,43 @@
       box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.45), 0 2px 10px rgba(0, 0, 0, 0.45);
     }
 
+    /* Punch-a-Bunch glowing paper discs */
+    @keyframes punchPopAnim {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.22); }
+      100% { transform: scale(0.96); }
+    }
+    .punch-pop {
+      animation: punchPopAnim 0.28s ease-out forwards;
+    }
+    .punch-disc-red {
+      background: radial-gradient(circle at 32% 28%, #f87171, #dc2626 60%, #7f1d1d 100%);
+      border: 2px solid #fecaca;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.45), inset 0 2px 4px rgba(255,255,255,0.4);
+    }
+    .punch-disc-green {
+      background: radial-gradient(circle at 32% 28%, #4ade80, #16a34a 60%, #14532d 100%);
+      border: 2px solid #bbf7d0;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.42), inset 0 2px 4px rgba(255,255,255,0.4);
+    }
+    .punch-disc-gold {
+      background: radial-gradient(circle at 32% 28%, #fef08a, #eab308 60%, #854d0e 100%);
+      border: 2px solid #fef9c3;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.48), inset 0 2px 4px rgba(255,255,255,0.55);
+    }
+    .punch-hole {
+      background: radial-gradient(circle at 50% 50%, #030712 58%, #1e293b 100%);
+      border: 2px dashed rgba(250, 204, 21, 0.72);
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Range Game glowing sliding red finder */
+    .range-finder-window {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.45) 0%, rgba(185, 28, 28, 0.62) 100%);
+      border: 3px solid #f87171;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.72), inset 0 0 16px rgba(254, 202, 202, 0.35);
+    }
+
     dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
@@ -1676,50 +1713,47 @@
     </section>
 
     <!-- ==================== 6. THE PRICE IS RIGHT: HOLIDAY EDITION ==================== -->
-    <section id="priceScreen" aria-label="The Price Is Right Holiday Edition" class="hidden h-full w-full flex flex-col p-3 lg:p-4 gap-2.5 overflow-hidden transition-all">
-      <!-- Top Header -->
+    <section id="priceScreen" aria-label="The Price Is Right Holiday Edition" class="hidden h-full w-full flex flex-col p-2.5 lg:p-3.5 gap-2 overflow-hidden transition-all">
+      <!-- Row 1: Top Header -->
       <header class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
         <div class="flex items-center gap-1.5">
           <button type="button" id="prBackHubBtn"
-            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
-            ← Back to Hub
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-blue-400/45 text-blue-100 text-xs font-semibold cursor-pointer">
+            ← Hub
           </button>
           <nav aria-label="Game Mode Switcher" class="hidden lg:inline-flex items-center rounded-lg bg-stage-950/80 border border-blue-400/35 p-0.5 text-xs font-semibold">
-            <button type="button" data-nav-mode="SETUP" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
-            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
-            <button type="button" data-nav-mode="PRICE" class="px-2 py-1 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer">Price</button>
-            <button type="button" data-nav-mode="BUZZER" class="px-2 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
+            <button type="button" data-nav-mode="SETUP" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Feud</button>
+            <button type="button" data-nav-mode="JEOPARDY" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Jeopardy!</button>
+            <button type="button" data-nav-mode="PRICE" class="px-2 py-0.5 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer">Price</button>
+            <button type="button" data-nav-mode="BUZZER" class="px-2 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer">Scoreboard</button>
           </nav>
-          <h1 class="font-display text-lg lg:text-2xl font-bold uppercase tracking-wider text-emerald-300 leading-none pl-1">
+          <h1 class="font-display text-lg lg:text-xl font-bold uppercase tracking-wider text-emerald-300 leading-none pl-1">
             Price Is Right
           </h1>
         </div>
 
-        <!-- Center Pack + Sub-Mode Switcher -->
-        <div class="flex items-center gap-1.5">
+        <!-- Center: Pack Switcher + Active Team Toggle -->
+        <div class="flex items-center gap-2">
           <div class="inline-flex rounded-lg bg-stage-950/90 border border-emerald-400/50 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="Price Is Right Pack">
             <button type="button" id="prPackEveBtn" data-pr-pack="eve" role="radio" aria-checked="true"
-              class="px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition">
+              class="px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition">
               Eve (In-Laws)
             </button>
             <button type="button" id="prPackDayBtn" data-pr-pack="day" role="radio" aria-checked="false"
-              class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
+              class="px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
               Day (Brother's)
             </button>
           </div>
 
-          <div class="inline-flex rounded-lg bg-stage-950/90 border border-gold-400/50 p-0.5 text-xs font-semibold" role="tablist" aria-label="Price Is Right Sub-Modes">
-            <button type="button" id="prTabOneBid" data-pr-mode="ONE_BID" role="tab" aria-selected="true"
-              class="px-2.5 py-1 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer transition">
-              1. One Bid
+          <div class="inline-flex items-center gap-1 rounded-lg bg-stage-950/90 border border-blue-400/40 p-0.5 text-xs font-semibold" role="radiogroup" aria-label="Active Playing Team">
+            <span class="px-1.5 text-[10px] uppercase tracking-wider text-blue-200/80 hidden xl:inline">Playing:</span>
+            <button type="button" id="prActiveRedBtn" role="radio" aria-checked="true"
+              class="px-2.5 py-0.5 rounded-md bg-red-600 text-white font-bold cursor-pointer transition truncate max-w-[115px]">
+              Red Team
             </button>
-            <button type="button" id="prTabHigherLower" data-pr-mode="HIGHER_LOWER" role="tab" aria-selected="false"
-              class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
-              2. Higher / Lower
-            </button>
-            <button type="button" id="prTabShowcase" data-pr-mode="SHOWCASE" role="tab" aria-selected="false"
-              class="px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition">
-              3. Showcase
+            <button type="button" id="prActiveBlueBtn" role="radio" aria-checked="false"
+              class="px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition truncate max-w-[115px]">
+              Blue Team
             </button>
           </div>
         </div>
@@ -1727,20 +1761,52 @@
         <!-- Right Controls -->
         <div class="flex items-center gap-1.5">
           <button type="button" id="prEditJsonBtn"
-            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs font-semibold cursor-pointer">
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-gold-300 text-xs font-semibold cursor-pointer">
             Edit Price Packs (JSON)
           </button>
           <button type="button" id="prResetBtn"
-            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-red-900/75 border border-red-400/45 text-red-200 text-xs font-semibold cursor-pointer">
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-red-900/75 border border-red-400/45 text-red-200 text-xs font-semibold cursor-pointer">
             Reset
           </button>
           <button type="button" data-sound-toggle aria-pressed="true"
-            class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1">
+            class="px-2.5 py-1 rounded-lg bg-stage-800/90 hover:bg-stage-700 border border-gold-400/45 text-white text-xs font-semibold cursor-pointer flex items-center gap-1">
             <span class="sound-icon" aria-hidden="true">🔊</span>
             <span class="sound-label hidden xl:inline">Sound: ON</span>
           </button>
         </div>
       </header>
+
+      <!-- Row 2: Sleek Pricing Game Selector Sub-Menu Bar -->
+      <nav aria-label="Pricing Game Selector" class="grid grid-cols-7 gap-1.5 rounded-xl bg-stage-950/90 border border-gold-400/45 p-1 shrink-0" role="tablist">
+        <button type="button" id="prTabOneBid" data-pr-mode="ONE_BID" role="tab" aria-selected="true"
+          class="py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate">
+          🏷️ One Bid
+        </button>
+        <button type="button" id="prTabHigherLower" data-pr-mode="HIGHER_LOWER" role="tab" aria-selected="false"
+          class="py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate">
+          ▲▼ Higher/Lower
+        </button>
+        <button type="button" id="prTabPlinko" data-pr-mode="PLINKO" role="tab" aria-selected="false"
+          class="py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate">
+          ⚪ Plinko!
+        </button>
+        <button type="button" id="prTabCliff" data-pr-mode="CLIFF_HANGERS" role="tab" aria-selected="false"
+          class="py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate">
+          🏔️ Cliff Hangers
+        </button>
+        <button type="button" id="prTabPunch" data-pr-mode="PUNCH_A_BUNCH" role="tab" aria-selected="false"
+          class="py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate">
+          💥 Punch-a-Bunch
+        </button>
+        <button type="button" id="prTabRange" data-pr-mode="RANGE_GAME" role="tab" aria-selected="false"
+          class="py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate">
+          🎯 Range Game
+        </button>
+        <button type="button" id="prTabShowcase" data-pr-mode="SHOWCASE" role="tab" aria-selected="false"
+          class="py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate">
+          🏆 Showcase
+        </button>
+      </nav>
 
       <!-- Main Stage: Red Scorecard | Center Sub-Mode | Blue Scorecard -->
       <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 items-stretch">
@@ -1986,7 +2052,404 @@
             </div>
           </div>
 
-          <!-- SUB-MODE 3: HOLIDAY SHOWCASE SHOWDOWN (3-ITEM BUNDLE FINALE) -->
+          <!-- SUB-MODE 3: PLINKO! (INTERACTIVE CANVAS PHYSICS) -->
+          <div id="prPlinkoView" class="hidden flex-1 min-h-0 flex flex-col gap-2">
+            <!-- Plinko Header Strip -->
+            <div class="rounded-xl bg-stage-900/95 border border-gold-400/50 px-3.5 py-1.5 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-400 text-stage-950 font-display font-bold uppercase tracking-wider text-xs">
+                  PLINKO!
+                </span>
+                <span id="plkHeaderStatus" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-semibold">
+                  STEP 1: EARN UP TO 5 CHIPS (1 FREE + 4 ITEMS)
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="plkChipBadge" class="px-2.5 py-0.5 rounded-lg bg-stage-950 border border-gold-400/60 font-display font-bold text-sm text-gold-300">
+                  CHIPS: 1
+                </span>
+                <span id="plkTotalBadge" class="px-2.5 py-0.5 rounded-lg bg-emerald-950 border border-emerald-400/60 font-display font-bold text-sm text-emerald-300">
+                  WON: $0
+                </span>
+                <button type="button" id="plkResetBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-semibold text-blue-100 cursor-pointer">
+                  New Plinko
+                </button>
+              </div>
+            </div>
+
+            <!-- Plinko Step 1: Earn Chips (4 Two-Digit Prompts) -->
+            <div id="plkEarnView" class="flex-1 min-h-0 flex flex-col justify-between gap-2.5 gold-frame rounded-2xl bg-gradient-to-b from-stage-800/90 via-stage-900/95 to-stage-950/95 p-4 lg:p-5">
+              <div class="flex items-center justify-between gap-3">
+                <span id="plkEarnCounter" class="text-xs font-bold uppercase tracking-widest text-emerald-300">SMALL PRIZE 1 OF 4 • PICK THE CORRECT DIGIT</span>
+                <div id="plkChipTray" class="flex items-center gap-1.5" aria-label="Plinko Chips Earned">
+                  <!-- 5 visual chip discs -->
+                </div>
+              </div>
+
+              <div class="flex items-center gap-5 my-auto">
+                <div id="plkEarnVisual" class="w-28 h-28 lg:w-32 lg:h-32 rounded-2xl bg-stage-950 border-2 border-gold-400/65 flex items-center justify-center shrink-0 overflow-hidden p-2">
+                  <span class="text-6xl" aria-hidden="true">🧦</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h2 id="plkEarnTitle" class="font-display font-bold uppercase text-white leading-tight" style="font-size: clamp(1.35rem, 2.3vw, 2rem);">
+                    Small Holiday Item
+                  </h2>
+                  <p id="plkEarnDesc" class="text-blue-100/80 text-xs lg:text-sm mt-1">
+                    One digit in the price below is right — pick which one to earn a Plinko chip!
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-display font-bold text-3xl text-gold-300">$</span>
+                  <div id="plkDigit1Box" class="w-16 h-20 lg:w-20 lg:h-24 rounded-xl bg-stage-950 border-2 border-gold-400 flex items-center justify-center font-display font-bold text-5xl text-gold-300 shadow-inner">2</div>
+                  <div id="plkDigit2Box" class="w-16 h-20 lg:w-20 lg:h-24 rounded-xl bg-stage-950 border-2 border-gold-400 flex items-center justify-center font-display font-bold text-5xl text-gold-300 shadow-inner">8</div>
+                </div>
+              </div>
+
+              <div id="plkEarnFeedback" class="hidden rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-lg"></div>
+
+              <div class="grid grid-cols-12 gap-2.5 items-center">
+                <button type="button" id="plkPickFirstBtn"
+                  class="col-span-5 py-2.5 rounded-xl bg-gradient-to-b from-blue-600 to-blue-800 hover:from-blue-500 hover:to-blue-700 border-2 border-blue-300/75 text-white font-display font-bold uppercase tracking-wider text-base lg:text-xl cursor-pointer shadow">
+                  First Digit Is Right
+                </button>
+                <button type="button" id="plkPickSecondBtn"
+                  class="col-span-5 py-2.5 rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 border-2 border-emerald-300/75 text-white font-display font-bold uppercase tracking-wider text-base lg:text-xl cursor-pointer shadow">
+                  Second Digit Is Right
+                </button>
+                <button type="button" id="plkSkipToBoardBtn"
+                  class="col-span-2 py-2.5 rounded-xl bg-stage-800 hover:bg-stage-700 border border-gold-400/55 text-gold-300 font-display font-bold uppercase tracking-wider text-xs lg:text-sm cursor-pointer">
+                  Drop Now →
+                </button>
+              </div>
+            </div>
+
+            <!-- Plinko Step 2: Interactive Pegboard Canvas -->
+            <div id="plkBoardView" class="hidden flex-1 min-h-0 flex flex-col gap-1.5 gold-frame rounded-2xl bg-stage-950/95 p-2.5">
+              <!-- Top Column Drop Buttons (9 columns aligned over slots) -->
+              <div id="plkDropRow" class="grid grid-cols-9 gap-1 shrink-0 px-2">
+                <!-- Populated dynamically: 9 drop arrow buttons -->
+              </div>
+
+              <!-- HTML5 Canvas Pegboard -->
+              <div class="flex-1 min-h-0 relative rounded-xl overflow-hidden bg-stage-950 border border-blue-400/25">
+                <canvas id="plinkoCanvas" width="760" height="390" class="w-full h-full block cursor-pointer"></canvas>
+              </div>
+
+              <!-- Bottom Status / Summary Strip -->
+              <div class="flex items-center justify-between gap-2 px-1 shrink-0">
+                <span id="plkDropStatus" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-bold">
+                  Click any top arrow or click the board to drop your chip!
+                </span>
+                <button type="button" id="plkPlayAgainBtn" class="hidden px-4 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-display uppercase font-bold text-sm cursor-pointer">
+                  Play Plinko Again
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 4: CLIFF HANGERS! (25-STEP SNOWY MOUNTAIN) -->
+          <div id="prCliffView" class="hidden flex-1 min-h-0 flex flex-col gap-2">
+            <!-- Header Strip -->
+            <div class="rounded-xl bg-stage-900/95 border border-blue-400/50 px-3.5 py-1.5 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500 text-white font-display font-bold uppercase tracking-wider text-xs">
+                  CLIFF HANGERS!
+                </span>
+                <span id="chHeaderStatus" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-semibold">
+                  SURVIVE 3 ITEMS AT ≤ 25 STEPS TO WIN +$2,500!
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="chStepBadge" class="px-2.5 py-0.5 rounded-lg bg-stage-950 border border-gold-400/60 font-display font-bold text-sm text-gold-300">
+                  STEP: 0 / 25
+                </span>
+                <button type="button" id="chResetBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-semibold text-blue-100 cursor-pointer">
+                  New Climb
+                </button>
+              </div>
+            </div>
+
+            <!-- Animated Snowy Mountain SVG Stage -->
+            <div class="flex-1 min-h-0 gold-frame rounded-2xl bg-gradient-to-b from-[#071538] via-[#0c2359] to-[#050d26] p-2 relative overflow-hidden flex items-center justify-center">
+              <svg id="chMountainSvg" viewBox="0 0 800 265" class="w-full h-full" role="img" aria-label="Cliff Hangers 25-step snowy mountain">
+                <defs>
+                  <linearGradient id="chSnowSlope" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="35%" stop-color="#bfdbfe"/>
+                    <stop offset="100%" stop-color="#1e3a8a"/>
+                  </linearGradient>
+                  <linearGradient id="chNightSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#040b24"/>
+                    <stop offset="100%" stop-color="#0f2966"/>
+                  </linearGradient>
+                </defs>
+                <!-- Sky & Stars -->
+                <rect x="0" y="0" width="800" height="265" rx="12" fill="url(#chNightSky)"/>
+                <g fill="#fde047" opacity="0.65">
+                  <circle cx="70" cy="36" r="2"/><circle cx="155" cy="54" r="1.5"/><circle cx="260" cy="28" r="2.2"/>
+                  <circle cx="385" cy="45" r="1.6"/><circle cx="490" cy="26" r="2"/><circle cx="680" cy="42" r="2.2"/><circle cx="745" cy="70" r="1.6"/>
+                </g>
+                <!-- Background Peaks -->
+                <polygon points="0,265 160,120 320,265" fill="#0b1f52" opacity="0.7"/>
+                <polygon points="220,265 440,90 660,265" fill="#0e2766" opacity="0.65"/>
+                <!-- Main Snowy Mountain Ramp (Step 0 at x=60,y=235 -> Step 25 at x=640,y=50 -> Cliff Drop at x=645) -->
+                <polygon points="20,265 60,235 640,50 658,50 668,265" fill="url(#chSnowSlope)" stroke="#e2e8f0" stroke-width="3"/>
+                <!-- Glowing Ramp Track -->
+                <line x1="60" y1="235" x2="640" y2="50" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
+                <!-- Step Ticks & Numbers populated by JS -->
+                <g id="chTicksGroup"></g>
+                <!-- Cliff Edge Danger Flag at Step 25 -->
+                <line x1="642" y1="50" x2="642" y2="18" stroke="#f8fafc" stroke-width="3"/>
+                <polygon points="642,18 688,27 642,36" fill="#ef4444"/>
+                <text x="647" y="30" fill="#ffffff" font-family="Oswald, sans-serif" font-size="11" font-weight="700">25 MAX</text>
+                <!-- Abyss Label -->
+                <text x="725" y="210" text-anchor="middle" fill="#fca5a5" font-family="Oswald, sans-serif" font-size="13" font-weight="700" opacity="0.8">CLIFF</text>
+                <text x="725" y="226" text-anchor="middle" fill="#fca5a5" font-family="Oswald, sans-serif" font-size="13" font-weight="700" opacity="0.8">DROP!</text>
+                <!-- Animated Santa Climber Sprite -->
+                <g id="chSantaGroup" transform="translate(60, 235)">
+                  <!-- Boots / Legs -->
+                  <line x1="-5" y1="-2" x2="-7" y2="-12" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="5" y1="-2" x2="7" y2="-12" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Red Coat -->
+                  <ellipse cx="0" cy="-20" rx="11" ry="12" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
+                  <!-- Belt -->
+                  <rect x="-10" y="-21" width="20" height="4" fill="#0f172a"/>
+                  <rect x="-3" y="-21.5" width="6" height="5" fill="#facc15"/>
+                  <!-- Head & Beard -->
+                  <circle cx="0" cy="-35" r="8" fill="#fed7aa"/>
+                  <path d="M-7 -33 Q0 -23 7 -33 Z" fill="#ffffff"/>
+                  <!-- Santa Hat -->
+                  <path d="M-9 -39 L1 -51 L10 -39 Z" fill="#dc2626"/>
+                  <rect x="-9" y="-41" width="18" height="4" rx="2" fill="#ffffff"/>
+                  <circle cx="1" cy="-51" r="3" fill="#ffffff"/>
+                  <!-- Alpine Walking Stick -->
+                  <line x1="10" y1="-24" x2="17" y2="-2" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Result Banner -->
+            <div id="chResultBanner" class="hidden rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-lg shrink-0"></div>
+
+            <!-- 3-Item Progress Pills + Current Guess Box -->
+            <div class="grid grid-cols-12 gap-2.5 items-stretch shrink-0">
+              <!-- Item Progress Summary (left 5 cols) -->
+              <div id="chItemsStrip" class="col-span-5 grid grid-cols-3 gap-1.5">
+                <!-- 3 compact item status cards -->
+              </div>
+
+              <!-- Active Item Guess Card (right 7 cols) -->
+              <div class="col-span-7 rounded-xl bg-stage-900/95 border border-gold-400/50 p-2.5 flex items-center gap-3">
+                <div id="chItemVisual" class="w-14 h-14 rounded-xl bg-stage-950 border border-gold-400/50 flex items-center justify-center text-3xl shrink-0 overflow-hidden">
+                  🎁
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div id="chItemLabel" class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">ITEM 1 OF 3</div>
+                  <div id="chItemTitle" class="font-display font-bold uppercase text-white text-base lg:text-lg truncate">Holiday Item</div>
+                </div>
+                <form id="chGuessForm" class="flex items-center gap-2 shrink-0">
+                  <label for="chGuessInput" class="visually-hidden">Dollar guess for Cliff Hangers item</label>
+                  <input id="chGuessInput" type="number" min="1" max="500" placeholder="$ Guess" autocomplete="off"
+                    class="w-24 px-2.5 py-2 rounded-lg bg-stage-950 border-2 border-gold-400/65 focus:border-gold-300 text-gold-300 font-display font-bold text-xl text-center">
+                  <button type="submit" id="chSubmitGuessBtn"
+                    class="px-4 py-2 rounded-lg bg-gradient-to-b from-gold-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-stage-950 font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
+                    Climb!
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 5: PUNCH-A-BUNCH! (25-CIRCLE GLOWING PUNCH BOARD) -->
+          <div id="prPunchView" class="hidden flex-1 min-h-0 flex flex-col gap-2">
+            <!-- Header Strip -->
+            <div class="rounded-xl bg-stage-900/95 border border-red-400/50 px-3.5 py-1.5 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-display font-bold uppercase tracking-wider text-xs">
+                  PUNCH-A-BUNCH!
+                </span>
+                <span id="pabHeaderStatus" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-semibold">
+                  STEP 1: ANSWER 4 HIGHER/LOWER ITEMS TO EARN PUNCHES!
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="pabPunchesBadge" class="px-2.5 py-0.5 rounded-lg bg-stage-950 border border-gold-400/60 font-display font-bold text-sm text-gold-300">
+                  PUNCHES: 0
+                </span>
+                <button type="button" id="pabResetBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-semibold text-blue-100 cursor-pointer">
+                  New Board
+                </button>
+              </div>
+            </div>
+
+            <!-- Punch-a-Bunch Step 1: Earn Punches (4 Higher/Lower Prompts) -->
+            <div id="pabEarnView" class="flex-1 min-h-0 flex flex-col justify-between gap-2.5 gold-frame rounded-2xl bg-gradient-to-b from-stage-800/90 via-stage-900/95 to-stage-950/95 p-4 lg:p-5">
+              <div class="flex items-center justify-between">
+                <span id="pabEarnCounter" class="text-xs font-bold uppercase tracking-widest text-emerald-300">ITEM 1 OF 4 • IS THE REAL PRICE HIGHER OR LOWER?</span>
+                <button type="button" id="pabSkipToBoardBtn" class="px-3 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-gold-300 font-display uppercase font-bold text-xs cursor-pointer">
+                  Go to Punch Board →
+                </button>
+              </div>
+
+              <div class="flex items-center gap-5 my-auto">
+                <div id="pabEarnVisual" class="w-28 h-28 rounded-2xl bg-stage-950 border-2 border-gold-400/65 flex items-center justify-center text-6xl shrink-0 overflow-hidden p-2">
+                  🎅
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h2 id="pabEarnTitle" class="font-display font-bold uppercase text-white leading-tight" style="font-size: clamp(1.35rem, 2.3vw, 2rem);">
+                    Small Holiday Item
+                  </h2>
+                  <p id="pabEarnDesc" class="text-blue-100/80 text-xs lg:text-sm mt-1">
+                    Call Higher or Lower than the shown price to earn a punch!
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-stage-950 border-2 border-amber-400 px-6 py-3 text-center shrink-0">
+                  <div class="text-[10px] font-bold uppercase tracking-widest text-amber-300">SHOWN PRICE</div>
+                  <div id="pabEarnDecoy" class="font-display font-bold text-4xl lg:text-5xl text-amber-300 tabular-nums">$45</div>
+                </div>
+              </div>
+
+              <div id="pabEarnFeedback" class="hidden rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base"></div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="pabCallHigherBtn"
+                  class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-2 border-emerald-200/80 text-white font-display font-bold uppercase tracking-widest text-xl lg:text-2xl cursor-pointer shadow">
+                  ▲ HIGHER
+                </button>
+                <button type="button" id="pabCallLowerBtn"
+                  class="py-3 rounded-xl bg-amber-600 hover:bg-amber-500 border-2 border-yellow-200/80 text-white font-display font-bold uppercase tracking-widest text-xl lg:text-2xl cursor-pointer shadow">
+                  ▼ LOWER
+                </button>
+              </div>
+            </div>
+
+            <!-- Punch-a-Bunch Step 2: 5x5 Glowing Punch Board + Keep/Pass -->
+            <div id="pabBoardView" class="hidden flex-1 min-h-0 flex flex-col gap-2">
+              <!-- Keep / Pass Slip Decision Strip -->
+              <div id="pabDecisionBar" class="rounded-xl bg-stage-900/95 border-2 border-gold-400 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+                <div id="pabDecisionText" class="font-display uppercase tracking-wider font-bold text-base lg:text-xl text-gold-300">
+                  Pick any glowing circle (1–25) to punch out a cash slip!
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="pabKeepBtn"
+                    class="hidden px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 border border-emerald-200 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
+                    💰 KEEP $0
+                  </button>
+                  <button type="button" id="pabPassBtn"
+                    class="hidden px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 border border-yellow-200 text-white font-display font-bold uppercase tracking-wider text-sm lg:text-base cursor-pointer">
+                    👉 PASS &amp; PUNCH AGAIN
+                  </button>
+                  <button type="button" id="pabRevealBoardBtn"
+                    class="hidden px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 border border-blue-300 text-white font-display font-bold uppercase tracking-wider text-xs lg:text-sm cursor-pointer">
+                    Reveal All Slips
+                  </button>
+                </div>
+              </div>
+
+              <!-- 5x5 Glowing Circle Grid -->
+              <div id="pabGrid" class="flex-1 min-h-0 gold-frame rounded-2xl bg-stage-950/95 p-3 grid grid-cols-5 grid-rows-5 gap-2.5 place-items-center">
+                <!-- 25 glowing punch circles populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 6: RANGE GAME! (SLIDING $150 RED WINDOW) -->
+          <div id="prRangeView" class="hidden flex-1 min-h-0 flex flex-col gap-2.5">
+            <!-- Header Strip -->
+            <div class="rounded-xl bg-stage-900/95 border border-red-400/55 px-4 py-1.5 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-display font-bold uppercase tracking-wider text-xs">
+                  RANGE GAME!
+                </span>
+                <span id="rgCounter" class="font-display uppercase tracking-wider text-sm lg:text-base text-gold-300 font-semibold">
+                  PRIZE 1 OF 3 • STOP THE $150 RED WINDOW OVER THE REAL PRICE!
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="rgPrevBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-blue-400/40 text-xs font-semibold text-blue-100 cursor-pointer">← Prev</button>
+                <button type="button" id="rgNextBtn" class="px-2.5 py-1 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-xs font-semibold text-gold-300 cursor-pointer">Next →</button>
+              </div>
+            </div>
+
+            <!-- Prize Card + Sliding $600 Scale -->
+            <div class="flex-1 min-h-0 gold-frame rounded-2xl bg-gradient-to-b from-stage-800/90 via-stage-900/95 to-stage-950/95 p-4 lg:p-5 flex flex-col justify-between gap-3">
+              <!-- Big Holiday Prize Info -->
+              <div class="flex items-center gap-4">
+                <div id="rgVisual" class="w-24 h-24 lg:w-28 lg:h-28 rounded-2xl bg-stage-950 border-2 border-gold-400/65 flex items-center justify-center text-5xl lg:text-6xl shrink-0 overflow-hidden p-2">
+                  ☕
+                </div>
+                <div class="flex-1 min-w-0">
+                  <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">BIG HOLIDAY PRIZE</span>
+                  <h2 id="rgTitle" class="font-display font-bold uppercase tracking-wide text-white leading-tight" style="font-size: clamp(1.4rem, 2.5vw, 2.2rem);">
+                    Espresso &amp; Cappuccino Barista Machine
+                  </h2>
+                  <p id="rgDesc" class="text-blue-100/80 text-xs lg:text-sm mt-1">
+                    Click START to glide the $150 red window up the scale — hit STOP (or Space) when it covers the true price!
+                  </p>
+                </div>
+                <div class="rounded-xl bg-stage-950 border-2 border-red-400/75 px-4 py-2 text-center shrink-0">
+                  <div class="text-[10px] font-bold uppercase tracking-widest text-red-200">RED WINDOW</div>
+                  <div id="rgWindowReadout" class="font-display font-bold text-xl lg:text-2xl text-red-300 tabular-nums">
+                    $300 – $450
+                  </div>
+                </div>
+              </div>
+
+              <!-- Horizontal $600 Scale with Sliding $150 Red Window & Gold Marker -->
+              <div class="my-auto px-2 py-3">
+                <div class="relative h-24 rounded-2xl bg-stage-950 border-2 border-gold-400/70 overflow-hidden shadow-inner">
+                  <!-- Scale Grid Lines -->
+                  <div class="absolute inset-0 grid grid-cols-6 pointer-events-none">
+                    <div class="border-r border-blue-400/20"></div>
+                    <div class="border-r border-blue-400/20"></div>
+                    <div class="border-r border-blue-400/20"></div>
+                    <div class="border-r border-blue-400/20"></div>
+                    <div class="border-r border-blue-400/20"></div>
+                    <div></div>
+                  </div>
+                  <!-- Sliding $150 Red Window (25% width of $600 scale) -->
+                  <div id="rgRedWindow" class="range-finder-window absolute top-1 bottom-1 rounded-xl flex items-center justify-center transition-none"
+                    style="left: 0%; width: 25%;">
+                    <span class="font-display font-bold text-white text-xs lg:text-sm uppercase tracking-wider drop-shadow">$150 RANGE</span>
+                  </div>
+                  <!-- Gold Actual Price Marker (shown after STOP) -->
+                  <div id="rgActualMarker" class="hidden absolute top-0 bottom-0 w-1.5 bg-gold-300 shadow-[0_0_20px_rgba(250,204,21,0.95)] z-10" style="left: 50%;">
+                    <div id="rgActualTag" class="absolute -top-0.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-b-lg bg-gold-400 text-stage-950 font-display font-bold text-sm lg:text-base whitespace-nowrap shadow-lg">
+                      $645
+                    </div>
+                  </div>
+                </div>
+                <!-- Scale Tick Labels ($min to $min+600) -->
+                <div id="rgScaleLabels" class="grid grid-cols-7 text-xs lg:text-sm font-display font-bold text-gold-300 mt-1.5">
+                  <!-- 7 tick labels -->
+                </div>
+              </div>
+
+              <!-- Result Banner -->
+              <div id="rgResultBanner" class="hidden rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl"></div>
+            </div>
+
+            <!-- START / STOP (Space) / RESET Controls -->
+            <div class="flex items-center justify-between gap-3 shrink-0">
+              <span class="text-xs text-blue-200/80">Press <kbd class="px-1.5 py-0.5 rounded bg-stage-800 border border-blue-400/35 text-gold-300 font-mono">Space</kbd> anytime to STOP &amp; lock the red range finder!</span>
+              <div class="flex items-center gap-2.5">
+                <button type="button" id="rgStartBtn"
+                  class="px-7 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-2 border-emerald-200/80 text-white font-display font-bold uppercase tracking-widest text-lg lg:text-xl cursor-pointer shadow">
+                  ▶ START
+                </button>
+                <button type="button" id="rgStopBtn" disabled
+                  class="px-7 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-40 disabled:cursor-not-allowed border-2 border-red-200/80 text-white font-display font-bold uppercase tracking-widest text-lg lg:text-xl cursor-pointer shadow">
+                  ⏹ STOP (Space)
+                </button>
+                <button type="button" id="rgResetBtn"
+                  class="px-5 py-2.5 rounded-xl bg-stage-800 hover:bg-stage-700 border border-gold-400/50 text-gold-300 font-display font-bold uppercase tracking-wider text-base cursor-pointer">
+                  ↺ Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 7: HOLIDAY SHOWCASE SHOWDOWN (3-ITEM BUNDLE FINALE) -->
           <div id="prShowcaseView" class="hidden flex-1 min-h-0 flex flex-col gap-2.5">
             <!-- Showcase Title + Running Bundle Total -->
             <div class="gold-frame rounded-xl bg-stage-900/95 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
@@ -2961,7 +3424,81 @@
           });
         }
 
-        return { unlock, setEnabled, isEnabled, ding, buzzIn, dailyDouble, failHorn, buzzer, duplicate, flip, tick, win };
+        function plink(pitchMult = 1) {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          const base = 920 * pitchMult;
+          osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.18, now + 0.045);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.15, now + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        }
+
+        function yodelStep(stepNum = 1) {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          // Rising playful alpine step scale up to step 25
+          const scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
+          const idx = Math.min(scale.length - 1, Math.floor((stepNum / 26) * scale.length));
+          const freq = scale[idx] * (stepNum % 2 === 0 ? 1.06 : 1.0);
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + 0.06);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+
+        function punchPop() {
+          if (!enabled) return;
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+
+          const bufLen = Math.floor(ac.sampleRate * 0.06);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.16, now);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+          src.connect(ng);
+          ng.connect(ac.destination);
+          src.start(now);
+        }
+
+        return { unlock, setEnabled, isEnabled, ding, buzzIn, dailyDouble, failHorn, plink, yodelStep, punchPop, buzzer, duplicate, flip, tick, win };
       })();
 
       /* =========================================================================
@@ -3305,7 +3842,7 @@
       /* =========================================================================
          4C. DEFAULT THE PRICE IS RIGHT: HOLIDAY EDITION PACKS (EVE & DAY)
          ========================================================================= */
-      const PR_STORAGE_KEY = 'christmas_price_is_right_packs_v1';
+      const PR_STORAGE_KEY = 'christmas_price_is_right_packs_v2';
 
       const DEFAULT_PRICE_PACKS = {
         eve: {
@@ -3325,6 +3862,28 @@
             { name: '3.5-Gallon Holiday Popcorn Trio Tin', description: 'Butter, cheddar, and caramel gourmet popcorn in a nostalgic snowman tin.', decoyPrice: 22, actualPrice: 39, emoji: '🍿', imageUrl: '' },
             { name: 'Giant 4-Foot Plush Teddy Bear', description: 'Oversized cuddly holiday bear wearing a red velvet bow.', decoyPrice: 95, actualPrice: 60, emoji: '🧸', imageUrl: '' },
             { name: 'Cast-Iron Enameled Dutch Oven (6 Qt)', description: 'Heavy-duty holiday roast & stew pot in festive cranberry red.', decoyPrice: 120, actualPrice: 185, emoji: '🍲', imageUrl: '' }
+          ],
+          plinkoItems: [
+            { name: 'Festive Holiday Slipper Socks', description: 'Sherpa-lined non-slip cozy winter socks.', decoyPrice: 28, actualPrice: 24, emoji: '🧦', imageUrl: '' },
+            { name: 'Gingerbread House Decorating Kit', description: 'Pre-baked panels, royal icing, and festive candy toppings.', decoyPrice: 36, actualPrice: 16, emoji: '🍪', imageUrl: '' },
+            { name: 'Glass Ornament Set (12-Pack)', description: 'Hand-painted vintage ruby & gold glass baubles.', decoyPrice: 49, actualPrice: 42, emoji: '🎄', imageUrl: '' },
+            { name: 'Electric Milk Frother & Cocoa Whisk', description: 'Stainless steel rechargeable handheld frother with stand.', decoyPrice: 55, actualPrice: 35, emoji: '☕', imageUrl: '' }
+          ],
+          cliffItems: [
+            { name: '3-Roll Reversible Wrapping Paper Set', description: 'Heavyweight foil-stamped gift wrap with grid lines.', price: 18, emoji: '🎁', imageUrl: '' },
+            { name: 'Belgian Hot Cocoa Bomb 12-Pack', description: 'Marshmallow-filled chocolate bombs in a holiday gift tin.', price: 32, emoji: '🍫', imageUrl: '' },
+            { name: 'Knit Cable Holiday Throw Pillows (Pair)', description: 'Soft crimson & cream sweater-knit accent pillows.', price: 46, emoji: '🛋️', imageUrl: '' }
+          ],
+          punchItems: [
+            { name: 'Musical Rotating Snow Globe', description: 'Plays "Silent Night" with swirling glitter snowfall.', decoyPrice: 45, actualPrice: 29, emoji: '🎅', imageUrl: '' },
+            { name: 'Crystal Holiday Wine Glasses (Set of 4)', description: 'Etched snowflake stemware in a velvet-lined box.', decoyPrice: 34, actualPrice: 52, emoji: '🍷', imageUrl: '' },
+            { name: 'Velvet Bow Christmas Tree Topper', description: 'Wired gold-trim crimson bow with 3-foot streamers.', decoyPrice: 38, actualPrice: 19, emoji: '🎀', imageUrl: '' },
+            { name: 'Bamboo Holiday Charcuterie Board Set', description: 'Slide-out cheese knife drawer with ceramic dipping bowls.', decoyPrice: 28, actualPrice: 48, emoji: '🧀', imageUrl: '' }
+          ],
+          rangeItems: [
+            { name: 'Espresso & Cappuccino Barista Machine', description: '15-bar stainless espresso maker with steam wand & milk pitcher.', scaleMin: 300, actualPrice: 645, emoji: '☕', imageUrl: '' },
+            { name: '55-Inch 4K QLED Smart TV', description: 'Ultra-bright quantum dot display for holiday movie marathons.', scaleMin: 400, actualPrice: 720, emoji: '📺', imageUrl: '' },
+            { name: 'All-Season Electric Commuter Bike', description: 'Pedal-assist e-bike with 40-mile range and LED headlight.', scaleMin: 600, actualPrice: 985, emoji: '🚲', imageUrl: '' }
           ],
           showcase: {
             title: 'Cozy Christmas Movie Night Showcase',
@@ -3353,6 +3912,28 @@
             { name: 'Hard-Shell Carry-On Spinner Suitcase', description: 'Lightweight polycarbonate cabin luggage with TSA lock and USB port.', decoyPrice: 89, actualPrice: 135, emoji: '🧳', imageUrl: '' },
             { name: 'Gourmet Belgian Chocolate Truffle Tower', description: '5-tier gift box packed with 60 assorted hazelnut and ganache truffles.', decoyPrice: 78, actualPrice: 48, emoji: '🍬', imageUrl: '' }
           ],
+          plinkoItems: [
+            { name: 'Pine-Scented Holiday Diffuser', description: 'Ceramic ultrasonic diffuser with cedar & peppermint oils.', decoyPrice: 39, actualPrice: 32, emoji: '🕯️', imageUrl: '' },
+            { name: 'Rechargeable Hand Warmers (2-Pack)', description: 'Pocket-sized magnetic USB-C heaters with 3 warmth settings.', decoyPrice: 47, actualPrice: 27, emoji: '🧤', imageUrl: '' },
+            { name: 'Holiday Trivia Party Game Tin', description: '400 family-friendly holiday trivia & charades cards.', decoyPrice: 23, actualPrice: 29, emoji: '🎲', imageUrl: '' },
+            { name: 'Stovetop Whirley Popcorn Popper', description: 'Hand-crank theater popcorn pot with gourmet seasoning set.', decoyPrice: 64, actualPrice: 44, emoji: '🍿', imageUrl: '' }
+          ],
+          cliffItems: [
+            { name: 'Insulated Holiday Cookie Tin Trio', description: 'Nesting vintage tins filled with shortbread & gingerbread.', price: 22, emoji: '🍪', imageUrl: '' },
+            { name: 'Flameless LED Pillar Candles (6-Pack)', description: 'Real-wax flickering remote-control holiday candles.', price: 36, emoji: '🕯️', imageUrl: '' },
+            { name: 'Non-Stick Holiday Griddle & Waffle Pan', description: 'Dual-sided cast aluminum breakfast pan for Christmas morning.', price: 49, emoji: '🍳', imageUrl: '' }
+          ],
+          punchItems: [
+            { name: 'LED Snowflake Window Lights (Set of 3)', description: 'Twinkling warm-white hanging window silhouettes with timer.', decoyPrice: 42, actualPrice: 24, emoji: '❄️', imageUrl: '' },
+            { name: 'Stovetop Whistling Enamel Tea Kettle', description: '2.5-quart glossy ruby kettle with cool-touch handle.', decoyPrice: 30, actualPrice: 54, emoji: '🫖', imageUrl: '' },
+            { name: 'Heated Plush Foot Warmer Pocket', description: 'Sherpa-lined electric foot warmer with auto shut-off.', decoyPrice: 65, actualPrice: 38, emoji: '🧦', imageUrl: '' },
+            { name: 'Classic Holiday 5-Movie Blu-ray Box', description: 'Collector edition slipcase with bonus holiday specials.', decoyPrice: 25, actualPrice: 44, emoji: '🎬', imageUrl: '' }
+          ],
+          rangeItems: [
+            { name: 'Stand Mixer Pro Artisan Bundle', description: '5-quart tilt-head kitchen mixer with stainless bowl & whisks.', scaleMin: 200, actualPrice: 460, emoji: '🎂', imageUrl: '' },
+            { name: 'Weekend Ski Resort Pass & Gear Pack', description: 'Two full-day lift tickets plus goggle & helmet travel kit.', scaleMin: 500, actualPrice: 830, emoji: '🎿', imageUrl: '' },
+            { name: 'Dolby Atmos Wireless Soundbar & Sub', description: 'Cinema surround soundbar with wireless bass subwoofer.', scaleMin: 300, actualPrice: 590, emoji: '🔊', imageUrl: '' }
+          ],
           showcase: {
             title: 'Winter Wonderland Adventure Showcase',
             items: [
@@ -3370,17 +3951,11 @@
           const p = obj[key];
           if (!p || typeof p !== 'object') return { ok: false, error: `Missing pack "${key}".` };
           if (!Array.isArray(p.oneBid) || p.oneBid.length < 1) return { ok: false, error: `Pack "${key}" needs at least 1 oneBid item.` };
-          for (let i = 0; i < p.oneBid.length; i++) {
-            const it = p.oneBid[i];
-            if (!it.name || typeof it.price !== 'number') return { ok: false, error: `Pack "${key}" oneBid[${i}] needs name and numeric price.` };
-          }
           if (!Array.isArray(p.higherLower) || p.higherLower.length < 1) return { ok: false, error: `Pack "${key}" needs at least 1 higherLower item.` };
-          for (let i = 0; i < p.higherLower.length; i++) {
-            const it = p.higherLower[i];
-            if (!it.name || typeof it.decoyPrice !== 'number' || typeof it.actualPrice !== 'number') {
-              return { ok: false, error: `Pack "${key}" higherLower[${i}] needs name, numeric decoyPrice, and numeric actualPrice.` };
-            }
-          }
+          if (!Array.isArray(p.plinkoItems) || p.plinkoItems.length < 1) return { ok: false, error: `Pack "${key}" needs plinkoItems.` };
+          if (!Array.isArray(p.cliffItems) || p.cliffItems.length !== 3) return { ok: false, error: `Pack "${key}" needs exactly 3 cliffItems.` };
+          if (!Array.isArray(p.punchItems) || p.punchItems.length < 1) return { ok: false, error: `Pack "${key}" needs punchItems.` };
+          if (!Array.isArray(p.rangeItems) || p.rangeItems.length < 1) return { ok: false, error: `Pack "${key}" needs rangeItems.` };
           if (!p.showcase || !p.showcase.title || !Array.isArray(p.showcase.items) || p.showcase.items.length !== 3) {
             return { ok: false, error: `Pack "${key}" showcase needs a title and exactly 3 items.` };
           }
@@ -3498,7 +4073,8 @@
           packs: loadedPr.packs,
           isCustom: loadedPr.isCustom,
           packId: 'eve',
-          subMode: 'ONE_BID', // 'ONE_BID' | 'HIGHER_LOWER' | 'SHOWCASE'
+          activeTeam: 0, // 0 = Red Team, 1 = Blue Team (receives Plinko/Cliff/Punch/Range winnings)
+          subMode: 'ONE_BID', // 'ONE_BID' | 'HIGHER_LOWER' | 'PLINKO' | 'CLIFF_HANGERS' | 'PUNCH_A_BUNCH' | 'RANGE_GAME' | 'SHOWCASE'
           scores: [0, 0],
 
           // One Bid
@@ -3512,10 +4088,67 @@
 
           // Higher or Lower
           hlIndex: 0,
-          hlBuzzedTeam: null, // null | 0 | 1
+          hlBuzzedTeam: null,
           hlRevealed: false,
           hlResultText: '',
           hlResultTone: '',
+
+          // Plinko!
+          plinko: {
+            step: 'EARN', // 'EARN' | 'DROP'
+            earnIdx: 0,
+            earnBusy: false,
+            chipsTotal: 1, // 1 free chip + up to 4 earned
+            chipsLeft: 1,
+            winnings: 0,
+            lastSlot: -1,
+            lastSlotGlow: 0,
+            chipsInFlight: [],
+            pegs: [],
+            rafId: null,
+            lastPlinkAt: 0
+          },
+
+          // Cliff Hangers!
+          cliff: {
+            itemIdx: 0,
+            step: 0,
+            climbing: false,
+            fallen: false,
+            won: false,
+            results: [null, null, null], // { guess, actual, diff }
+            timerHandle: null,
+            resultText: '',
+            resultTone: ''
+          },
+
+          // Punch-a-Bunch!
+          punch: {
+            step: 'EARN', // 'EARN' | 'BOARD'
+            earnIdx: 0,
+            earnBusy: false,
+            punchesTotal: 0,
+            punchesLeft: 0,
+            slips: [], // 25 shuffled values
+            punched: Array(25).fill(false),
+            passed: Array(25).fill(false),
+            activeHole: null, // index of currently revealed slip awaiting Keep/Pass
+            finished: false,
+            revealAll: false,
+            statusText: ''
+          },
+
+          // Range Game!
+          range: {
+            itemIdx: 0,
+            running: false,
+            locked: false,
+            offset: 0, // $0..$450 (since window is $150 wide on $600 scale)
+            rafId: null,
+            lastTs: 0,
+            resultText: '',
+            resultTone: ''
+          },
 
           // Holiday Showcase
           scBidsLocked: false,
@@ -3777,8 +4410,14 @@
         prBackHubBtn: $('prBackHubBtn'),
         prPackEveBtn: $('prPackEveBtn'),
         prPackDayBtn: $('prPackDayBtn'),
+        prActiveRedBtn: $('prActiveRedBtn'),
+        prActiveBlueBtn: $('prActiveBlueBtn'),
         prTabOneBid: $('prTabOneBid'),
         prTabHigherLower: $('prTabHigherLower'),
+        prTabPlinko: $('prTabPlinko'),
+        prTabCliff: $('prTabCliff'),
+        prTabPunch: $('prTabPunch'),
+        prTabRange: $('prTabRange'),
         prTabShowcase: $('prTabShowcase'),
         prEditJsonBtn: $('prEditJsonBtn'),
         prResetBtn: $('prResetBtn'),
@@ -3828,6 +4467,84 @@
         prHlBlueBuzzBtn: $('prHlBlueBuzzBtn'),
         prHlHigherBtn: $('prHlHigherBtn'),
         prHlLowerBtn: $('prHlLowerBtn'),
+        // Plinko!
+        prPlinkoView: $('prPlinkoView'),
+        plkHeaderStatus: $('plkHeaderStatus'),
+        plkChipBadge: $('plkChipBadge'),
+        plkTotalBadge: $('plkTotalBadge'),
+        plkResetBtn: $('plkResetBtn'),
+        plkEarnView: $('plkEarnView'),
+        plkEarnCounter: $('plkEarnCounter'),
+        plkChipTray: $('plkChipTray'),
+        plkEarnVisual: $('plkEarnVisual'),
+        plkEarnTitle: $('plkEarnTitle'),
+        plkEarnDesc: $('plkEarnDesc'),
+        plkDigit1Box: $('plkDigit1Box'),
+        plkDigit2Box: $('plkDigit2Box'),
+        plkEarnFeedback: $('plkEarnFeedback'),
+        plkPickFirstBtn: $('plkPickFirstBtn'),
+        plkPickSecondBtn: $('plkPickSecondBtn'),
+        plkSkipToBoardBtn: $('plkSkipToBoardBtn'),
+        plkBoardView: $('plkBoardView'),
+        plkDropRow: $('plkDropRow'),
+        plinkoCanvas: $('plinkoCanvas'),
+        plkDropStatus: $('plkDropStatus'),
+        plkPlayAgainBtn: $('plkPlayAgainBtn'),
+        // Cliff Hangers!
+        prCliffView: $('prCliffView'),
+        chHeaderStatus: $('chHeaderStatus'),
+        chStepBadge: $('chStepBadge'),
+        chResetBtn: $('chResetBtn'),
+        chTicksGroup: $('chTicksGroup'),
+        chSantaGroup: $('chSantaGroup'),
+        chResultBanner: $('chResultBanner'),
+        chItemsStrip: $('chItemsStrip'),
+        chItemVisual: $('chItemVisual'),
+        chItemLabel: $('chItemLabel'),
+        chItemTitle: $('chItemTitle'),
+        chGuessForm: $('chGuessForm'),
+        chGuessInput: $('chGuessInput'),
+        chSubmitGuessBtn: $('chSubmitGuessBtn'),
+        // Punch-a-Bunch!
+        prPunchView: $('prPunchView'),
+        pabHeaderStatus: $('pabHeaderStatus'),
+        pabPunchesBadge: $('pabPunchesBadge'),
+        pabResetBtn: $('pabResetBtn'),
+        pabEarnView: $('pabEarnView'),
+        pabEarnCounter: $('pabEarnCounter'),
+        pabSkipToBoardBtn: $('pabSkipToBoardBtn'),
+        pabEarnVisual: $('pabEarnVisual'),
+        pabEarnTitle: $('pabEarnTitle'),
+        pabEarnDesc: $('pabEarnDesc'),
+        pabEarnDecoy: $('pabEarnDecoy'),
+        pabEarnFeedback: $('pabEarnFeedback'),
+        pabCallHigherBtn: $('pabCallHigherBtn'),
+        pabCallLowerBtn: $('pabCallLowerBtn'),
+        pabBoardView: $('pabBoardView'),
+        pabDecisionBar: $('pabDecisionBar'),
+        pabDecisionText: $('pabDecisionText'),
+        pabKeepBtn: $('pabKeepBtn'),
+        pabPassBtn: $('pabPassBtn'),
+        pabRevealBoardBtn: $('pabRevealBoardBtn'),
+        pabGrid: $('pabGrid'),
+        // Range Game!
+        prRangeView: $('prRangeView'),
+        rgCounter: $('rgCounter'),
+        rgPrevBtn: $('rgPrevBtn'),
+        rgNextBtn: $('rgNextBtn'),
+        rgVisual: $('rgVisual'),
+        rgTitle: $('rgTitle'),
+        rgDesc: $('rgDesc'),
+        rgWindowReadout: $('rgWindowReadout'),
+        rgRedWindow: $('rgRedWindow'),
+        rgActualMarker: $('rgActualMarker'),
+        rgActualTag: $('rgActualTag'),
+        rgScaleLabels: $('rgScaleLabels'),
+        rgResultBanner: $('rgResultBanner'),
+        rgStartBtn: $('rgStartBtn'),
+        rgStopBtn: $('rgStopBtn'),
+        rgResetBtn: $('rgResetBtn'),
+        // Showcase
         prShowcaseView: $('prShowcaseView'),
         prScTitle: $('prScTitle'),
         prScRevealAllBtn: $('prScRevealAllBtn'),
@@ -3962,6 +4679,9 @@
           stopJpClueClock();
           stopJpFinalTimer();
           if (els.jpClueModal.open) els.jpClueModal.close();
+        }
+        if (name !== 'PRICE') {
+          stopPriceAnimations();
         }
 
         if (name === 'HUB') {
@@ -5914,12 +6634,23 @@
         els.prScBlueVisBtn.textContent = 'Show';
       }
 
+      function stopPriceAnimations() {
+        stopPlinkoLoop();
+        stopCliffClimb();
+        stopRangeAnim();
+      }
+
       function resetPriceIsRight(keepScores = false) {
+        stopPriceAnimations();
         if (!keepScores) state.pr.scores = [0, 0];
         state.pr.obIndex = 0;
         state.pr.hlIndex = 0;
         resetOneBidRound(true);
         resetHigherLowerRound();
+        resetPlinkoGame();
+        resetCliffGame();
+        resetPunchGame();
+        resetRangeGame(true);
         resetShowcaseRound();
         renderPriceIsRight();
       }
@@ -5931,9 +6662,13 @@
       }
 
       function switchPrSubMode(mode) {
+        stopPriceAnimations();
         state.pr.subMode = mode;
         AudioFX.tick();
         renderPriceIsRight();
+        if (mode === 'PLINKO' && state.pr.plinko.step === 'DROP') {
+          drawPlinkoFrame();
+        }
       }
 
       function adjustPrScore(teamIdx, delta) {
@@ -6168,6 +6903,702 @@
         }
       }
 
+      /* ---------- 1. PLINKO! (EARN CHIPS + CANVAS PHYSICS) ---------- */
+      const PLINKO_SLOTS = [100, 500, 1000, 0, 10000, 0, 1000, 500, 100];
+      const PLINKO_W = 760;
+      const PLINKO_H = 390;
+      const PLINKO_SLOT_Y = 330;
+
+      function buildPlinkoPegs() {
+        const pegs = [];
+        const rows = 8;
+        const topY = 44;
+        const rowGap = 35;
+        const marginX = 48;
+        const usableW = PLINKO_W - marginX * 2;
+        const cols = 9;
+        const stepX = usableW / (cols - 1);
+        for (let r = 0; r < rows; r++) {
+          const isStagger = r % 2 === 1;
+          const count = isStagger ? cols - 1 : cols;
+          const startX = isStagger ? marginX + stepX / 2 : marginX;
+          for (let c = 0; c < count; c++) {
+            pegs.push({ x: startX + c * stepX, y: topY + r * rowGap, glow: 0 });
+          }
+        }
+        return pegs;
+      }
+
+      function stopPlinkoLoop() {
+        if (state.pr.plinko.rafId) {
+          cancelAnimationFrame(state.pr.plinko.rafId);
+          state.pr.plinko.rafId = null;
+        }
+      }
+
+      function resetPlinkoGame() {
+        stopPlinkoLoop();
+        state.pr.plinko = {
+          step: 'EARN',
+          earnIdx: 0,
+          earnBusy: false,
+          chipsTotal: 1,
+          chipsLeft: 1,
+          winnings: 0,
+          lastSlot: -1,
+          lastSlotGlow: 0,
+          chipsInFlight: [],
+          pegs: buildPlinkoPegs(),
+          rafId: null,
+          lastPlinkAt: 0
+        };
+      }
+
+      function answerPlinkoDigit(choice) {
+        const pk = state.pr.plinko;
+        if (pk.step !== 'EARN' || pk.earnBusy) return;
+        const list = currentPrPack().plinkoItems;
+        const item = list[pk.earnIdx];
+        if (!item) return;
+
+        AudioFX.unlock();
+        pk.earnBusy = true;
+
+        const decStr = String(Math.round(item.decoyPrice)).padStart(2, '0');
+        const actStr = String(Math.round(item.actualPrice)).padStart(2, '0');
+        const firstCorrect = decStr[0] === actStr[0];
+        const isCorrect = (choice === 'first' && firstCorrect) || (choice === 'second' && !firstCorrect);
+
+        els.plkEarnFeedback.classList.remove('hidden');
+        if (isCorrect) {
+          pk.chipsTotal = Math.min(5, pk.chipsTotal + 1);
+          pk.chipsLeft = pk.chipsTotal;
+          els.plkEarnFeedback.className = 'rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-lg bg-emerald-700 border border-emerald-200 text-white';
+          els.plkEarnFeedback.textContent = `✅ CORRECT! ACTUAL PRICE IS $${item.actualPrice} — +1 PLINKO CHIP! (${pk.chipsTotal} CHIPS)`;
+          AudioFX.ding();
+        } else {
+          els.plkEarnFeedback.className = 'rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-lg bg-red-950 border border-red-400 text-red-200';
+          els.plkEarnFeedback.textContent = `📯 NOPE! ACTUAL PRICE IS $${item.actualPrice} — NO CHIP EARNED.`;
+          AudioFX.failHorn();
+        }
+
+        renderPlinkoMeta();
+        setTimeout(() => {
+          pk.earnBusy = false;
+          if (pk.earnIdx < list.length - 1) {
+            pk.earnIdx++;
+            els.plkEarnFeedback.classList.add('hidden');
+            renderPriceIsRight();
+          } else {
+            enterPlinkoDropBoard();
+          }
+        }, 1050);
+      }
+
+      function enterPlinkoDropBoard() {
+        const pk = state.pr.plinko;
+        pk.step = 'DROP';
+        pk.chipsLeft = pk.chipsTotal;
+        if (!pk.pegs.length) pk.pegs = buildPlinkoPegs();
+        els.plkEarnFeedback.classList.add('hidden');
+        AudioFX.flip();
+        renderPriceIsRight();
+        drawPlinkoFrame();
+      }
+
+      function dropPlinkoChipAtCol(colIdx) {
+        const pk = state.pr.plinko;
+        if (pk.step !== 'DROP' || pk.chipsLeft <= 0) return;
+        AudioFX.unlock();
+        const slotW = PLINKO_W / 9;
+        const startX = Math.max(24, Math.min(PLINKO_W - 24, slotW * colIdx + slotW / 2 + (Math.random() - 0.5) * 6));
+        pk.chipsLeft--;
+        pk.chipsInFlight.push({
+          x: startX,
+          y: 14,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: 1.2,
+          r: 11,
+          settled: false
+        });
+        AudioFX.flip();
+        renderPlinkoMeta();
+        if (!pk.rafId) startPlinkoLoop();
+      }
+
+      function dropPlinkoChipAtX(canvasX) {
+        const colIdx = Math.max(0, Math.min(8, Math.floor((canvasX / PLINKO_W) * 9)));
+        dropPlinkoChipAtCol(colIdx);
+      }
+
+      function startPlinkoLoop() {
+        const pk = state.pr.plinko;
+        const step = () => {
+          const gravity = 0.28;
+          const pegRadius = 6;
+          const slotW = PLINKO_W / 9;
+          let activeAny = false;
+
+          pk.pegs.forEach((p) => {
+            if (p.glow > 0) p.glow = Math.max(0, p.glow - 0.045);
+          });
+          if (pk.lastSlotGlow > 0) pk.lastSlotGlow = Math.max(0, pk.lastSlotGlow - 0.025);
+
+          pk.chipsInFlight.forEach((chip) => {
+            if (chip.settled) return;
+            activeAny = true;
+            chip.vy += gravity;
+            chip.x += chip.vx;
+            chip.y += chip.vy;
+
+            // Wall bounce
+            if (chip.x < chip.r + 12) {
+              chip.x = chip.r + 12;
+              chip.vx = Math.abs(chip.vx) * 0.72 + 0.4;
+            } else if (chip.x > PLINKO_W - chip.r - 12) {
+              chip.x = PLINKO_W - chip.r - 12;
+              chip.vx = -Math.abs(chip.vx) * 0.72 - 0.4;
+            }
+
+            // Peg collisions
+            const minDist = chip.r + pegRadius;
+            for (let i = 0; i < pk.pegs.length; i++) {
+              const p = pk.pegs[i];
+              const dx = chip.x - p.x;
+              const dy = chip.y - p.y;
+              const distSq = dx * dx + dy * dy;
+              if (distSq < minDist * minDist) {
+                const dist = Math.sqrt(distSq) || 0.001;
+                const nx = dx / dist;
+                const ny = dy / dist;
+                chip.x = p.x + nx * (minDist + 0.5);
+                chip.y = p.y + ny * (minDist + 0.5);
+                const dot = chip.vx * nx + chip.vy * ny;
+                chip.vx = (chip.vx - 2 * dot * nx) * 0.58 + (Math.random() - 0.5) * 1.15;
+                chip.vy = (chip.vy - 2 * dot * ny) * 0.58;
+                if (Math.abs(chip.vx) < 0.25) chip.vx += (Math.random() > 0.5 ? 0.55 : -0.55);
+                p.glow = 1.0;
+
+                const nowMs = performance.now();
+                if (nowMs - pk.lastPlinkAt > 48) {
+                  pk.lastPlinkAt = nowMs;
+                  AudioFX.plink(0.88 + (p.y / PLINKO_H) * 0.45);
+                }
+              }
+            }
+
+            // Slot dividers below PLINKO_SLOT_Y
+            if (chip.y > PLINKO_SLOT_Y) {
+              const slotIdx = Math.max(0, Math.min(8, Math.floor(chip.x / slotW)));
+              const leftWall = slotIdx * slotW + chip.r + 3;
+              const rightWall = (slotIdx + 1) * slotW - chip.r - 3;
+              if (chip.x < leftWall) { chip.x = leftWall; chip.vx = Math.abs(chip.vx) * 0.35; }
+              if (chip.x > rightWall) { chip.x = rightWall; chip.vx = -Math.abs(chip.vx) * 0.35; }
+            }
+
+            // Landed at bottom of slot
+            if (chip.y >= PLINKO_H - chip.r - 12) {
+              chip.y = PLINKO_H - chip.r - 12;
+              chip.vx = 0;
+              chip.vy = 0;
+              chip.settled = true;
+
+              const slotIdx = Math.max(0, Math.min(8, Math.floor(chip.x / slotW)));
+              const payout = PLINKO_SLOTS[slotIdx];
+              pk.lastSlot = slotIdx;
+              pk.lastSlotGlow = 1.0;
+              pk.winnings += payout;
+              state.pr.scores[state.pr.activeTeam] += payout;
+
+              const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+              if (payout === 10000) {
+                AudioFX.win();
+                launchConfetti();
+                els.plkDropStatus.textContent = `🎉 $10,000 JACKPOT!! ${teamName} PLINKO TOTAL: ${formatDollars(pk.winnings)}! 🎉`;
+              } else if (payout > 0) {
+                AudioFX.ding();
+                els.plkDropStatus.textContent = `💰 LANDED IN ${formatDollars(payout)}! ${teamName} PLINKO TOTAL: ${formatDollars(pk.winnings)}`;
+              } else {
+                AudioFX.failHorn();
+                els.plkDropStatus.textContent = `📯 LANDED IN $0! ${teamName} PLINKO TOTAL: ${formatDollars(pk.winnings)}`;
+              }
+              els.prTeam1Score.textContent = formatDollars(state.pr.scores[0]);
+              els.prTeam2Score.textContent = formatDollars(state.pr.scores[1]);
+              renderPlinkoMeta();
+            }
+          });
+
+          drawPlinkoFrame();
+
+          const anyGlow = pk.lastSlotGlow > 0 || pk.pegs.some((p) => p.glow > 0);
+          if (activeAny || anyGlow) {
+            pk.rafId = requestAnimationFrame(step);
+          } else {
+            pk.rafId = null;
+          }
+        };
+        pk.rafId = requestAnimationFrame(step);
+      }
+
+      function drawPlinkoFrame() {
+        const canvas = els.plinkoCanvas;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const pk = state.pr.plinko;
+        const slotW = PLINKO_W / 9;
+
+        // Background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, PLINKO_H);
+        bgGrad.addColorStop(0, '#071436');
+        bgGrad.addColorStop(1, '#03081a');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, PLINKO_W, PLINKO_H);
+
+        // Bottom Slots
+        for (let i = 0; i < 9; i++) {
+          const sx = i * slotW;
+          const val = PLINKO_SLOTS[i];
+          const isTenK = val === 10000;
+          const isZero = val === 0;
+          const isLit = pk.lastSlot === i && pk.lastSlotGlow > 0.05;
+
+          ctx.fillStyle = isLit
+            ? `rgba(250, 204, 21, ${0.32 + pk.lastSlotGlow * 0.55})`
+            : isTenK
+              ? 'rgba(234, 179, 8, 0.28)'
+              : isZero
+                ? 'rgba(127, 29, 29, 0.35)'
+                : 'rgba(20, 52, 130, 0.42)';
+          ctx.fillRect(sx + 2, PLINKO_SLOT_Y, slotW - 4, PLINKO_H - PLINKO_SLOT_Y - 4);
+
+          // Slot Divider
+          ctx.strokeStyle = isTenK ? '#fde047' : 'rgba(250, 204, 21, 0.6)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx + 2, PLINKO_SLOT_Y, slotW - 4, PLINKO_H - PLINKO_SLOT_Y - 4);
+
+          // Slot Label
+          ctx.fillStyle = isTenK ? '#fef08a' : isZero ? '#fca5a5' : '#f8fafc';
+          ctx.font = `700 ${isTenK ? 16 : 15}px Oswald, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(val === 10000 ? '$10,000' : val === 1000 ? '$1,000' : `$${val}`, sx + slotW / 2, PLINKO_SLOT_Y + 30);
+        }
+
+        // Pegs
+        pk.pegs.forEach((p) => {
+          if (p.glow > 0.02) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(250, 204, 21, ${p.glow * 0.55})`;
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = p.glow > 0.2 ? '#fef08a' : '#facc15';
+          ctx.fill();
+          ctx.strokeStyle = '#92400e';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        // Chips
+        const chipColor = state.pr.activeTeam === 0 ? '#ef4444' : '#3b82f6';
+        const chipRim = state.pr.activeTeam === 0 ? '#fecaca' : '#bfdbfe';
+        pk.chipsInFlight.forEach((c) => {
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fillStyle = chipColor;
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = chipRim;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = '#fde047';
+          ctx.fill();
+        });
+      }
+
+      function renderPlinkoMeta() {
+        const pk = state.pr.plinko;
+        els.plkChipBadge.textContent = pk.step === 'EARN' ? `CHIPS: ${pk.chipsTotal}` : `CHIPS LEFT: ${pk.chipsLeft}`;
+        els.plkTotalBadge.textContent = `WON: ${formatDollars(pk.winnings)}`;
+        const allLanded = pk.step === 'DROP' && pk.chipsLeft === 0 && pk.chipsInFlight.every((c) => c.settled);
+        els.plkPlayAgainBtn.classList.toggle('hidden', !allLanded);
+        els.plkDropRow.querySelectorAll('button').forEach((b) => {
+          b.disabled = pk.chipsLeft <= 0;
+          b.classList.toggle('opacity-40', pk.chipsLeft <= 0);
+        });
+      }
+
+      /* ---------- 2. CLIFF HANGERS! (25-STEP SNOWY MOUNTAIN) ---------- */
+      function cliffStepToCoords(stepVal) {
+        const clamped = Math.max(0, Math.min(25, stepVal));
+        const t = clamped / 25;
+        return {
+          x: 60 + t * (640 - 60),
+          y: 235 + t * (50 - 235)
+        };
+      }
+
+      function buildCliffTicksOnce() {
+        if (els.chTicksGroup.childElementCount > 0) return;
+        let svg = '';
+        for (let s = 0; s <= 25; s++) {
+          const { x, y } = cliffStepToCoords(s);
+          const isMajor = s % 5 === 0;
+          svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isMajor ? 4 : 2}" fill="${s === 25 ? '#ef4444' : '#fde047'}"/>`;
+          if (isMajor) {
+            svg += `<text x="${(x + 8).toFixed(1)}" y="${(y + 18).toFixed(1)}" fill="#fef08a" font-family="Oswald, sans-serif" font-size="13" font-weight="700">${s}</text>`;
+          }
+        }
+        els.chTicksGroup.innerHTML = svg;
+      }
+
+      function stopCliffClimb() {
+        if (state.pr.cliff.timerHandle) {
+          clearInterval(state.pr.cliff.timerHandle);
+          state.pr.cliff.timerHandle = null;
+        }
+        state.pr.cliff.climbing = false;
+      }
+
+      function resetCliffGame() {
+        stopCliffClimb();
+        state.pr.cliff = {
+          itemIdx: 0,
+          step: 0,
+          climbing: false,
+          fallen: false,
+          won: false,
+          results: [null, null, null],
+          timerHandle: null,
+          resultText: '',
+          resultTone: ''
+        };
+        if (els.chGuessInput) els.chGuessInput.value = '';
+        updateSantaPosition(0, false);
+      }
+
+      function updateSantaPosition(stepVal, tumbled = false) {
+        if (!els.chSantaGroup) return;
+        if (tumbled) {
+          els.chSantaGroup.setAttribute('transform', 'translate(720, 232) rotate(138)');
+          return;
+        }
+        const { x, y } = cliffStepToCoords(stepVal);
+        els.chSantaGroup.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      }
+
+      function submitCliffGuess() {
+        const ch = state.pr.cliff;
+        if (ch.climbing || ch.fallen || ch.won) return;
+        const item = currentPrPack().cliffItems[ch.itemIdx];
+        if (!item) return;
+
+        AudioFX.unlock();
+        const guess = parseInt(els.chGuessInput.value, 10);
+        if (!Number.isFinite(guess) || guess < 1) {
+          ch.resultText = 'Enter a dollar guess first!';
+          ch.resultTone = 'warn';
+          AudioFX.buzzer();
+          renderPriceIsRight();
+          return;
+        }
+
+        const actual = Math.round(item.price);
+        const diff = Math.abs(guess - actual);
+        ch.results[ch.itemIdx] = { guess, actual, diff };
+        els.chGuessInput.value = '';
+
+        const targetStep = ch.step + diff;
+        ch.resultText = `Actual Price: $${actual} • Guess: $${guess} → Santa climbs ${diff} step${diff === 1 ? '' : 's'}!`;
+        ch.resultTone = diff === 0 ? 'exact' : 'info';
+
+        if (diff === 0) {
+          AudioFX.ding();
+          finishCliffItemAdvance();
+          return;
+        }
+
+        ch.climbing = true;
+        renderPriceIsRight();
+
+        let remaining = diff;
+        ch.timerHandle = setInterval(() => {
+          ch.step++;
+          remaining--;
+          els.chStepBadge.textContent = `STEP: ${Math.min(ch.step, 26)} / 25`;
+
+          if (ch.step > 25) {
+            stopCliffClimb();
+            ch.fallen = true;
+            updateSantaPosition(26, true);
+            AudioFX.failHorn();
+            ch.resultText = `📯 OH NO! SANTA CROSSED STEP 25 AND TUMBLED OFF THE CLIFF! (Actual: $${actual}, Off by $${diff})`;
+            ch.resultTone = 'overbid';
+            renderPriceIsRight();
+            return;
+          }
+
+          updateSantaPosition(ch.step, false);
+          AudioFX.yodelStep(ch.step);
+
+          if (remaining <= 0) {
+            stopCliffClimb();
+            finishCliffItemAdvance();
+          }
+        }, 145);
+      }
+
+      function finishCliffItemAdvance() {
+        const ch = state.pr.cliff;
+        if (ch.itemIdx < 2) {
+          ch.itemIdx++;
+          ch.resultText += ` Safe at Step ${ch.step}/25 — next item!`;
+          renderPriceIsRight();
+        } else {
+          ch.won = true;
+          state.pr.scores[state.pr.activeTeam] += 2500;
+          const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+          ch.resultText = `🎉 SANTA SURVIVED AT STEP ${ch.step}/25! ${teamName} WINS +$2,500 CLIFF HANGERS BONUS! 🎉`;
+          ch.resultTone = 'exact';
+          AudioFX.win();
+          launchConfetti();
+          renderPriceIsRight();
+        }
+      }
+
+      /* ---------- 3. PUNCH-A-BUNCH! (25-CIRCLE BOARD + KEEP/PASS) ---------- */
+      function buildShuffledPunchSlips() {
+        const slips = [
+          5000,
+          2500, 2500,
+          1000, 1000, 1000,
+          500, 500, 500, 500, 500,
+          250, 250, 250, 250, 250, 250,
+          100, 100, 100, 100, 100,
+          50, 50, 50
+        ];
+        for (let i = slips.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [slips[i], slips[j]] = [slips[j], slips[i]];
+        }
+        return slips;
+      }
+
+      function resetPunchGame() {
+        state.pr.punch = {
+          step: 'EARN',
+          earnIdx: 0,
+          earnBusy: false,
+          punchesTotal: 0,
+          punchesLeft: 0,
+          slips: buildShuffledPunchSlips(),
+          punched: Array(25).fill(false),
+          passed: Array(25).fill(false),
+          activeHole: null,
+          finished: false,
+          revealAll: false,
+          statusText: ''
+        };
+      }
+
+      function answerPunchHigherLower(dir) {
+        const pab = state.pr.punch;
+        if (pab.step !== 'EARN' || pab.earnBusy) return;
+        const list = currentPrPack().punchItems;
+        const item = list[pab.earnIdx];
+        if (!item) return;
+
+        AudioFX.unlock();
+        pab.earnBusy = true;
+        const isHigher = item.actualPrice > item.decoyPrice;
+        const isCorrect = (dir === 'HIGHER' && isHigher) || (dir === 'LOWER' && !isHigher);
+
+        els.pabEarnFeedback.classList.remove('hidden');
+        if (isCorrect) {
+          pab.punchesTotal++;
+          els.pabEarnFeedback.className = 'rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base bg-emerald-700 border border-emerald-200 text-white';
+          els.pabEarnFeedback.textContent = `✅ CORRECT! ACTUAL PRICE IS $${item.actualPrice} — +1 PUNCH! (${pab.punchesTotal} TOTAL)`;
+          AudioFX.ding();
+        } else {
+          els.pabEarnFeedback.className = 'rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base bg-red-950 border border-red-400 text-red-200';
+          els.pabEarnFeedback.textContent = `📯 WRONG! ACTUAL PRICE IS $${item.actualPrice} — NO PUNCH EARNED.`;
+          AudioFX.failHorn();
+        }
+        els.pabPunchesBadge.textContent = `PUNCHES: ${pab.punchesTotal}`;
+
+        setTimeout(() => {
+          pab.earnBusy = false;
+          if (pab.earnIdx < list.length - 1) {
+            pab.earnIdx++;
+            els.pabEarnFeedback.classList.add('hidden');
+            renderPriceIsRight();
+          } else {
+            enterPunchBoard();
+          }
+        }, 950);
+      }
+
+      function enterPunchBoard() {
+        const pab = state.pr.punch;
+        pab.step = 'BOARD';
+        if (pab.punchesTotal <= 0) {
+          pab.punchesTotal = 1; // Guarantee at least 1 festive holiday punch!
+          pab.statusText = 'Holiday Bonus: 1 Free Punch! Pick any glowing circle (1–25)!';
+        } else {
+          pab.statusText = `You earned ${pab.punchesTotal} punch${pab.punchesTotal === 1 ? '' : 'es'}! Pick any glowing circle (1–25)!`;
+        }
+        pab.punchesLeft = pab.punchesTotal;
+        els.pabEarnFeedback.classList.add('hidden');
+        AudioFX.flip();
+        renderPriceIsRight();
+      }
+
+      function punchBoardCircle(idx) {
+        const pab = state.pr.punch;
+        if (pab.step !== 'BOARD' || pab.finished || pab.activeHole !== null) return;
+        if (pab.punched[idx] || pab.punchesLeft <= 0) return;
+
+        AudioFX.unlock();
+        AudioFX.punchPop();
+        pab.punched[idx] = true;
+        pab.punchesLeft--;
+        const val = pab.slips[idx];
+
+        if (pab.punchesLeft > 0) {
+          pab.activeHole = idx;
+          pab.statusText = `Punched #${idx + 1} → Found ${formatDollars(val)}! KEEP it or PASS (${pab.punchesLeft} punch${pab.punchesLeft === 1 ? '' : 'es'} left)?`;
+          if (val >= 1000) setTimeout(() => AudioFX.ding(), 120);
+        } else {
+          // Final punch — automatically awarded!
+          pab.activeHole = null;
+          pab.finished = true;
+          state.pr.scores[state.pr.activeTeam] += val;
+          const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+          pab.statusText = `🎉 FINAL PUNCH #${idx + 1}: ${teamName} WINS ${formatDollars(val)}! 🎉`;
+          setTimeout(() => {
+            if (val >= 1000) { AudioFX.win(); launchConfetti(); }
+            else AudioFX.ding();
+          }, 140);
+        }
+        renderPriceIsRight();
+      }
+
+      function punchKeepSlip() {
+        const pab = state.pr.punch;
+        if (pab.activeHole === null) return;
+        AudioFX.unlock();
+        const val = pab.slips[pab.activeHole];
+        pab.activeHole = null;
+        pab.finished = true;
+        state.pr.scores[state.pr.activeTeam] += val;
+        const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+        pab.statusText = `💰 KEPT! ${teamName} WINS ${formatDollars(val)} ON PUNCH-A-BUNCH!`;
+        if (val >= 1000) { AudioFX.win(); launchConfetti(); }
+        else AudioFX.ding();
+        renderPriceIsRight();
+      }
+
+      function punchPassSlip() {
+        const pab = state.pr.punch;
+        if (pab.activeHole === null) return;
+        AudioFX.unlock();
+        const oldVal = pab.slips[pab.activeHole];
+        pab.passed[pab.activeHole] = true;
+        pab.activeHole = null;
+        pab.statusText = `Passed ${formatDollars(oldVal)} (gone!). Pick your next circle — ${pab.punchesLeft} punch${pab.punchesLeft === 1 ? '' : 'es'} left!`;
+        AudioFX.flip();
+        renderPriceIsRight();
+      }
+
+      /* ---------- 4. RANGE GAME! (SLIDING $150 RED WINDOW) ---------- */
+      function stopRangeAnim() {
+        if (state.pr.range.rafId) {
+          cancelAnimationFrame(state.pr.range.rafId);
+          state.pr.range.rafId = null;
+        }
+        state.pr.range.running = false;
+      }
+
+      function resetRangeGame(resetIdx = false) {
+        stopRangeAnim();
+        if (resetIdx) state.pr.range.itemIdx = 0;
+        state.pr.range.running = false;
+        state.pr.range.locked = false;
+        state.pr.range.offset = 0;
+        state.pr.range.lastTs = 0;
+        state.pr.range.resultText = '';
+        state.pr.range.resultTone = '';
+      }
+
+      function startRangeSlide() {
+        const rg = state.pr.range;
+        if (rg.running || rg.locked) return;
+        AudioFX.unlock();
+        rg.running = true;
+        rg.lastTs = performance.now();
+        AudioFX.tick();
+        renderPriceIsRight();
+
+        const speedPerSec = 58; // $58/sec -> ~7.75s to traverse $450 travel range
+        const tickLoop = (ts) => {
+          if (!rg.running) return;
+          const dt = Math.min(0.05, (ts - rg.lastTs) / 1000);
+          rg.lastTs = ts;
+          rg.offset += speedPerSec * dt;
+          if (rg.offset >= 450) {
+            rg.offset = 450;
+            updateRangeWindowVisual();
+            stopRangeAndJudge();
+            return;
+          }
+          updateRangeWindowVisual();
+          rg.rafId = requestAnimationFrame(tickLoop);
+        };
+        rg.rafId = requestAnimationFrame(tickLoop);
+      }
+
+      function updateRangeWindowVisual() {
+        const rg = state.pr.range;
+        const item = currentPrPack().rangeItems[rg.itemIdx];
+        if (!item) return;
+        const leftPct = (rg.offset / 600) * 100;
+        els.rgRedWindow.style.left = `${leftPct.toFixed(2)}%`;
+        const low = Math.round(item.scaleMin + rg.offset);
+        const high = low + 150;
+        els.rgWindowReadout.textContent = `${formatDollars(low)} – ${formatDollars(high)}`;
+      }
+
+      function stopRangeAndJudge() {
+        const rg = state.pr.range;
+        if (!rg.running && rg.locked) return;
+        stopRangeAnim();
+        rg.locked = true;
+        AudioFX.buzzIn(state.pr.activeTeam);
+
+        const item = currentPrPack().rangeItems[rg.itemIdx];
+        const low = Math.round(item.scaleMin + rg.offset);
+        const high = low + 150;
+        const actual = Math.round(item.actualPrice);
+        const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+
+        const isWin = actual >= low && actual <= high;
+        if (isWin) {
+          state.pr.scores[state.pr.activeTeam] += actual;
+          rg.resultText = `🎉 BULLSEYE! ACTUAL PRICE ${formatDollars(actual)} IS INSIDE ${formatDollars(low)}–${formatDollars(high)}! ${teamName} WINS +${formatDollars(actual)}! 🎉`;
+          rg.resultTone = 'exact';
+          setTimeout(() => { AudioFX.win(); launchConfetti(); }, 200);
+        } else {
+          rg.resultText = `📯 SO CLOSE! ACTUAL PRICE WAS ${formatDollars(actual)} (OUTSIDE ${formatDollars(low)}–${formatDollars(high)})!`;
+          rg.resultTone = 'overbid';
+          setTimeout(() => AudioFX.failHorn(), 200);
+        }
+        renderPriceIsRight();
+      }
+
       function renderPriceIsRight() {
         const pack = currentPrPack();
         const t0 = getTeamDisplayName(0);
@@ -6179,23 +7610,39 @@
         els.prPackEveBtn.setAttribute('aria-checked', String(isEve));
         els.prPackDayBtn.setAttribute('aria-checked', String(!isEve));
         els.prPackEveBtn.className = isEve
-          ? 'px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
-          : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
         els.prPackDayBtn.className = !isEve
-          ? 'px-2.5 py-1 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
-          : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+          ? 'px-2.5 py-0.5 rounded-md bg-gold-400 text-stage-950 font-bold cursor-pointer transition'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
 
-        // Sub-Mode Tabs
+        // Active Playing Team Toggle
+        els.prActiveRedBtn.textContent = t0;
+        els.prActiveBlueBtn.textContent = t1;
+        els.prActiveRedBtn.setAttribute('aria-checked', String(state.pr.activeTeam === 0));
+        els.prActiveBlueBtn.setAttribute('aria-checked', String(state.pr.activeTeam === 1));
+        els.prActiveRedBtn.className = state.pr.activeTeam === 0
+          ? 'px-2.5 py-0.5 rounded-md bg-red-600 text-white font-bold cursor-pointer transition truncate max-w-[115px] shadow-[0_0_10px_rgba(239,68,68,0.65)]'
+          : 'px-2.5 py-0.5 rounded-md text-red-200/80 hover:text-white cursor-pointer transition truncate max-w-[115px]';
+        els.prActiveBlueBtn.className = state.pr.activeTeam === 1
+          ? 'px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-bold cursor-pointer transition truncate max-w-[115px] shadow-[0_0_10px_rgba(59,130,246,0.65)]'
+          : 'px-2.5 py-0.5 rounded-md text-blue-200/80 hover:text-white cursor-pointer transition truncate max-w-[115px]';
+
+        // 7-Game Sub-Menu Tabs
         [
           { btn: els.prTabOneBid, key: 'ONE_BID' },
           { btn: els.prTabHigherLower, key: 'HIGHER_LOWER' },
+          { btn: els.prTabPlinko, key: 'PLINKO' },
+          { btn: els.prTabCliff, key: 'CLIFF_HANGERS' },
+          { btn: els.prTabPunch, key: 'PUNCH_A_BUNCH' },
+          { btn: els.prTabRange, key: 'RANGE_GAME' },
           { btn: els.prTabShowcase, key: 'SHOWCASE' }
         ].forEach(({ btn, key }) => {
           const active = mode === key;
           btn.setAttribute('aria-selected', String(active));
           btn.className = active
-            ? 'px-2.5 py-1 rounded-md bg-emerald-500 text-stage-950 font-bold cursor-pointer transition'
-            : 'px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer transition';
+            ? 'py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate bg-emerald-500 text-stage-950 shadow'
+            : 'py-1.5 px-2 rounded-lg font-display uppercase tracking-wider text-xs lg:text-sm font-bold cursor-pointer transition truncate text-blue-200 hover:bg-stage-800 hover:text-white';
         });
 
         // Scorecards
@@ -6204,10 +7651,13 @@
         els.prTeam1Score.textContent = formatDollars(state.pr.scores[0]);
         els.prTeam2Score.textContent = formatDollars(state.pr.scores[1]);
 
-        // Highlight active team during Higher/Lower buzz
+        // Highlight active team card (in Higher/Lower: buzzed team; in 1-team pricing games: activeTeam!)
+        const isSingleTeamGame = ['PLINKO', 'CLIFF_HANGERS', 'PUNCH_A_BUNCH', 'RANGE_GAME'].includes(mode);
         const hlBuzz = mode === 'HIGHER_LOWER' ? state.pr.hlBuzzedTeam : null;
-        els.prTeam1Card.classList.toggle('team-red-active', hlBuzz === 0);
-        els.prTeam2Card.classList.toggle('team-blue-active', hlBuzz === 1);
+        const cardFocus = hlBuzz !== null ? hlBuzz : (isSingleTeamGame ? state.pr.activeTeam : null);
+
+        els.prTeam1Card.classList.toggle('team-red-active', cardFocus === 0);
+        els.prTeam2Card.classList.toggle('team-blue-active', cardFocus === 1);
         els.priceScreen.classList.toggle('ring-4', hlBuzz !== null);
         els.priceScreen.classList.toggle('ring-inset', hlBuzz !== null);
         els.priceScreen.classList.toggle('ring-red-500/85', hlBuzz === 0);
@@ -6216,7 +7666,213 @@
         // Toggle Sub-Views
         els.prOneBidView.classList.toggle('hidden', mode !== 'ONE_BID');
         els.prHigherLowerView.classList.toggle('hidden', mode !== 'HIGHER_LOWER');
+        els.prPlinkoView.classList.toggle('hidden', mode !== 'PLINKO');
+        els.prCliffView.classList.toggle('hidden', mode !== 'CLIFF_HANGERS');
+        els.prPunchView.classList.toggle('hidden', mode !== 'PUNCH_A_BUNCH');
+        els.prRangeView.classList.toggle('hidden', mode !== 'RANGE_GAME');
         els.prShowcaseView.classList.toggle('hidden', mode !== 'SHOWCASE');
+
+        if (mode === 'PLINKO') {
+          const pk = state.pr.plinko;
+          const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+          els.plkEarnView.classList.toggle('hidden', pk.step !== 'EARN');
+          els.plkBoardView.classList.toggle('hidden', pk.step !== 'DROP');
+          els.plkHeaderStatus.textContent = pk.step === 'EARN'
+            ? `${teamName} — STEP 1: EARN UP TO 5 PLINKO CHIPS!`
+            : `${teamName} — STEP 2: CLICK TOP ARROWS OR BOARD TO DROP CHIPS!`;
+          renderPlinkoMeta();
+
+          if (pk.step === 'EARN') {
+            const list = pack.plinkoItems;
+            const item = list[pk.earnIdx] || list[0];
+            const decStr = String(Math.round(item.decoyPrice)).padStart(2, '0');
+            els.plkEarnCounter.textContent = `SMALL PRIZE ${pk.earnIdx + 1} OF ${list.length} • PICK THE CORRECT DIGIT`;
+            renderProductVisual(els.plkEarnVisual, item, 'text-6xl');
+            els.plkEarnTitle.textContent = item.name;
+            els.plkEarnDesc.textContent = item.description || '';
+            els.plkDigit1Box.textContent = decStr[0];
+            els.plkDigit2Box.textContent = decStr[1];
+            els.plkPickFirstBtn.textContent = `First Digit (${decStr[0]}_) Is Right`;
+            els.plkPickSecondBtn.textContent = `Second Digit (_${decStr[1]}) Is Right`;
+
+            els.plkChipTray.innerHTML = Array.from({ length: 5 }, (_, i) => `
+              <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-[10px] font-bold ${i < pk.chipsTotal ? 'bg-gold-400 border-yellow-100 text-stage-950 shadow-[0_0_10px_rgba(250,204,21,0.7)]' : 'bg-stage-950 border-blue-400/35 text-blue-400/35'}">●</span>
+            `).join('');
+          } else {
+            if (els.plkDropRow.childElementCount === 0) {
+              els.plkDropRow.innerHTML = Array.from({ length: 9 }, (_, i) => `
+                <button type="button" data-plk-col="${i}" aria-label="Drop Plinko chip in column ${i + 1}"
+                  class="py-1 rounded-lg bg-stage-800 hover:bg-gold-400 hover:text-stage-950 border border-gold-400/60 text-gold-300 font-display font-bold text-sm cursor-pointer transition">
+                  ▼ ${i + 1}
+                </button>
+              `).join('');
+              els.plkDropRow.querySelectorAll('[data-plk-col]').forEach((b) => {
+                b.addEventListener('click', () => dropPlinkoChipAtCol(parseInt(b.dataset.plkCol, 10)));
+              });
+            }
+            renderPlinkoMeta();
+            drawPlinkoFrame();
+          }
+          return;
+        }
+
+        if (mode === 'CLIFF_HANGERS') {
+          buildCliffTicksOnce();
+          const ch = state.pr.cliff;
+          const items = pack.cliffItems;
+          const curItem = items[Math.min(ch.itemIdx, items.length - 1)];
+          const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+
+          els.chHeaderStatus.textContent = `${teamName} — SURVIVE ALL 3 ITEMS AT ≤ 25 STEPS TO WIN +$2,500!`;
+          els.chStepBadge.textContent = `STEP: ${ch.step} / 25`;
+          updateSantaPosition(ch.step, ch.fallen);
+
+          els.chItemsStrip.innerHTML = items.map((it, i) => {
+            const res = ch.results[i];
+            const isCur = i === ch.itemIdx && !ch.fallen && !ch.won;
+            return `
+              <div class="rounded-xl p-2 text-center border ${isCur ? 'border-gold-400 bg-stage-800' : res ? 'border-emerald-400/50 bg-stage-950/90' : 'border-blue-400/30 bg-stage-950/60'} flex flex-col justify-center">
+                <div class="text-[10px] font-bold uppercase text-blue-200">Item ${i + 1}</div>
+                <div class="font-display font-bold text-sm ${res ? 'text-gold-300' : 'text-blue-300/60'}">
+                  ${res ? `+$${res.diff} steps` : (isCur ? 'Active' : 'Pending')}
+                </div>
+                ${res ? `<div class="text-[10px] text-emerald-300">Real: $${res.actual}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          renderProductVisual(els.chItemVisual, curItem, 'text-3xl');
+          els.chItemLabel.textContent = `ITEM ${Math.min(ch.itemIdx + 1, 3)} OF 3 • GUESS THE RETAIL PRICE`;
+          els.chItemTitle.textContent = curItem.name;
+          els.chGuessInput.disabled = ch.climbing || ch.fallen || ch.won;
+          els.chSubmitGuessBtn.disabled = ch.climbing || ch.fallen || ch.won;
+
+          if (ch.resultText) {
+            const cTone = ch.resultTone === 'exact'
+              ? 'bg-gradient-to-r from-amber-500 via-gold-300 to-amber-500 text-stage-950 win-pulse'
+              : ch.resultTone === 'overbid'
+                ? 'bg-red-950 border-2 border-red-400 text-red-200'
+                : 'bg-stage-900 border border-gold-400/60 text-gold-300';
+            els.chResultBanner.classList.remove('hidden');
+            els.chResultBanner.className = `rounded-xl px-4 py-1.5 text-center font-display uppercase tracking-wider font-bold text-base lg:text-lg shrink-0 ${cTone}`;
+            els.chResultBanner.textContent = ch.resultText;
+          } else {
+            els.chResultBanner.classList.add('hidden');
+          }
+          return;
+        }
+
+        if (mode === 'PUNCH_A_BUNCH') {
+          const pab = state.pr.punch;
+          const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+          els.pabEarnView.classList.toggle('hidden', pab.step !== 'EARN');
+          els.pabBoardView.classList.toggle('hidden', pab.step !== 'BOARD');
+          els.pabHeaderStatus.textContent = pab.step === 'EARN'
+            ? `${teamName} — STEP 1: ANSWER 4 HIGHER/LOWER ITEMS FOR PUNCHES!`
+            : `${teamName} — STEP 2: PUNCH GLOWING CIRCLES • KEEP OR PASS!`;
+          els.pabPunchesBadge.textContent = pab.step === 'EARN'
+            ? `PUNCHES: ${pab.punchesTotal}`
+            : `LEFT: ${pab.punchesLeft}`;
+
+          if (pab.step === 'EARN') {
+            const list = pack.punchItems;
+            const item = list[pab.earnIdx] || list[0];
+            els.pabEarnCounter.textContent = `ITEM ${pab.earnIdx + 1} OF ${list.length} • IS THE REAL PRICE HIGHER OR LOWER?`;
+            renderProductVisual(els.pabEarnVisual, item, 'text-6xl');
+            els.pabEarnTitle.textContent = item.name;
+            els.pabEarnDesc.textContent = item.description || '';
+            els.pabEarnDecoy.textContent = formatDollars(item.decoyPrice);
+          } else {
+            els.pabDecisionText.textContent = pab.statusText || 'Pick any glowing circle (1–25) to punch out a cash slip!';
+            const awaitingDecision = pab.activeHole !== null;
+            const activeVal = awaitingDecision ? pab.slips[pab.activeHole] : 0;
+            els.pabKeepBtn.classList.toggle('hidden', !awaitingDecision);
+            els.pabPassBtn.classList.toggle('hidden', !awaitingDecision);
+            if (awaitingDecision) {
+              els.pabKeepBtn.textContent = `💰 KEEP ${formatDollars(activeVal)}`;
+              els.pabPassBtn.textContent = `👉 PASS (${pab.punchesLeft} LEFT)`;
+            }
+            els.pabRevealBoardBtn.classList.toggle('hidden', !pab.finished || pab.revealAll);
+
+            const colorClasses = ['punch-disc-red', 'punch-disc-green', 'punch-disc-gold'];
+            els.pabGrid.innerHTML = pab.slips.map((val, i) => {
+              const isPunched = pab.punched[i];
+              const isPassed = pab.passed[i];
+              const isActive = pab.activeHole === i;
+              const showSlip = isPunched || pab.revealAll;
+              if (showSlip) {
+                const slipCls = isActive
+                  ? 'punch-hole ring-4 ring-gold-300 punch-pop'
+                  : isPassed
+                    ? 'punch-hole opacity-45'
+                    : isPunched
+                      ? 'punch-hole ring-2 ring-emerald-400'
+                      : 'punch-hole opacity-70';
+                return `
+                  <div class="w-full h-full rounded-full ${slipCls} flex flex-col items-center justify-center text-center">
+                    <span class="font-display font-bold ${val >= 1000 ? 'text-gold-300' : 'text-emerald-300'} text-sm lg:text-lg leading-none">${formatDollars(val)}</span>
+                    ${isPassed ? '<span class="text-[9px] uppercase text-red-300 font-bold">PASSED</span>' : ''}
+                  </div>
+                `;
+              }
+              const discCls = colorClasses[i % 3];
+              const disabled = pab.finished || awaitingDecision;
+              return `
+                <button type="button" data-pab-hole="${i}" ${disabled ? 'disabled' : ''} aria-label="Punch circle ${i + 1}"
+                  class="w-full h-full max-w-[92px] max-h-[68px] rounded-full ${discCls} ${disabled ? 'opacity-55 cursor-not-allowed' : 'hover:scale-105 cursor-pointer'} flex items-center justify-center font-display font-bold text-xl lg:text-2xl ${i % 3 === 2 ? 'text-stage-950' : 'text-white'} transition transform">
+                  ${i + 1}
+                </button>
+              `;
+            }).join('');
+
+            els.pabGrid.querySelectorAll('[data-pab-hole]').forEach((b) => {
+              b.addEventListener('click', () => punchBoardCircle(parseInt(b.dataset.pabHole, 10)));
+            });
+          }
+          return;
+        }
+
+        if (mode === 'RANGE_GAME') {
+          const rg = state.pr.range;
+          const list = pack.rangeItems;
+          rg.itemIdx = Math.max(0, Math.min(list.length - 1, rg.itemIdx));
+          const item = list[rg.itemIdx];
+          const teamName = getTeamDisplayName(state.pr.activeTeam).toUpperCase();
+
+          els.rgCounter.textContent = `${teamName} — PRIZE ${rg.itemIdx + 1} OF ${list.length} • STOP THE $150 RED WINDOW OVER THE REAL PRICE!`;
+          renderProductVisual(els.rgVisual, item, 'text-5xl lg:text-6xl');
+          els.rgTitle.textContent = item.name;
+          els.rgDesc.textContent = item.description || '';
+          updateRangeWindowVisual();
+
+          els.rgScaleLabels.innerHTML = Array.from({ length: 7 }, (_, i) => {
+            const tickVal = item.scaleMin + i * 100;
+            const align = i === 0 ? 'text-left' : i === 6 ? 'text-right' : 'text-center';
+            return `<span class="${align}">${formatDollars(tickVal)}</span>`;
+          }).join('');
+
+          els.rgActualMarker.classList.toggle('hidden', !rg.locked);
+          if (rg.locked) {
+            const actualPct = Math.max(0, Math.min(100, ((item.actualPrice - item.scaleMin) / 600) * 100));
+            els.rgActualMarker.style.left = `${actualPct.toFixed(2)}%`;
+            els.rgActualTag.textContent = formatDollars(item.actualPrice);
+          }
+
+          els.rgStartBtn.disabled = rg.running || rg.locked;
+          els.rgStopBtn.disabled = !rg.running;
+
+          if (rg.resultText) {
+            const rTone = rg.resultTone === 'exact'
+              ? 'bg-gradient-to-r from-amber-500 via-gold-300 to-amber-500 text-stage-950 win-pulse'
+              : 'bg-red-950 border-2 border-red-400 text-red-200';
+            els.rgResultBanner.classList.remove('hidden');
+            els.rgResultBanner.className = `rounded-xl px-4 py-2 text-center font-display uppercase tracking-wider font-bold text-base lg:text-xl ${rTone}`;
+            els.rgResultBanner.textContent = rg.resultText;
+          } else {
+            els.rgResultBanner.classList.add('hidden');
+          }
+          return;
+        }
 
         if (mode === 'ONE_BID') {
           const list = pack.oneBid;
@@ -6733,14 +8389,99 @@
       els.prBackHubBtn.addEventListener('click', () => showScreen('HUB'));
       els.prPackEveBtn.addEventListener('click', () => switchPrPack('eve'));
       els.prPackDayBtn.addEventListener('click', () => switchPrPack('day'));
+      els.prActiveRedBtn.addEventListener('click', () => {
+        state.pr.activeTeam = 0;
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+      els.prActiveBlueBtn.addEventListener('click', () => {
+        state.pr.activeTeam = 1;
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
       els.prTabOneBid.addEventListener('click', () => switchPrSubMode('ONE_BID'));
       els.prTabHigherLower.addEventListener('click', () => switchPrSubMode('HIGHER_LOWER'));
+      els.prTabPlinko.addEventListener('click', () => switchPrSubMode('PLINKO'));
+      els.prTabCliff.addEventListener('click', () => switchPrSubMode('CLIFF_HANGERS'));
+      els.prTabPunch.addEventListener('click', () => switchPrSubMode('PUNCH_A_BUNCH'));
+      els.prTabRange.addEventListener('click', () => switchPrSubMode('RANGE_GAME'));
       els.prTabShowcase.addEventListener('click', () => switchPrSubMode('SHOWCASE'));
       els.prEditJsonBtn.addEventListener('click', openPrJsonModal);
       els.prResetBtn.addEventListener('click', () => {
         AudioFX.unlock();
         AudioFX.flip();
         resetPriceIsRight(false);
+      });
+
+      // Plinko! Controls
+      els.plkResetBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        resetPlinkoGame();
+        renderPriceIsRight();
+      });
+      els.plkPlayAgainBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        resetPlinkoGame();
+        renderPriceIsRight();
+      });
+      els.plkPickFirstBtn.addEventListener('click', () => answerPlinkoDigit('first'));
+      els.plkPickSecondBtn.addEventListener('click', () => answerPlinkoDigit('second'));
+      els.plkSkipToBoardBtn.addEventListener('click', enterPlinkoDropBoard);
+      els.plinkoCanvas.addEventListener('click', (e) => {
+        const rect = els.plinkoCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * PLINKO_W;
+        dropPlinkoChipAtX(x);
+      });
+
+      // Cliff Hangers! Controls
+      els.chResetBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        resetCliffGame();
+        renderPriceIsRight();
+      });
+      els.chGuessForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitCliffGuess();
+      });
+
+      // Punch-a-Bunch! Controls
+      els.pabResetBtn.addEventListener('click', () => {
+        AudioFX.unlock();
+        resetPunchGame();
+        renderPriceIsRight();
+      });
+      els.pabCallHigherBtn.addEventListener('click', () => answerPunchHigherLower('HIGHER'));
+      els.pabCallLowerBtn.addEventListener('click', () => answerPunchHigherLower('LOWER'));
+      els.pabSkipToBoardBtn.addEventListener('click', enterPunchBoard);
+      els.pabKeepBtn.addEventListener('click', punchKeepSlip);
+      els.pabPassBtn.addEventListener('click', punchPassSlip);
+      els.pabRevealBoardBtn.addEventListener('click', () => {
+        state.pr.punch.revealAll = true;
+        AudioFX.flip();
+        renderPriceIsRight();
+      });
+
+      // Range Game! Controls
+      els.rgPrevBtn.addEventListener('click', () => {
+        const len = currentPrPack().rangeItems.length;
+        state.pr.range.itemIdx = (state.pr.range.itemIdx - 1 + len) % len;
+        resetRangeGame(false);
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+      els.rgNextBtn.addEventListener('click', () => {
+        const len = currentPrPack().rangeItems.length;
+        state.pr.range.itemIdx = (state.pr.range.itemIdx + 1) % len;
+        resetRangeGame(false);
+        AudioFX.tick();
+        renderPriceIsRight();
+      });
+      els.rgStartBtn.addEventListener('click', startRangeSlide);
+      els.rgStopBtn.addEventListener('click', stopRangeAndJudge);
+      els.rgResetBtn.addEventListener('click', () => {
+        resetRangeGame(false);
+        AudioFX.tick();
+        renderPriceIsRight();
       });
 
       els.prTeam1MinusBtn.addEventListener('click', () => adjustPrScore(0, -100));
@@ -6867,6 +8608,15 @@
           return;
         }
 
+        if (state.screen === 'PRICE' && state.pr.subMode === 'RANGE_GAME') {
+          if (e.key === ' ') {
+            e.preventDefault();
+            if (state.pr.range.running) stopRangeAndJudge();
+            else if (!state.pr.range.locked) startRangeSlide();
+          }
+          return;
+        }
+
         if (state.screen === 'GAME') {
           if (e.key >= '1' && e.key <= '8') {
             e.preventDefault();
@@ -6904,6 +8654,8 @@
       });
 
       // Initial render (Game Night Launcher Hub)
+      resetPlinkoGame();
+      resetPunchGame();
       updateSoundButtons();
       showScreen('HUB');
     })();
